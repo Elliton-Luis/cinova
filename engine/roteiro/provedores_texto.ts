@@ -2,9 +2,12 @@ import { execFile } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { chamarComChavesNvidia, listarChavesNvidia } from '../ambiente/chaves_nvidia.ts';
 import type { AdaptadorTexto, MensagemChat } from '../contratos.ts';
 
 export type IdProvedorTexto = 'nvidia' | 'api' | 'agy' | 'opencode';
+
+const URL_NVIDIA = 'https://integrate.api.nvidia.com/v1';
 
 async function requisitarOpenAiCompat<T>(
   nomeExibicao: string,
@@ -34,9 +37,14 @@ async function requisitarOpenAiCompat<T>(
     throw new Error(`${nomeExibicao}: falha de conexão.`);
   }
   if (!resposta.ok) {
-    throw new Error(`${nomeExibicao}: HTTP ${resposta.status} ao acessar ${rota}.`);
+    const erro = new Error(`${nomeExibicao}: HTTP ${resposta.status} ao acessar ${rota}.`);
+    throw Object.assign(erro, { status: resposta.status });
   }
   return (await resposta.json()) as T;
+}
+
+function requisitarNvidia<T>(rota: string, corpo?: object): Promise<T> {
+  return chamarComChavesNvidia(rota, (chave) => requisitarOpenAiCompat<T>('NVIDIA Build', URL_NVIDIA, chave, rota, corpo));
 }
 
 async function executarCliSeguro(binario: 'agy' | 'opencode', args: string[], timeoutMs: number): Promise<string> {
@@ -45,6 +53,8 @@ async function executarCliSeguro(binario: 'agy' | 'opencode', args: string[], ti
   delete env.NVIDIA_API_KEY;
   delete env.HS_IA_CHAVE;
   delete env.PEXELS_API_KEY;
+  delete env.ELEVENLABS_KEYS;
+  delete env.FREESOUND_API_KEY;
   if (binario === 'opencode') {
     const permission = { '*': 'deny' };
     env.OPENCODE_CONFIG_CONTENT = JSON.stringify({ permission, agent: { plan: { permission } } });
@@ -71,28 +81,16 @@ async function executarCliSeguro(binario: 'agy' | 'opencode', args: string[], ti
 
 export const adaptadorNvidia: AdaptadorTexto = {
   nome: 'nvidia',
-  disponivel: () => Boolean(process.env.NVIDIA_API_KEY?.trim()),
+  disponivel: () => listarChavesNvidia().length > 0,
   async listarModelos() {
-    const chave = process.env.NVIDIA_API_KEY?.trim();
-    if (!chave) throw new Error('NVIDIA_API_KEY não configurada.');
-    const r = await requisitarOpenAiCompat<{ data?: { id: string }[] }>(
-      'NVIDIA Build',
-      'https://integrate.api.nvidia.com/v1',
-      chave,
-      '/models',
-    );
+    const r = await requisitarNvidia<{ data?: { id: string }[] }>('/models');
     return (r.data ?? [])
       .map((m) => m.id)
       .filter((id) => id && !/(?:embed|nemoguard|safety|translate|detector|gliner|starcoder|nvclip)/i.test(id))
       .sort();
   },
   async gerar(mensagens: MensagemChat[], modelo = 'meta/llama-3.3-70b-instruct') {
-    const chave = process.env.NVIDIA_API_KEY?.trim();
-    if (!chave) throw new Error('NVIDIA_API_KEY não configurada.');
-    const r = await requisitarOpenAiCompat<{ choices?: { finish_reason?: string; message?: { content?: string } }[] }>(
-      'NVIDIA Build',
-      'https://integrate.api.nvidia.com/v1',
-      chave,
+    const r = await requisitarNvidia<{ choices?: { finish_reason?: string; message?: { content?: string } }[] }>(
       '/chat/completions',
       { model: modelo, messages: mensagens, stream: false, max_tokens: 4096 },
     );

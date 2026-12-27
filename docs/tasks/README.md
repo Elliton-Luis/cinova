@@ -28,4 +28,5 @@ Medida que apoia o JPEG: quadro JPEG 100 contra PNG tem PSNR médio de 50 dB. A 
 5. `t05_idiomas.md`
 6. `t07_cabine_de_acompanhamento.md`
 7. `t08_videos_dos_modelos.md`
+8. `t09_varias_chaves_nvidia.md`
 8. `t06_documentacao.md` (por último, porque descreve o resultado)

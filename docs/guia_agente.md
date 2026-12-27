@@ -160,7 +160,7 @@ Coloque as variáveis no `.env`. O modelo é o `.env.exemplo`. O `preparar`, o `
 | `HS_TTS_PARALELO` | Falas do Magpie ao mesmo tempo. Padrão: 4. |
 | `HS_RAIZ_DADOS` | Outra pasta para `assets/`, `input/`, `projetos/` e `output/`. |
 | `HS_IA_URL`, `HS_IA_CHAVE` | API compatível com OpenAI, para o provedor `api`. |
-| `NVIDIA_API_KEY` | Roteirista NVIDIA e voz Magpie. |
+| `NVIDIA_API_KEY` | Roteirista NVIDIA e voz Magpie. Aceita mais de uma chave, separadas por vírgula (`chave1,chave2`): se a NVIDIA recusar uma, o projeto usa a próxima. |
 | `NVIDIA_TTS_FUNCTION_ID` | Outra função do Magpie. |
 | `PEXELS_API_KEY` | Liga a busca de fotos no Pexels. |
 | `PORT` | Porta da Cabine. Padrão: 3000. |
