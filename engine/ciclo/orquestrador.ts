@@ -33,6 +33,7 @@ import { normalizarIdioma } from '../roteiro/idiomas.ts';
 import { extrairTextoLocucaoElevenLabs, interpretarRoteiro } from '../roteiro/parser.ts';
 import { obterAdaptadorTexto } from '../roteiro/provedores_texto.ts';
 import { validarRoteiroContraPerfil } from '../roteiro/validar.ts';
+import { avisoDeMusicaAusente, localizarMusicaDoRoteiro } from '../midia/musica_do_roteiro.ts';
 import { calcularAssinaturaFinal, existeVideoFinal, verificarFinalAtualizado } from './assinatura_final.ts';
 import { localizarProjeto } from './id_projeto.ts';
 import { carregarManifestoDaPasta, estaDentro, lerManifestoListavel } from './manifesto_seguro.ts';
@@ -357,6 +358,11 @@ export async function criarProjeto(opcoes: OpcoesCriarProjeto): Promise<Manifest
       concluido_em: new Date().toISOString(),
       detalhe: `Roteiro validado (${parsed.cenas.length} cenas).`,
     };
+    const musicaAusente = avisoDeMusicaAusente(parsed, pastaAbs);
+    if (musicaAusente) {
+      console.warn(`[AVISO] ${musicaAusente}`);
+      manifesto.etapas.roteiro.detalhe += ` ${musicaAusente}`;
+    }
   } else if (opcoes.tema?.trim()) {
     const promptCompleto = montarPromptExterno({
       perfilId: perfil.id,
@@ -600,6 +606,8 @@ export async function avancarOuRetomarProjeto(
 
   try {
     const { textoRoteiro, roteiro } = lerRoteiroDoProjeto(manifesto, perfil, pastaAbs);
+    // Antes do render, também quando o áudio já está em cache.
+    localizarMusicaDoRoteiro(roteiro, pastaAbs);
 
     manifesto.titulo = roteiro.titulo;
     manifesto.etapas.roteiro = {

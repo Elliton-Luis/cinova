@@ -7,6 +7,7 @@ import { listarNomesSonsRoteiro, montarTimelineProjeto } from '../audio/timeline
 import type { ManifestoProjeto, PerfilVideo, RoteiroParsed, TimelineProjeto } from '../contratos.ts';
 import { localizarArquivoDoRoteiro } from '../midia/arquivo_do_roteiro.ts';
 import { normalizarIdioma } from '../roteiro/idiomas.ts';
+import { localizarMusicaDoRoteiro } from '../midia/musica_do_roteiro.ts';
 import { dividirTextoSemEspacos, marcaDoAlinhamento } from '../roteiro/palavras.ts';
 import { interpretarRoteiro } from '../roteiro/parser.ts';
 import { validarRoteiroContraPerfil } from '../roteiro/validar.ts';
@@ -118,8 +119,7 @@ export async function mixarTimelineDoProjeto(
   pastaAbs: string,
   saidaWav: string,
 ): Promise<void> {
-  const musica = roteiro.musica?.arquivo;
-  const musicaAbs = musica ? (localizarArquivoDoRoteiro(musica, pastaAbs, 'audio') ?? undefined) : undefined;
+  const musicaAbs = localizarMusicaDoRoteiro(roteiro, pastaAbs);
   await mixarAudioProjeto(
     timeline,
     path.join(pastaAbs, 'intermediarios'),

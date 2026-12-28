@@ -169,8 +169,8 @@ for (const [nome, arquivo] of FORA) {
 
 test('comp. 17: musica de assets/ continua sendo mixada', PRAZO, async () => {
   const com = await ouvir('Musica boa', musica('assets/musicas/trilha.wav'), 'trilha', 'sem_voz');
-  const sem = await ouvir('Musica nenhuma', musica('nao_existe.wav'), 'nao_existe.wav', 'sem_voz');
+  const sem = await ouvir('Musica nenhuma', 'musica: nenhuma', 'nenhuma', 'sem_voz');
 
-  assert.equal(com.erro, null);
+  assert.deepEqual([com.erro, sem.erro], [null, null]);
   assert.notEqual(com.audio, sem.audio);
 });

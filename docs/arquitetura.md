@@ -39,7 +39,7 @@ Cada etapa guarda `status`, `progresso_pct` e `hash_entrada`.
 
 1. **Ingestão:** move os arquivos de `input/` para `originais/`.
 2. **Roteiro:** valida o `roteiro.txt` contra o `perfil.json`. Com áudio externo ausente, o projeto para em `aguardando_audio`.
-3. **Mídia:** usa as fotos do projeto e do acervo. Cena sem foto e com `busca_imagem`: busca no Wikimedia Commons, no Openverse ou no Pexels (com chave). O `manifesto.json` guarda a foto de cada cena.
+3. **Mídia:** usa as fotos do projeto e do acervo. Cena sem foto e com `busca_imagem`: busca no Wikimedia Commons, no Openverse ou no Pexels (com chave). O `manifesto.json` guarda a foto de cada cena. Uma cena pode ter mais de um campo de imagem (`campos_de_imagem` no catálogo); a chave do segundo formato é `<cena>:<campo>`.
 4. **Áudio:** alinha o áudio externo às palavras, ou cria as falas por TTS. Depois mixa `audio_final.wav` em 48 kHz.
 5. **Prévia:** renderiza cada cena em um clipe próprio e monta `intermediarios/previa.mp4`.
 6. **Qualidade:** mede LUFS, True Peak, margem fala×fundo, YAVG e resolução. O projeto fica em `em_revisao`.
@@ -49,9 +49,16 @@ Cada etapa guarda `status`, `progresso_pct` e `hash_entrada`.
 
 - Cada quadro sai do navegador em JPEG 100, na prévia e no final.
 - Cada cena vira um clipe H.264 CRF 0 `yuv444p` em `intermediarios/cenas/`. A engine reaproveita os clipes das cenas que não mudaram.
+- Cada cena recebe `params`, `duracao` e `palavras` (tempo da fala, em quadros desde o começo da cena). A cena marcada com `usa_tempo_da_fala` no catálogo é refeita quando o tempo de uma palavra muda.
 - A prévia usa escala 0.5 quando mais de 25 s de cenas faltam no cache de escala 1.0. Senão, usa escala 1.0.
-- O vídeo final usa `libx264 -preset slow -crf 18`, com teto de 8 Mbps, BT.709 e AAC 48 kHz. Os 4 perfis não têm grão (`grao_1080p: 0`).
+- O vídeo final usa `libx264 -preset slow -crf 18`, com teto de 8 Mbps, BT.709 e AAC 48 kHz. Os 5 perfis não têm grão (`grao_1080p: 0`).
 - A engine grava o MP4 em um arquivo temporário. Se a geração falha, o vídeo anterior continua igual.
+
+## Camadas por cima das cenas
+
+A montagem final desenha o nome do canal e a linha de progresso (`sobreposicao` no `perfil.json`) com libass. Elas não entram no hash dos segmentos.
+`legenda.estilo: "frases"` pede a legenda em frases, com a fonte de `assets/fontes/`. O `.srt` usa os mesmos trechos.
+No catálogo, `usa_movimento` põe o movimento da obra no hash, porque ele depende das cenas vizinhas.
 
 ## Prévia de uma cena
 
@@ -84,7 +91,7 @@ Se a maioria das palavras usa outro alfabeto, o alinhamento é proporcional, sem
 Exige `CONFIRMAR_LIMPEZA` e aceita simulação. Tem 4 escopos:
 
 - `intermediarios`: apaga as pastas `intermediarios/`.
-- `assets_baixados`: apaga fotos e músicas do acervo e o `assets/indice.json`. Apaga também os `.wav` de `assets/sons/` que não são do foley do projeto. Mantém as fontes e o foley.
+- `assets_baixados`: apaga fotos e músicas do acervo e mantém o `assets/indice.json`. Apaga também os `.wav` de `assets/sons/` que não são do foley do projeto. Mantém as fontes e o foley.
 - `projetos_e_outputs`: esvazia `input/`, `projetos/` e `output/`.
 - `configuracoes`: volta o `cabine_config.json` ao padrão. Nunca toca no `.env`.
 

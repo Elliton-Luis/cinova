@@ -1,9 +1,13 @@
 import { createContext, useContext } from 'react';
+import type { Movimento } from '../../engine/roteiro/movimento.ts';
 import type { TemaVisualPerfil } from '../../engine/contratos.ts';
+import type { PalavraDaCena } from '../../engine/roteiro/tempo_dos_elementos.ts';
 
 export type PropsCena = {
   params: Record<string, unknown>;
   duracao: number; // duracao da cena em frames
+  palavras?: PalavraDaCena[]; // fala da cena, em quadros desde o começo dela
+  movimento?: Movimento; // da obra; diferente do das cenas vizinhas
 };
 
 export type ExemploCena = {
@@ -50,5 +54,12 @@ const TEMA_FALLBACK: TemaVisualPerfil = {
   moldura_foto: 'cinema_vinheta',
 };
 
+// O id da cena, para o erro de render dizer onde a mídia faltou. Vazio fora de uma cena.
+export const ContextoCena = createContext('');
+
 export const ContextoTemaPerfil = createContext<TemaVisualPerfil>(TEMA_FALLBACK);
 export const useTemaPerfil = () => useContext(ContextoTemaPerfil);
+
+// Com legenda, a cena que quiser deixa livre a faixa dela.
+export const ContextoLegendas = createContext(true);
+export const useLegendas = () => useContext(ContextoLegendas);

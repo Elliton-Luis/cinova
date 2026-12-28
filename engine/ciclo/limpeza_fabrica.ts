@@ -4,7 +4,6 @@ import path from 'node:path';
 import { ambienteDoPython, localizarPython } from '../ambiente/python.ts';
 import {
   ARQ_CONFIG_CABINE,
-  ARQ_INDICE_ASSETS,
   DIR_ASSETS,
   DIR_ENGINE,
   DIR_INPUT,
@@ -76,7 +75,6 @@ function alvosEscopo(escopo: EscopoLimpeza): string[] {
       ...listarFilhosExcetoGitkeep(path.join(DIR_ASSETS, 'imagens')),
       ...listarFilhosExcetoGitkeep(path.join(DIR_ASSETS, 'musicas')),
     ];
-    if (existsSync(ARQ_INDICE_ASSETS)) alvos.push(ARQ_INDICE_ASSETS);
     // Sons extras nao pertencentes ao catalogo sintetico base de sfx.py
     const sonsBase = new Set(listarSonsSinteticosBase());
     const pastaSons = path.join(DIR_ASSETS, 'sons');

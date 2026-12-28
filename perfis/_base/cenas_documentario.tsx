@@ -2,25 +2,18 @@ import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import {
   AbsoluteFill,
   Easing,
-  Img,
   interpolate,
   random,
-  staticFile,
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion';
 import type { TemaVisualPerfil } from '../../engine/contratos.ts';
 import { useFontesPerfis } from './fontes.ts';
+import { ImgObrigatoria, resolverSrcMidia } from './midia.ts';
 import { obterTexturaPapelColagem } from './papel_editorial.tsx';
 import { CLAMP, lista, txt, useTemaPerfil, type PropsCena } from './params.ts';
 
 const CURVA = Easing.bezier(0.22, 1, 0.36, 1);
-
-function resolverSrcMidia(src: string): string {
-  if (!src) return '';
-  if (/^(https?:|data:|file:)/.test(src)) return src;
-  return staticFile(src.replace(/^\/+/, ''));
-}
 
 function clipRecorteManual(semente: string): string {
   const pts: string[] = [];
@@ -180,7 +173,7 @@ const QuadroFotoPerfil: React.FC<{
   );
 
   const miolo = src ? (
-    <Img
+    <ImgObrigatoria
       src={src}
       style={{
         width: '100%',
@@ -725,7 +718,7 @@ export const DocFotoCheiaComp: React.FC<PropsCena> = ({ params, duracao }) => {
 
   return (
     <AbsoluteFill style={{ backgroundColor: tema.fundo, overflow: 'hidden' }}>
-      <Img
+      <ImgObrigatoria arquivo={imagem}
         src={resolverSrcMidia(imagem)}
         style={{
           width: '100%',

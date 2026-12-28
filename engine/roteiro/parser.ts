@@ -90,8 +90,10 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
   let titulo = 'Projeto Sem Título';
   let audioExterno: string | undefined;
   let musica: { arquivo: string; volume: number } | undefined;
+  let semMusica = false;
   let legendas: boolean | undefined;
   let idioma: string | undefined;
+  let canal: string | undefined;
   const vozes: Record<string, ConfigVozRoteiro> = Object.create(null);
   const cenas: CenaRoteiro[] = [];
   let cenaAtual: CenaRoteiro | null = null;
@@ -104,8 +106,10 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
     try {
       if (l.startsWith('==')) {
         const semMarcador = l.replace(/^={2,3}\s*/, '').replace(/\s*={2,3}$/, '');
-        const [cab, opcoesCena = '', ps = ''] = semMarcador.split('|').map((x) => x.trim());
-        const [id, tipo] = cab.split(/\s+/);
+        const [cab, opcoesCena = '', ...resto] = semMarcador.split('|');
+        // Depois do segundo "|" é tudo parâmetro: o valor pode ter "|" (ex.: eventos="1277|texto").
+        const ps = resto.join('|').trim();
+        const [id, tipo] = cab.trim().split(/\s+/);
         if (!id || !tipo) throw erro('cena precisa de "== id_cena tipo_cena"');
         const params = parsearParams(ps);
         const buscaImg = typeof params.busca_imagem === 'string' && params.busca_imagem.trim()
@@ -119,7 +123,7 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
           sons: [],
           ...(buscaImg ? { busca_imagem: buscaImg } : {}),
         };
-        for (const tok of tokenizar(opcoesCena)) {
+        for (const tok of tokenizar(opcoesCena.trim())) {
           if ((TRANSICOES_VALIDAS as readonly string[]).includes(tok)) {
             cenaAtual.transicao = tok as TipoTransicao;
           } else if (/^\d*\.?\d+s$/.test(tok)) {
@@ -158,6 +162,7 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
         if (k === 'titulo') titulo = v;
         else if (k === 'perfil' || k === 'estilo') perfilId = v;
         else if (k === 'idioma') idioma = v ? normalizarIdioma(v) : undefined;
+        else if (k === 'canal') canal = v || undefined;
         else if (k === 'formato' || k === 'proporcao') {
           if (v !== '9:16' && v !== '16:9') throw erro('formato deve ser 9:16 ou 16:9');
           proporcaoExplicitada = v;
@@ -168,6 +173,7 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
         } else if (k === 'audio') {
           audioExterno = v;
         } else if (k === 'musica') {
+          semMusica = v.trim() === 'nenhuma';
           const pm = parsearParams(v);
           if (typeof pm.arquivo === 'string' && pm.arquivo.trim()) {
             musica = {
@@ -214,7 +220,9 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
     formato: criarFormatoVideo(proporcao, fps),
     ...(audioExterno ? { audio_externo: audioExterno } : {}),
     ...(musica ? { musica } : {}),
+    ...(semMusica ? { sem_musica: true } : {}),
     legendas: legendasAtivas,
+    ...(canal ? { canal } : {}),
     ...(idioma ? { idioma } : {}),
     vozes,
     cenas,

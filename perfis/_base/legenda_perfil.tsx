@@ -1,6 +1,6 @@
 import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import type { ConfigLegendaPerfil, FalaTimeline } from '../../engine/contratos.ts';
-import { palavrasVisiveis, quebrarLinhas } from '../../engine/roteiro/palavras.ts';
+import { fimDaTira, quebrarTira } from '../../engine/roteiro/tira_de_legenda.ts';
 import {
   COR_COLAGEM,
   ESTILO_TITULO,
@@ -9,8 +9,6 @@ import {
   useFontesColagem,
   useTexturasColagem,
 } from './papel_editorial.tsx';
-
-const SEGURA_FRAMES = 10;
 
 export const LegendaTiraPapel: React.FC<{
   falas: FalaTimeline[];
@@ -22,14 +20,11 @@ export const LegendaTiraPapel: React.FC<{
   const { width, height } = useVideoConfig();
   const ehVertical = height > width;
 
-  const idx = falas.findIndex((f, i) => {
-    const prox = falas[i + 1]?.inicio ?? Infinity;
-    return frame >= f.inicio && frame < Math.min(f.inicio + f.duracao + SEGURA_FRAMES, prox);
-  });
+  const idx = falas.findIndex((f, i) => frame >= f.inicio && frame < fimDaTira(falas, i));
   if (idx < 0) return null;
   const fala = falas[idx];
 
-  const visiveis = palavrasVisiveis(fala);
+  const { visiveis, linhas: ls } = quebrarTira(fala, ehVertical);
   if (!visiveis.length) return null;
 
   const rel = frame - fala.inicio;
@@ -38,11 +33,6 @@ export const LegendaTiraPapel: React.FC<{
     if (rel >= p.tempo[0]) atual = i;
   });
 
-  const ls = quebrarLinhas(
-    visiveis.map((p) => p.texto),
-    ehVertical ? 22 : 34,
-    visiveis.map((p) => p.separador),
-  );
   const li = Math.max(0, ls.findIndex((l) => l.includes(atual)));
   const grupo = ls[li] ?? ls[0];
   const iniBloco = visiveis[grupo[0]].tempo[0];

@@ -4,9 +4,11 @@ import path from 'node:path';
 import { executarProcesso, type ResultadoProcesso } from '../engine/ambiente/processos.ts';
 import { DIR_CABINE, DIR_PERFIS, RAIZ } from '../engine/caminhos.ts';
 import type { PerfilVideo } from '../engine/contratos.ts';
+import { localizarArquivoDoRoteiro } from '../engine/midia/arquivo_do_roteiro.ts';
 import { carregarPerfil } from '../engine/perfis_loader.ts';
 import { medirVideoFfprobe } from '../engine/render/medicoes_de_midia.ts';
 import { apagarSeLivre, apagarSobrasDoVideo, nomearTemporario, trocarVideoAnterior } from '../engine/render/troca_do_video.ts';
+import { interpretarRoteiro } from '../engine/roteiro/parser.ts';
 
 const DURACAO_DO_EXEMPLO_S = '10.0';
 const DURACAO_ACEITA_S = { minima: 9.5, maxima: 10.5 };
@@ -35,6 +37,15 @@ function copiarParaInput(pastaMidia: string, pastaInput: string): void {
   for (const nome of readdirSync(pastaMidia).filter((n) => ARQUIVO_DE_MIDIA.test(n))) {
     copyFileSync(path.join(pastaMidia, nome), path.join(pastaInput, nome));
   }
+}
+
+// A pasta temporária não tem o acervo: a faixa do roteiro vai para o mesmo caminho dentro dela.
+function copiarMusica(roteiro: string, pastaPerfil: string, dados: string): void {
+  const citada = interpretarRoteiro(readFileSync(roteiro, 'utf-8')).musica?.arquivo;
+  const origem = citada ? localizarArquivoDoRoteiro(citada, pastaPerfil, 'audio') : null;
+  if (!citada || !origem) return;
+  mkdirSync(path.dirname(path.join(dados, citada)), { recursive: true });
+  copyFileSync(origem, path.join(dados, citada));
 }
 
 // Um processo pode morrer sem escrever nada: o código de saída é o que sobra para dizer.
@@ -102,6 +113,7 @@ export async function gerarExemploDoPerfil(idPerfil: string): Promise<string> {
   const dados = mkdtempSync(path.join(tmpdir(), 'exemplo_'));
   try {
     copiarParaInput(path.join(pastaPerfil, 'exemplo_midia'), path.join(dados, 'input'));
+    copiarMusica(roteiro, pastaPerfil, dados);
     const video = await renderizarNaPasta(perfil, roteiro, dados);
     apagarSobrasDoVideo(destino);
     await reduzirVideo(video, temporario, perfil, corte);

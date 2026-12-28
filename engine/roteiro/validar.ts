@@ -1,3 +1,8 @@
+import { METADADOS_CENAS } from '../../perfis/catalogo_cenas.ts';
+import { listarAvisosDeTexto } from './avisos_de_texto.ts';
+import { avisoDeMusicaAusente } from '../midia/musica_do_roteiro.ts';
+import { nomeDoCanalCabe } from '../render/camadas_ass.ts';
+import { camposDeImagem } from '../midia/imagens_das_cenas.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { DIR_ASSETS, DIR_ENGINE } from '../caminhos.ts';
@@ -37,6 +42,8 @@ export function validarRoteiroContraPerfil(
   perfil: PerfilVideo,
   modoVoz: ModoVozProjeto = 'externo',
   sonsConhecidos: string[] = listarSonsDisponiveis(),
+  // Sem a pasta, não há onde procurar os arquivos do roteiro.
+  pastaProjeto?: string,
 ): ResultadoValidacaoRoteiro {
   const erros: string[] = [];
   const avisos: string[] = [];
@@ -78,18 +85,20 @@ export function validarRoteiroContraPerfil(
     }
 
     for (const [chave, valor] of Object.entries(cena.params)) {
-      if ((chave === 'imagem' || chave === 'arquivo') && typeof valor === 'string' && valor.trim()) {
+      if ((chave === 'arquivo' || camposDeImagem(cena.tipo).includes(chave)) && typeof valor === 'string' && valor.trim()) {
         if (!caminhoRelativoSeguro(valor.trim())) {
           erros.push(`Cena "${cena.id}": caminho inseguro em ${chave}="${valor}".`);
         }
       }
-      const maxLen = limitesChars[chave];
+      const maxLen = METADADOS_CENAS[cena.tipo]?.limites_de_caracteres?.[chave] ?? limitesChars[chave];
       if (maxLen && typeof valor === 'string' && valor.length > maxLen) {
         avisos.push(
           `Cena "${cena.id}": parâmetro "${chave}" tem ${valor.length} caracteres (limite recomendado do perfil: ${maxLen}).`,
         );
       }
     }
+
+    avisos.push(...listarAvisosDeTexto(cena));
 
     for (const s of cena.sons) {
       if (!ehSnakeCase(s.som) || !sonsSet.has(s.som)) {
@@ -122,6 +131,18 @@ export function validarRoteiroContraPerfil(
         erros.push(`Cena "${c.id}": no modo sem voz, toda cena precisa informar duração explícita (ex.: 4.5s).`);
       }
     }
+  }
+
+  if (perfil.exige_musica_por_padrao && !roteiro.musica && !roteiro.sem_musica) {
+    avisos.push(`O perfil "${perfil.id}" pede música de fundo. Escreva musica: arquivo="..." volume=... ou musica: nenhuma.`);
+  }
+
+  const musicaAusente = pastaProjeto ? avisoDeMusicaAusente(roteiro, pastaProjeto) : null;
+  if (musicaAusente) avisos.push(musicaAusente);
+
+  const { largura, altura } = roteiro.formato;
+  if (perfil.sobreposicao?.nome_do_canal && roteiro.canal && !nomeDoCanalCabe(roteiro.canal, largura, altura)) {
+    avisos.push(`O nome do canal "${roteiro.canal}" não cabe na largura da tela. Use um nome mais curto.`);
   }
 
   return { valido: erros.length === 0, erros, avisos };

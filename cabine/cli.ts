@@ -121,7 +121,8 @@ async function main(): Promise<void> {
             : Object.keys(parsed.vozes).length > 0
               ? 'tts_kokoro'
               : 'externo';
-      const val = validarRoteiroContraPerfil(parsed, perfil, modoInferido);
+      const pastaDoRoteiro = arq === '-' ? RAIZ_DADOS : path.dirname(path.resolve(arq));
+      const val = validarRoteiroContraPerfil(parsed, perfil, modoInferido, undefined, pastaDoRoteiro);
       if (!val.valido) {
         console.error(val.erros.join('\n'));
         process.exit(1);

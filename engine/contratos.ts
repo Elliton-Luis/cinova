@@ -52,6 +52,7 @@ export type TemaVisualPerfil = {
 };
 
 export type ConfigLegendaPerfil = {
+  estilo?: 'frases'; // legenda por frase, numa caixa, com a fonte do projeto
   modo: 'tira_papel' | 'editorial_limpa' | 'desativada';
   fonte: string;
   tamanho: number;
@@ -83,7 +84,14 @@ export type CriteriosQualidadePerfil = {
   max_chars_param?: Record<string, number>;
 };
 
+// Desenhos da montagem final, por cima de todas as cenas.
+export type SobreposicaoPerfil = {
+  linha_de_progresso?: { cor: string };
+  nome_do_canal?: { cor: string; cor_do_marcador: string };
+};
+
 export type PerfilVideo = {
+  sobreposicao?: SobreposicaoPerfil;
   id: string;
   nome: string;
   descricao: string;
@@ -94,6 +102,7 @@ export type PerfilVideo = {
   transicao_padrao: TipoTransicao;
   usa_gancho_overlay?: boolean;
   exige_fala_por_padrao?: boolean;
+  exige_musica_por_padrao?: boolean;
   tema: TemaVisualPerfil;
   legenda: ConfigLegendaPerfil;
   cenas_permitidas: string[];
@@ -137,12 +146,14 @@ export type CenaRoteiro = {
 };
 
 export type RoteiroParsed = {
+  canal?: string;
   idioma?: string;
   titulo: string;
   perfil: string;
   formato: FormatoVideo;
   audio_externo?: string; // caminho relativo ao projeto (ex.: originais/voz.mp3)
   musica?: { arquivo: string; volume: number };
+  sem_musica?: boolean; // `musica: nenhuma`: pedido de vídeo sem música
   legendas: boolean;
   vozes: Record<string, ConfigVozRoteiro>;
   cenas: CenaRoteiro[];
@@ -178,6 +189,8 @@ export type CenaTimeline = {
 };
 
 export type TimelineProjeto = {
+  canal?: string;
+  sobreposicao?: SobreposicaoPerfil;
   titulo: string;
   perfil: string;
   formato: FormatoVideo;

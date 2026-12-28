@@ -11,6 +11,7 @@ const PERFIS: [string, number, number][] = [
   ['arquivo_historico', 960, 540],
   ['colagem_editorial', 540, 960],
   ['documentario_escuro', 960, 540],
+  ['ensaio_escuro', 960, 540],
   ['minimalista_dados', 540, 960],
 ];
 

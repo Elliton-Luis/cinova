@@ -1,0 +1,869 @@
+{
+  "versao": 1,
+  "itens": [
+    {
+      "id": "imagens_40f4a49017b0",
+      "hash_sha1": "40f4a49017b0",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/aristoteles_rembrandt_40f4a49017b0.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Aristotle_with_a_Bust_of_Homer_MET_DP319026.jpg",
+      "licenca": "CC0",
+      "tags": [
+        "aristoteles_rembrandt",
+        "rembrandt",
+        "aristotle",
+        "aristóteles",
+        "homer"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.681Z"
+    },
+    {
+      "id": "imagens_b83002a3805a",
+      "hash_sha1": "b83002a3805a",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/astronomo_b83002a3805a.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "astronomo",
+        "vermeer",
+        "astronomer",
+        "globe",
+        "scholar",
+        "ciência"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.698Z"
+    },
+    {
+      "id": "imagens_c1076734f501",
+      "hash_sha1": "c1076734f501",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/atenas_c1076734f501.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "atenas",
+        "raphael",
+        "school",
+        "of",
+        "athens",
+        "philosophy",
+        "filosofia"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.711Z"
+    },
+    {
+      "id": "imagens_9d498c6f0c53",
+      "hash_sha1": "9d498c6f0c53",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/bomba_9d498c6f0c53.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:An_Experiment_on_a_Bird_in_an_Air_Pump_by_Joseph_Wright_of_Derby,_1768.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "bomba",
+        "wright",
+        "derby",
+        "air",
+        "pump",
+        "experiment",
+        "science",
+        "ciência"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.720Z"
+    },
+    {
+      "id": "imagens_36dba3a15eea",
+      "hash_sha1": "36dba3a15eea",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/busto_36dba3a15eea.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Aristotle_Altemps_Inv8575.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "busto",
+        "aristotle",
+        "aristóteles",
+        "bust",
+        "philosopher"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.735Z"
+    },
+    {
+      "id": "imagens_273a5ad8b455",
+      "hash_sha1": "273a5ad8b455",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/cartas_273a5ad8b455.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Caravaggio_(Michelangelo_Merisi)_-_The_Cardsharps_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "cartas",
+        "caravaggio",
+        "cardsharps",
+        "cards",
+        "cheat",
+        "trapaça",
+        "jogo"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.747Z"
+    },
+    {
+      "id": "imagens_1dce51650dae",
+      "hash_sha1": "1dce51650dae",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/caverna_1dce51650dae.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Platon_Cave_Sanraedam_1604.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "caverna",
+        "plato",
+        "platão",
+        "cave",
+        "allegory",
+        "caverna"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.766Z"
+    },
+    {
+      "id": "imagens_8795ad734d9e",
+      "hash_sha1": "8795ad734d9e",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/copista_8795ad734d9e.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Escribano.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "copista",
+        "scribe",
+        "manuscript",
+        "medieval",
+        "copista",
+        "livro",
+        "book"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.777Z"
+    },
+    {
+      "id": "imagens_9a0c1d5c7d81",
+      "hash_sha1": "9a0c1d5c7d81",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/corvo_mankes_9a0c1d5c7d81.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Raaf_op_berkenboom,_RP-P-1992-215.jpg",
+      "licenca": "CC0",
+      "tags": [
+        "corvo_mankes",
+        "raven",
+        "crow",
+        "corvo",
+        "mankes",
+        "woodcut"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.787Z"
+    },
+    {
+      "id": "imagens_98084380d3b7",
+      "hash_sha1": "98084380d3b7",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/corvo_wolf_98084380d3b7.png",
+      "origem": "https://commons.wikimedia.org/wiki/File:Raven_(Joseph_Wolf).png",
+      "licenca": "Public domain",
+      "tags": [
+        "corvo_wolf",
+        "raven",
+        "crow",
+        "corvo",
+        "wolf",
+        "engraving"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.803Z"
+    },
+    {
+      "id": "imagens_c8a7773580ee",
+      "hash_sha1": "c8a7773580ee",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/esferas_c8a7773580ee.png",
+      "origem": "https://commons.wikimedia.org/wiki/File:Ptolemaicsystem-small.png",
+      "licenca": "Public domain",
+      "tags": [
+        "esferas",
+        "geocentric",
+        "spheres",
+        "ptolemy",
+        "universe",
+        "cosmos",
+        "engraving"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.813Z"
+    },
+    {
+      "id": "imagens_6d142f9c4a5f",
+      "hash_sha1": "6d142f9c4a5f",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/flammarion_6d142f9c4a5f.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Flammarion.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "flammarion",
+        "flammarion",
+        "engraving",
+        "universe",
+        "cosmos",
+        "curiosity"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.827Z"
+    },
+    {
+      "id": "imagens_5a5eebe5b19d",
+      "hash_sha1": "5a5eebe5b19d",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/incredulidade_5a5eebe5b19d.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Caravaggio_incredulity.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "incredulidade",
+        "caravaggio",
+        "thomas",
+        "doubt",
+        "dúvida",
+        "certeza"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.837Z"
+    },
+    {
+      "id": "imagens_a6bba23774b2",
+      "hash_sha1": "a6bba23774b2",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/maos_a6bba23774b2.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Praying_Hands,_1508_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "maos",
+        "dürer",
+        "praying",
+        "hands",
+        "prayer",
+        "fé",
+        "faith"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.854Z"
+    },
+    {
+      "id": "imagens_88030edd9a10",
+      "hash_sha1": "88030edd9a10",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/melancolia_88030edd9a10.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:D%C3%BCrer_Melancholia_I.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "melancolia",
+        "dürer",
+        "melencolia",
+        "thinking",
+        "pensar",
+        "engraving"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.871Z"
+    },
+    {
+      "id": "imagens_0376e646e786",
+      "hash_sha1": "0376e646e786",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/orrery_0376e646e786.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Wright_of_Derby,_The_Orrery.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "orrery",
+        "wright",
+        "derby",
+        "orrery",
+        "lecture",
+        "science",
+        "ciência"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.881Z"
+    },
+    {
+      "id": "imagens_59f5ff1dafa8",
+      "hash_sha1": "59f5ff1dafa8",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/pensador_59f5ff1dafa8.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Philosopher_in_Meditation.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "pensador",
+        "rembrandt",
+        "philosopher",
+        "meditation",
+        "filósofo"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.889Z"
+    },
+    {
+      "id": "imagens_e2814b7b7d13",
+      "hash_sha1": "e2814b7b7d13",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/platao_e2814b7b7d13.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Sanzio_01_Plato_Aristotle.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "platao",
+        "raphael",
+        "plato",
+        "aristotle",
+        "platão",
+        "aristóteles"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.900Z"
+    },
+    {
+      "id": "imagens_646ea7e746e0",
+      "hash_sha1": "646ea7e746e0",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/prece_646ea7e746e0.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:JEAN-FRAN%C3%87OIS_MILLET_-_El_%C3%81ngelus_(Museo_de_Orsay,_1857-1859._%C3%93leo_sobre_lienzo,_55.5_x_66_cm).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "prece",
+        "millet",
+        "angelus",
+        "prayer",
+        "oração",
+        "fé",
+        "faith"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.912Z"
+    },
+    {
+      "id": "imagens_123655f981b1",
+      "hash_sha1": "123655f981b1",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/socrates_123655f981b1.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:David_-_The_Death_of_Socrates.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "socrates",
+        "david",
+        "death",
+        "socrates",
+        "sócrates",
+        "philosophy"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.921Z"
+    },
+    {
+      "id": "musicas_3b4de0c90a1a",
+      "hash_sha1": "3b4de0c90a1a",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/476772_3b4de0c90a1a.mp3",
+      "origem": "https://freesound.org/people/Andrewkn/sounds/476772/",
+      "licenca": "CC0",
+      "tags": [
+        "ambiente",
+        "ambient",
+        "suave"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.936Z"
+    },
+    {
+      "id": "musicas_74367b9a905d",
+      "hash_sha1": "74367b9a905d",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/859607_74367b9a905d.mp3",
+      "origem": "https://freesound.org/people/blankie.rest/sounds/859607/",
+      "licenca": "CC0",
+      "tags": [
+        "piano",
+        "suave",
+        "sleepy"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.954Z"
+    },
+    {
+      "id": "musicas_4bf26f8ba53e",
+      "hash_sha1": "4bf26f8ba53e",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/885108_4bf26f8ba53e.mp3",
+      "origem": "https://freesound.org/people/bassimat/sounds/885108/",
+      "licenca": "CC0",
+      "tags": [
+        "piano",
+        "drone",
+        "meditativo"
+      ],
+      "adicionado_em": "2026-12-27T17:38:37.968Z"
+    },
+    {
+      "id": "imagens_46389413fc4d",
+      "hash_sha1": "46389413fc4d",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/ponte_poissy_46389413fc4d.jpg",
+      "origem": "https://clevelandart.org/art/2022.432",
+      "licenca": "CC0",
+      "tags": [
+        "meissonier",
+        "bridge",
+        "at",
+        "poissy",
+        "ponte",
+        "rio",
+        "river",
+        "árvore",
+        "tree",
+        "sombra",
+        "shade",
+        "barco",
+        "descanso",
+        "lembrança"
+      ],
+      "adicionado_em": "2026-12-27T21:00:40.933Z"
+    },
+    {
+      "id": "imagens_193923c4ab42",
+      "hash_sha1": "193923c4ab42",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/platanos_saint_remy_193923c4ab42.jpg",
+      "origem": "https://clevelandart.org/art/1947.209",
+      "licenca": "CC0",
+      "tags": [
+        "van",
+        "gogh",
+        "large",
+        "plane",
+        "trees",
+        "road",
+        "menders",
+        "árvore",
+        "tree",
+        "rua",
+        "street",
+        "obra",
+        "trabalhadores",
+        "pedras",
+        "perda"
+      ],
+      "adicionado_em": "2026-12-27T21:00:40.961Z"
+    },
+    {
+      "id": "musicas_881dce2bc515",
+      "hash_sha1": "881dce2bc515",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/aria_goldberg_bach_881dce2bc515.mp3",
+      "origem": "https://commons.wikimedia.org/wiki/File:Goldberg_Variations_01_Aria.ogg",
+      "licenca": "CC0",
+      "tags": [
+        "contemplativa",
+        "piano",
+        "bach",
+        "ária",
+        "variações goldberg",
+        "kimiko ishizaka",
+        "suave"
+      ],
+      "adicionado_em": "2026-12-28T00:24:48.152Z"
+    },
+    {
+      "id": "musicas_6e35f2889bce",
+      "hash_sha1": "6e35f2889bce",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/suspense_bartmann_6e35f2889bce.mp3",
+      "origem": "https://commons.wikimedia.org/wiki/File:John_Bartmann_-_broken-suspense-master.ogg",
+      "licenca": "CC0",
+      "tags": [
+        "tensa",
+        "suspense",
+        "mistério",
+        "ambiente",
+        "john bartmann",
+        "broken suspense"
+      ],
+      "adicionado_em": "2026-12-28T00:25:05.476Z"
+    },
+    {
+      "id": "musicas_eb688e4256d8",
+      "hash_sha1": "eb688e4256d8",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/preludio_si_bemol_menor_bach_eb688e4256d8.mp3",
+      "origem": "https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_43_Prelude_No._22_in_B-flat_minor,_BWV_867.ogg",
+      "licenca": "CC0",
+      "tags": [
+        "melancólica",
+        "piano",
+        "bach",
+        "prelúdio 22",
+        "cravo bem temperado",
+        "kimiko ishizaka",
+        "luto"
+      ],
+      "adicionado_em": "2026-12-28T00:25:21.909Z"
+    },
+    {
+      "id": "musicas_d9199146f56c",
+      "hash_sha1": "d9199146f56c",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/danca_de_anitra_grieg_d9199146f56c.mp3",
+      "origem": "https://commons.wikimedia.org/wiki/File:Grieg_-_Peer_Gynt_Suite_No._1,_Op._46_-_III._Anitra's_Dance_(Musopen_Symphony).flac",
+      "licenca": "Public domain",
+      "tags": [
+        "curiosa",
+        "leve",
+        "orquestra",
+        "grieg",
+        "dança de anitra",
+        "peer gynt",
+        "musopen"
+      ],
+      "adicionado_em": "2026-12-28T00:25:45.674Z"
+    },
+    {
+      "id": "imagens_aa382729535e",
+      "hash_sha1": "aa382729535e",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/memento_mori_harnett_aa382729535e.jpg",
+      "origem": "https://clevelandart.org/art/1965.235",
+      "licenca": "CC0",
+      "tags": [
+        "tempo",
+        "ampulheta",
+        "caveira",
+        "finitude",
+        "harnett",
+        "memento mori to this favour"
+      ],
+      "adicionado_em": "2026-12-28T00:36:40.997Z"
+    },
+    {
+      "id": "imagens_ea62e9241dde",
+      "hash_sha1": "ea62e9241dde",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/morte_redon_ea62e9241dde.jpg",
+      "origem": "https://clevelandart.org/art/1926.140.3",
+      "licenca": "CC0",
+      "tags": [
+        "morte",
+        "fim",
+        "esqueleto",
+        "odilon redon",
+        "and his name that sat on him was death"
+      ],
+      "adicionado_em": "2026-12-28T00:36:44.051Z"
+    },
+    {
+      "id": "imagens_8e0670eca251",
+      "hash_sha1": "8e0670eca251",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/avarento_holbein_8e0670eca251.jpg",
+      "origem": "https://clevelandart.org/art/1929.161",
+      "licenca": "CC0",
+      "tags": [
+        "dinheiro",
+        "riqueza",
+        "avareza",
+        "ganância",
+        "holbein",
+        "dança da morte o avarento"
+      ],
+      "adicionado_em": "2026-12-28T00:36:46.964Z"
+    },
+    {
+      "id": "imagens_39246aa50bd6",
+      "hash_sha1": "39246aa50bd6",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/guerra_goya_39246aa50bd6.jpg",
+      "origem": "https://clevelandart.org/art/1922.546",
+      "licenca": "CC0",
+      "tags": [
+        "guerra",
+        "violência",
+        "destruição",
+        "goya",
+        "desastres da guerra",
+        "ravages of war"
+      ],
+      "adicionado_em": "2026-12-28T00:36:50.096Z"
+    },
+    {
+      "id": "imagens_2905106fc982",
+      "hash_sha1": "2905106fc982",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/napoleao_ingres_2905106fc982.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Ingres,_Napoleon_on_his_Imperial_throne.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "poder",
+        "império",
+        "autoridade",
+        "napoleão",
+        "ingres",
+        "napoleão no trono imperial"
+      ],
+      "adicionado_em": "2026-12-28T00:37:08.464Z"
+    },
+    {
+      "id": "imagens_c8e47fbbbbd3",
+      "hash_sha1": "c8e47fbbbbd3",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/davi_leighton_c8e47fbbbbd3.jpg",
+      "origem": "https://clevelandart.org/art/1986.74",
+      "licenca": "CC0",
+      "tags": [
+        "solidão",
+        "melancolia",
+        "desejo de fuga",
+        "leighton",
+        "david oh that i had wings like a dove"
+      ],
+      "adicionado_em": "2026-12-28T00:37:11.382Z"
+    },
+    {
+      "id": "imagens_8ec575bc238e",
+      "hash_sha1": "8ec575bc238e",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/o_beijo_hayez_8ec575bc238e.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Francesco_Hayez_008.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "amor",
+        "paixão",
+        "despedida",
+        "beijo",
+        "hayez",
+        "il bacio"
+      ],
+      "adicionado_em": "2026-12-28T00:37:46.585Z"
+    },
+    {
+      "id": "imagens_5d9e8435b6b3",
+      "hash_sha1": "5d9e8435b6b3",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/semeador_millet_5d9e8435b6b3.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_The_Sower_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "trabalho",
+        "campo",
+        "esforço",
+        "millet",
+        "o semeador",
+        "the sower"
+      ],
+      "adicionado_em": "2026-12-28T00:38:05.137Z"
+    },
+    {
+      "id": "imagens_398520fd6bbd",
+      "hash_sha1": "398520fd6bbd",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/emmerich_van_goyen_398520fd6bbd.jpg",
+      "origem": "https://clevelandart.org/art/1959.351",
+      "licenca": "CC0",
+      "tags": [
+        "cidade",
+        "porto",
+        "comércio",
+        "jan van goyen",
+        "view of emmerich"
+      ],
+      "adicionado_em": "2026-12-28T00:38:08.015Z"
+    },
+    {
+      "id": "imagens_93ac45a82390",
+      "hash_sha1": "93ac45a82390",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/nona_onda_aivazovsky_93ac45a82390.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Hovhannes_Aivazovsky_-_The_Ninth_Wave_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "mar",
+        "naufrágio",
+        "sobrevivência",
+        "esperança",
+        "aivazovsky",
+        "a nona onda"
+      ],
+      "adicionado_em": "2026-12-28T00:38:25.045Z"
+    },
+    {
+      "id": "imagens_5a089869bb32",
+      "hash_sha1": "5a089869bb32",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/crepusculo_church_5a089869bb32.jpg",
+      "origem": "https://clevelandart.org/art/1965.233",
+      "licenca": "CC0",
+      "tags": [
+        "natureza",
+        "paisagem",
+        "sublime",
+        "floresta",
+        "church",
+        "twilight in the wilderness"
+      ],
+      "adicionado_em": "2026-12-28T00:38:27.867Z"
+    },
+    {
+      "id": "imagens_1d7abc190cc5",
+      "hash_sha1": "1d7abc190cc5",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/leitura_morisot_1d7abc190cc5.jpg",
+      "origem": "https://clevelandart.org/art/1950.89",
+      "licenca": "CC0",
+      "tags": [
+        "livro",
+        "leitura",
+        "silêncio",
+        "morisot",
+        "reading"
+      ],
+      "adicionado_em": "2026-12-28T00:38:30.817Z"
+    },
+    {
+      "id": "imagens_4b2c9aff6808",
+      "hash_sha1": "4b2c9aff6808",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/mestre_escola_hanfstaengl_4b2c9aff6808.jpg",
+      "origem": "https://clevelandart.org/art/1940.1123",
+      "licenca": "CC0",
+      "tags": [
+        "escola",
+        "ensino",
+        "professor",
+        "hanfstaengl",
+        "gerrit dou",
+        "o velho mestre-escola"
+      ],
+      "adicionado_em": "2026-12-28T00:38:34.179Z"
+    },
+    {
+      "id": "imagens_7f3e337b936b",
+      "hash_sha1": "7f3e337b936b",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/chuva_vapor_turner_7f3e337b936b.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Turner_-_Rain,_Steam_and_Speed_-_National_Gallery_file.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "máquina",
+        "trem",
+        "progresso",
+        "velocidade",
+        "turner",
+        "chuva vapor e velocidade"
+      ],
+      "adicionado_em": "2026-12-28T00:38:51.320Z"
+    },
+    {
+      "id": "imagens_d2553010e4c1",
+      "hash_sha1": "d2553010e4c1",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/licao_anatomia_rembrandt_d2553010e4c1.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Anatomy_Lesson_of_Dr_Nicolaes_Tulp.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "medicina",
+        "anatomia",
+        "ciência",
+        "corpo",
+        "rembrandt",
+        "a lição de anatomia do dr. tulp"
+      ],
+      "adicionado_em": "2026-12-28T00:39:08.255Z"
+    },
+    {
+      "id": "imagens_0e118fd12784",
+      "hash_sha1": "0e118fd12784",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/justica_tarocchi_0e118fd12784.jpg",
+      "origem": "https://clevelandart.org/art/1924.432.37",
+      "licenca": "CC0",
+      "tags": [
+        "justiça",
+        "balança",
+        "espada",
+        "lei",
+        "mestre dos tarocchi",
+        "iustitia"
+      ],
+      "adicionado_em": "2026-12-28T00:39:13.229Z"
+    },
+    {
+      "id": "imagens_1fa73d2396e2",
+      "hash_sha1": "1fa73d2396e2",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/abadia_friedrich_1fa73d2396e2.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "religião",
+        "fé",
+        "ruína",
+        "cemitério",
+        "friedrich",
+        "abadia no carvalhal"
+      ],
+      "adicionado_em": "2026-12-28T00:39:30.336Z"
+    },
+    {
+      "id": "imagens_849538a11a4e",
+      "hash_sha1": "849538a11a4e",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/criancas_le_nain_849538a11a4e.jpg",
+      "origem": "https://clevelandart.org/art/1958.175.2",
+      "licenca": "CC0",
+      "tags": [
+        "infância",
+        "crianças",
+        "dança",
+        "brincadeira",
+        "le nain",
+        "peasant children dancing"
+      ],
+      "adicionado_em": "2026-12-28T00:39:33.465Z"
+    },
+    {
+      "id": "imagens_a0e5dfa896c3",
+      "hash_sha1": "a0e5dfa896c3",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/sono_da_razao_goya_a0e5dfa896c3.jpg",
+      "origem": "https://clevelandart.org/art/1922.638",
+      "licenca": "CC0",
+      "tags": [
+        "sonho",
+        "sono",
+        "razão",
+        "monstros",
+        "goya",
+        "o sono da razão produz monstros"
+      ],
+      "adicionado_em": "2026-12-28T00:39:37.936Z"
+    },
+    {
+      "id": "imagens_f6af80c33d91",
+      "hash_sha1": "f6af80c33d91",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/davi_e_jonatas_rembrandt_f6af80c33d91.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz._van_Rijn_031.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "amizade",
+        "despedida",
+        "lealdade",
+        "rembrandt",
+        "davi e jônatas"
+      ],
+      "adicionado_em": "2026-12-28T00:41:49.445Z"
+    },
+    {
+      "id": "musicas_a8e4c0e110b6",
+      "hash_sha1": "a8e4c0e110b6",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/espaco_reconforta_komiku_a8e4c0e110b6.mp3",
+      "origem": "https://archive.org/details/komiku-little-cat-in-the-big-wide-space-03-the-space-is-deep",
+      "licenca": "CC0",
+      "tags": [
+        "esperançosa",
+        "mistério",
+        "espaço",
+        "noite",
+        "ambiente",
+        "komiku",
+        "the space is conforting",
+        "little cat in the big wide space"
+      ],
+      "adicionado_em": "2026-12-28T00:48:46.808Z"
+    }
+  ]
+}

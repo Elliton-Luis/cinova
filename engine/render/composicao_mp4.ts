@@ -9,6 +9,9 @@ export type OpcoesComposicao = {
   audioWav: string;
   trechoAudio?: { inicio_s: number; duracao_s: number };
   legendasAss: string | null;
+  camadasAss?: string | null; // canal e progresso
+  pastaDeFontes?: string; // nome de uma pasta ao lado do .ass
+  fontesNaLegenda?: boolean; // a legenda usa a fonte dessa pasta, e não a do sistema
   saidaMp4: string;
   pastaIntermediarios: string;
   larguraAlvo: number;
@@ -30,7 +33,9 @@ function montarFiltros(opts: OpcoesComposicao): string[] {
   const forcaGrao = opts.grao > 0 ? Math.max(1, Math.min(30, Math.round(opts.grao * 45))) : 0;
   if (forcaGrao > 0) filtros.push(`noise=c0s=${forcaGrao}:allf=t+u`);
   // O filtro ass não aceita `C:\` nem aspas no caminho: o FFmpeg roda na pasta do .ass e recebe só o nome.
-  if (opts.legendasAss) filtros.push(`ass=${path.basename(opts.legendasAss)}`);
+  const fontes = opts.pastaDeFontes ? `:fontsdir=${opts.pastaDeFontes}` : '';
+  if (opts.camadasAss) filtros.push(`ass=${path.basename(opts.camadasAss)}${fontes}`);
+  if (opts.legendasAss) filtros.push(`ass=${path.basename(opts.legendasAss)}${opts.fontesNaLegenda ? fontes : ''}`);
   return filtros;
 }
 
@@ -71,7 +76,8 @@ async function codificarMp4(opts: OpcoesComposicao, saidaMp4: string): Promise<v
     '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-shortest', '-movflags', '+faststart',
     '-f', 'mp4', saidaMp4,
   ];
-  const cwd = opts.legendasAss ? path.dirname(path.resolve(opts.legendasAss)) : undefined;
+  const desenhado = opts.legendasAss ?? opts.camadasAss;
+  const cwd = desenhado ? path.dirname(path.resolve(desenhado)) : undefined;
   const codificar = (video: string[], filtrosDoVideo = filtros) =>
     executarProcesso('ffmpeg', [...entrada, '-vf', filtrosDoVideo.join(','), ...video, ...saida], { cwd });
 

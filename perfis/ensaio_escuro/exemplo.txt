@@ -1,0 +1,15 @@
+titulo: A luz e o mar
+perfil: ensaio_escuro
+formato: 16:9
+legendas: false
+canal: Nome do canal
+musica: arquivo="assets/musicas/885108_4bf26f8ba53e.mp3" volume=0.57
+
+== abertura ensaio_frase | corte 3.6s | chapeu="UMA PERGUNTA" texto="Ver uma parte não é conhecer o todo." destaque="o todo"
+~ riser_suave 0 v0.12
+
+== contraste ensaio_comparacao | dissolve 3.6s | esq_titulo="Achar" esq_texto="parece verdade para mim" dir_titulo="Saber" dir_texto="posso mostrar o porquê" carimbo="NÃO É PROVA" carimbo_lado=esquerda foco=direita
+~ carimbo_borracha 1.7 v0.2
+
+== farol ensaio_imagem_texto | dissolve 3.8s | imagem="originais/imagens/farol.jpg" credito="Gravura a partir de Turner. Domínio público." chapeu="UMA IMAGEM" titulo="O farol não apaga a noite" destaque="noite" texto="Ele mostra um trecho. O resto ainda pede atenção."
+~ whoosh_grave 0 v0.14

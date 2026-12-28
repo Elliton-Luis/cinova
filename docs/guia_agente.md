@@ -107,8 +107,20 @@ A legenda é escolha do usuário. Se ele ainda não disse, pergunte antes de esc
 
 - `legendas: true` no cabeçalho coloca a legenda.
 - `legendas: false` no cabeçalho tira a legenda. Use só `true` ou `false`, porque qualquer outro valor desliga.
-- Sem a linha, vale o padrão do perfil. Os 4 perfis atuais mostram legenda.
+- Sem a linha, vale o padrão do perfil. Os 5 perfis atuais mostram legenda.
 - `legenda_tira` é um texto de cena do `colagem_editorial`. A linha `legendas:` não controla esse texto.
+- O vídeo final com fala sai com um arquivo `.srt` ao lado, mesmo com `legendas: false`.
+
+### Nome do canal
+
+A linha `canal: Nome` no cabeçalho mostra o nome no alto do vídeo. Só os perfis com `sobreposicao` no `perfil.json` usam essa linha.
+
+### Música de fundo
+
+A linha `musica: arquivo="..." volume=0.07` no cabeçalho põe a música de fundo. A engine baixa a música durante a fala.
+
+- `musica: nenhuma` faz o vídeo sair sem música, em todos os perfis. O `validar` não avisa.
+- O perfil com `exige_musica_por_padrao` no `perfil.json` avisa quando falta a linha. O `REGRAS.md` dele diz como escolher a faixa e o volume.
 
 ### Idioma
 

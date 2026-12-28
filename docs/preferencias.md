@@ -14,6 +14,7 @@ Estrutura padrão dos vídeos, incluindo minidocumentários (2026-11-29):
 5. **Payoff:** entregar no clímax e na resolução o que o gancho prometeu.
 
 ## Audio
+- **Áudio bruto (2026-12-27)**: o usuário grava de improviso e manda sem tratamento. O tratamento da voz vem depois dos cortes. Perfil de voz aprovado: `youtube` do Veludo. Deixar mais folga de silêncio junto do corte, exceto se houver um som logo ao lado; hesitação grudada na palavra seguinte fica.
 - A narracao manda. Som de fundo so preenche o silencio; efeitos nunca podem ficar altos ou atrapalhar a fala (2026-11-20, pedido 2x).
 - **Musicas de fundo**: sempre colocar musicas de fundo coerentes com o estilo e atmosfera do video (ex.: faixas reais de `assets/musicas/` ou trilha procedural de terror/suspense; 2026-11-20: "vamos colocar musicas de fundo, musicas coerentes com o estilo do video").
 - **Texto digitado na tela**: sempre que for digitar ou o texto aparecer digitado (ex.: cartela `alerta`, `monitor`, `necropsia_1991`), coloque o som de teclado (`teclado`) acompanhando a digitacao (2026-11-20: "sempre que for digitar coloque o som de teclado, sempre que o texto aparecer digiitado"). O pipeline tambem injeta automaticamente se nao houver som explicito.
@@ -42,6 +43,7 @@ Estrutura padrão dos vídeos, incluindo minidocumentários (2026-11-29):
 - Todas as vozes do catalogo (Magpie e Kokoro) foram ouvidas e aprovadas em 2026-11-20, cada uma no seu papel.
 
 ## Visual
+- **Vídeos falados simples (2026-12-27)**: perfil `ensaio_escuro`, com fundo preto, amarelo e vermelho ("eu gosto dessas cores amarelo, vermelho e preto"). Imagens automáticas ou enviadas pelo usuário, sempre livres para uso comercial. Ar intelectual, mas compreensível por qualquer pessoa. Mostrar com imagens reais; criar desenho em código, como nos shorts, só se for realmente preciso. Nunca usar imagem gerada por IA; IA só para melhorar a qualidade de uma imagem real. Nome do canal: Crivo Racional. Símbolo: um corvo e o crivo (disco com furos). Vídeos falados seguem o visual do perfil `ensaio_escuro` (`docs/tasks/t12_visual_editorial.md`): camadas de informação, molduras e legenda. O texto grande é uma síntese útil, e não copia a fala, mas a frase marcante aparece inteira. Palavra estrangeira ou difícil traz o significado, conferido em fonte. Cada ideia fica de 5 a 14 s, com recursos variados. Nada pode ter cara de IA, nem no visual nem no texto. Música de fundo suave e quase imperceptível. As thumbs de referência são inspiração: não copiar, buscar originalidade. Thumb: uma foto, uma frase e outra frase que nega a primeira.
 - **Perfil `colagem_editorial` aprovado e portátil entre IAs (2026-12-25)**: estética de colagem analógica de papel (`#ECE5D8` / `#F1ECE1` / `#FAF7F1` / `#E5DEC9`), tipografia OFL versionada em `assets/fontes/` (`Archivo` + `DM Serif Display` + `IBM Plex Mono` + `Special Elite`), 5 cenas paramétricas em 5 atos (`colagem_duelo`, `colagem_jornal`, `colagem_pilares`, `colagem_balanca` / `termostato`, `colagem_sintese`), tiras de papel na legenda e foley tátil injetado automaticamente na timeline (`docs/formatos/colagem_editorial.md`).
 - **Composição e ritmo (2026-12-10):** preservar a clareza do conteúdo, mas variar a forma de mostrá-lo. Por exemplo, abrir com um detalhe em movimento e revelar o contexto no corte seguinte. A narração deve guiar a descoberta: levantar a pergunta e dar tempo para perceber a resposta na imagem.
 - **Cold Storage #003 (2026-11-22)**: manter o canídeo e as cenas de CFTV com aparência de desenho 2D plano, evitando sombreado volumétrico e ampliação em perspectiva na investida.
@@ -63,3 +65,6 @@ Estrutura padrão dos vídeos, incluindo minidocumentários (2026-11-29):
 - Terminal (`npm run -s cli -- criar --provedor=<id> --modelo=<modelo>`): escolher entre agy, NVIDIA Build (chave existente) e OpenCode, e depois selecionar o modelo (2026-11-21).
 - Formatos aprovados viram documentos em `docs/formatos/` (ver README la).
 - Custos: so servicos gratis ou ja autorizados (magpie usa creditos gratis da NVIDIA).
+- **Acervo variado, sem exagero (2026-12-27)**: poucas imagens por assunto e muitos assuntos, com músicas de climas diferentes. O acervo cresce a cada vídeo: "varie e vá aumentando, assim todo tema vai ser uma imagem pre pronta".
+- **`ensaio_escuro` aprovado em quatro temas (2026-12-27)**: "ficou muito bom, todos os videos, mas faltou a musica". Não aumente as imagens nem os textos sem novo pedido.
+- **Música sem clichê (2026-12-27)**: não usar peças famosas demais. "Manhã", de Grieg, saiu do acervo: "muito batida".

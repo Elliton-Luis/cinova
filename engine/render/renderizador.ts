@@ -1,7 +1,6 @@
 import { existsSync, mkdirSync, readdirSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
 import { escolherGl, type Gl } from '../ambiente/video.ts';
-import { gerarLegendasAss } from '../audio/legendas_ass.ts';
 import type { CenaTimeline, QuadroSegmentoPreview, TimelineProjeto } from '../contratos.ts';
 import { comporMp4FinalOuPrevia } from './composicao_mp4.ts';
 import { decidirEscalaRender, nomeClipeCena } from './escala_de_render.ts';
@@ -9,6 +8,7 @@ import { assinaturaCodigoBase, hashSegmentoCena } from './hash_segmento.ts';
 import { extrairMiniaturaClipe, montarFolhaContatoDeMiniaturas } from './miniaturas.ts';
 import { prepararPublicDirProjeto } from './pasta_publica.ts';
 import { renderizarSegmentos } from './renderizar_segmentos.ts';
+import { escreverSrtAoLado, PASTA_DAS_FONTES, prepararSobreposicoes } from './sobreposicoes.ts';
 
 export { comporMp4FinalOuPrevia, decidirEscalaRender, hashSegmentoCena };
 
@@ -126,17 +126,11 @@ export async function renderizarProjeto2D(opcoes: OpcoesRenderProjeto): Promise<
   const cenaUnica = somenteCenaId ? cenasAlvo[0] : undefined;
   const timelineLegendas = cenaUnica ? recortarFalasNaCena(timeline, cenaUnica) : timeline;
 
-  // Gera legendas .ass se o perfil usar legenda editorial limpa e houver falas
-  let caminhoAss: string | null = null;
-  if (timeline.legendas && timeline.legenda.modo === 'editorial_limpa' && timelineLegendas.falas.length > 0) {
-    caminhoAss = path.join(pastaIntermediarios, 'legendas.ass');
-    gerarLegendasAss(
-      timelineLegendas,
-      caminhoAss,
-      Math.round(timeline.formato.largura * (modo === 'final' ? 1 : escala)),
-      Math.round(timeline.formato.altura * (modo === 'final' ? 1 : escala)),
-    );
-  }
+  const tela = {
+    largura: Math.round(timeline.formato.largura * (modo === 'final' ? 1 : escala)),
+    altura: Math.round(timeline.formato.altura * (modo === 'final' ? 1 : escala)),
+  };
+  const sobreposicoes = prepararSobreposicoes(timeline, timelineLegendas, pastaIntermediarios, tela, cenaUnica ?? { inicio: 0, duracao: timeline.duracao });
 
   aoProgresso?.({
     progresso_pct: 90,
@@ -155,14 +149,19 @@ export async function renderizarProjeto2D(opcoes: OpcoesRenderProjeto): Promise<
           },
         }
       : {}),
-    legendasAss: caminhoAss,
+    legendasAss: sobreposicoes.legendasAss,
+    camadasAss: sobreposicoes.camadasAss,
+    pastaDeFontes: PASTA_DAS_FONTES,
+    fontesNaLegenda: sobreposicoes.fontesDoProjeto,
     saidaMp4,
     pastaIntermediarios,
-    larguraAlvo: Math.round(timeline.formato.largura * (modo === 'final' ? 1 : escala)),
-    alturaAlvo: Math.round(timeline.formato.altura * (modo === 'final' ? 1 : escala)),
+    larguraAlvo: tela.largura,
+    alturaAlvo: tela.altura,
     grao: modo === 'final' ? timeline.grao_1080p : 0,
     modo,
   });
+
+  if (modo === 'final' && !cenaUnica) escreverSrtAoLado(timeline, saidaMp4);
 
   const folhaContatoAbs = path.join(pastaIntermediarios, 'conferir.jpg');
   if (!cenaUnica) {

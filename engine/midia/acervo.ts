@@ -20,6 +20,9 @@ export type IndiceAcervo = {
   itens: ItemAcervo[];
 };
 
+// O índice vai para o Git: nome e caminho de arquivo do usuário não entram nele.
+const DO_USUARIO = /^(input[\\/]|usuario)/;
+
 export function carregarIndiceAcervo(): IndiceAcervo {
   if (!existsSync(ARQ_INDICE_ASSETS)) {
     return { versao: 1, itens: [] };
@@ -83,11 +86,12 @@ export function promoverAssetParaAcervo(
   const origemAbs = path.join(pastaProjeto, asset.caminho_no_projeto);
   if (!existsSync(origemAbs)) return null;
 
+  const doUsuario = DO_USUARIO.test(asset.origem);
   const bytes = readFileSync(origemAbs);
   const hash = createHash('sha1').update(bytes).digest('hex').slice(0, 12);
   const indice = carregarIndiceAcervo();
 
-  const existente = indice.itens.find(
+  const existente = doUsuario ? undefined : indice.itens.find(
     (i) => i.hash_sha1 === hash && existsSync(path.join(RAIZ_DADOS, i.caminho_relativo)),
   );
   if (existente) {
@@ -108,6 +112,7 @@ export function promoverAssetParaAcervo(
   copyFileSync(origemAbs, destinoAbs);
 
   const relRaiz = path.relative(RAIZ_DADOS, destinoAbs).replace(/\\/g, '/');
+  if (doUsuario) return relRaiz;
   indice.itens.push({
     id: `${subpasta}_${hash}`,
     hash_sha1: hash,

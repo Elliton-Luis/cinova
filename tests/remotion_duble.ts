@@ -5,6 +5,7 @@ import { registerHooks } from 'node:module';
 export type RenderPedido = {
   timeline: { cenas: { id: string; params: Record<string, unknown> }[] };
   frameRange: [number, number];
+  exibirLegendaReact?: boolean;
 };
 
 const pedidos: RenderPedido[] = [];
@@ -21,8 +22,10 @@ const DUBLES: Record<string, string> = {
     export const ensureBrowser = async () => {};
     export const openBrowser = async () => ({ close: async () => {} });
     export const selectComposition = async () => ({});
-    export const renderMedia = async ({ inputProps, outputLocation, frameRange, scale }) => {
-      globalThis.rendersPedidos.push(structuredClone({ timeline: inputProps.timeline, frameRange }));
+    export const renderMedia = async ({ serveUrl, inputProps, outputLocation, frameRange, scale }) => {
+      await globalThis.aoRenderizar?.(serveUrl, frameRange);
+      globalThis.rendersPedidos.push(structuredClone({ timeline: inputProps.timeline, frameRange,
+        exibirLegendaReact: inputProps.exibirLegendaReact }));
       const f = inputProps.timeline.formato;
       const fonte = 'color=black:s=' + f.largura * scale + 'x' + f.altura * scale + ':r=' + f.fps;
       const r = spawnSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i', fonte,

@@ -3,7 +3,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { DIR_PERFIS, RAIZ_DADOS } from '../caminhos.ts';
 import type { ManifestoProjeto, RoteiroParsed } from '../contratos.ts';
-import { lerImagemDaCena, localizarImagemDoProjeto } from '../midia/imagens_das_cenas.ts';
+import { listarImagensDaCena, localizarImagemDoProjeto } from '../midia/imagens_das_cenas.ts';
 import { localizarArquivoDoRoteiro } from '../midia/arquivo_do_roteiro.ts';
 import { interpretarRoteiro } from '../roteiro/parser.ts';
 
@@ -56,8 +56,7 @@ export function calcularAssinaturaFinal(manifesto: ManifestoProjeto): string {
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([cena, v]) => [cena, v.caminho, v.busca ?? null, assinarImagem(v.caminho)]),
     imagens_escritas: (roteiro?.cenas ?? [])
-      .map(lerImagemDaCena)
-      .filter(Boolean)
+      .flatMap(listarImagensDaCena)
       .map((imagem) => [imagem, assinarImagem(imagem)]),
     perfil: readFileSync(path.join(DIR_PERFIS, manifesto.perfil, 'perfil.json'), 'utf-8'),
   });

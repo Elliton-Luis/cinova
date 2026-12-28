@@ -9,13 +9,13 @@ __pycache__/
 assets/modelos_tts/*.onnx
 assets/modelos_tts/*.bin
 assets/sons/*.wav
+# Imagem e música novas ficam fora por padrão. Para publicar um item livre do acervo, use git add -f.
 assets/imagens/*
 !assets/imagens/.gitkeep
 assets/musicas/*
 !assets/musicas/.gitkeep
 assets/biblioteca/
 assets/vozes/
-assets/indice.json
 input/*
 !input/.gitkeep
 projetos/*

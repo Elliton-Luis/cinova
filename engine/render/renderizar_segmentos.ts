@@ -6,6 +6,7 @@ import type { Gl } from '../ambiente/video.ts';
 import { DIR_ENGINE } from '../caminhos.ts';
 import type { CenaTimeline, TimelineProjeto } from '../contratos.ts';
 import { extrairMiniaturaClipe } from './miniaturas.ts';
+import { servirPacote, type ServidorDoPacote } from './servidor_do_pacote.ts';
 
 // O padrão do Remotion, 30 s, para o render quando o computador está ocupado.
 const PRAZO_DO_NAVEGADOR_MS = 120_000;
@@ -43,13 +44,13 @@ function removerClipesAntigosDaCena(pastaCenas: string, cenaId: string, escala: 
   }
 }
 
-// Passa de 40 linhas: navegadores, fila e fechamento dividem o mesmo ciclo de vida.
+// Passa de 40 linhas: servidor, navegadores, fila e fechamento dividem o mesmo ciclo de vida.
 export async function renderizarSegmentos(opcoes: OpcoesDosSegmentos): Promise<void> {
   const { timeline, pendentes, publicDir, pastaCenas, escala, gl, aoConcluir } = opcoes;
   // Importados só aqui: os pacotes do Remotion demoram a carregar.
   const { bundle } = await import('@remotion/bundler');
   const { openBrowser, renderMedia, selectComposition } = await import('@remotion/renderer');
-  const serveUrl = await bundle({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir });
+  const pacote = await bundle({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir });
 
   const chromiumOptions = { gl };
   const browserExecutable = process.env.HS_CHROME || undefined;
@@ -60,7 +61,10 @@ export async function renderizarSegmentos(opcoes: OpcoesDosSegmentos): Promise<v
   const inputProps = { timeline, semAudio: true, exibirLegendaReact };
 
   const navegadores: Navegador[] = [];
+  let servidor: ServidorDoPacote | undefined;
   try {
+    servidor = await servirPacote(pacote);
+    const serveUrl = servidor.url;
     for (let i = 0; i < numNav; i++) {
       navegadores.push(await openBrowser('chrome', { chromiumOptions, browserExecutable }));
     }
@@ -113,6 +117,7 @@ export async function renderizarSegmentos(opcoes: OpcoesDosSegmentos): Promise<v
     if (falha) throw falha.reason;
   } finally {
     await Promise.allSettled(navegadores.map((b) => b.close({ silent: true })));
-    rmSync(serveUrl, { recursive: true, force: true });
+    await servidor?.fechar();
+    rmSync(pacote, { recursive: true, force: true });
   }
 }

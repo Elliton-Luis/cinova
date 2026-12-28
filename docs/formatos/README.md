@@ -8,6 +8,7 @@ Cada perfil vive em `perfis/<id>/` com seu contrato técnico (`perfil.json`) e s
 | `documentario_escuro` | `16:9` (aceita `9:16`) | Documentário cinematográfico escuro (`#0B0D12`) com destaque ouro (`#E8B949`), `Barlow Condensed` + `Oswald` + `EB Garamond` e fotos com Ken Burns suave. | `perfis/documentario_escuro/REGRAS.md` |
 | `arquivo_historico` | `16:9` (aceita `9:16`) | Dossiê investigativo sobre mesa escura (`#171411`), fotografias em ficha creme (`#E6DEC8`), `Cinzel` + `Special Elite`. | `perfis/arquivo_historico/REGRAS.md` |
 | `minimalista_dados` | `9:16` (aceita `16:9`) | Grade técnica escura (`#0E1318`) com destaque ciano (`#38BDF8`), `Archivo` + `IBM Plex Mono`, foco em indicadores, economia e tecnologia. | `perfis/minimalista_dados/REGRAS.md` |
+| `ensaio_escuro` | `16:9` (aceita `9:16`) | Ensaio falado de opinião, filosofia e história. Fundo quase preto (`#0C0B0A`), texto marfim (`#F3EDE2`), dourado (`#D4A857`) e vermelho (`#D4695A`), `Gelasio` + `Inter`, imagens reais livres e textos que entram no tempo da voz. | `perfis/ensaio_escuro/REGRAS.md` |
 
 Cada perfil tem um vídeo de exemplo em `perfis/<id>/exemplo.mp4`. A Cabine mostra o vídeo em `Modelos`.
 

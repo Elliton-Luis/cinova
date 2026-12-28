@@ -100,6 +100,20 @@ async function medirMargemFalaFundo(caminhoWav: string, timeline: TimelineProjet
   return r.codigo === 0 ? calcularMargemFalaFundo(r.saida, timeline) : null;
 }
 
+// Só o resumo vale: as linhas por instante também têm "I:" e começam em -70 LUFS.
+export function lerResumoEbur128(log: string): { lufs_integrado: number | null; true_peak_dbtp: number | null } {
+  const inicio = log.lastIndexOf('Summary:');
+  const resumo = inicio < 0 ? '' : log.slice(inicio);
+  const ler = (padrao: RegExp): number | null => {
+    const valor = Number(resumo.match(padrao)?.[1] ?? NaN);
+    return Number.isFinite(valor) ? valor : null;
+  };
+  return {
+    lufs_integrado: ler(/I:\s*(-?[\d.]+)\s*LUFS/),
+    true_peak_dbtp: ler(/Peak:\s*(-?[\d.]+)\s*dBFS/),
+  };
+}
+
 export async function medirAudioEbur128(
   caminhoWav: string,
   timeline: TimelineProjeto,
@@ -112,14 +126,8 @@ export async function medirAudioEbur128(
     executarProcesso('ffmpeg', ['-hide_banner', '-nostats', '-i', caminhoWav, '-af', 'ebur128=peak=true', '-f', 'null', '-']),
     medirMargemFalaFundo(caminhoWav, timeline),
   ]);
-  const log = `${resumo.erro}\n${resumo.saida}`;
-  const mI = log.match(/I:\s*(-?[\d.]+)\s*LUFS/);
-  const mTp = log.match(/Peak:\s*(-?[\d.]+)\s*dBFS/);
-  const lufs = mI ? Number(mI[1]) : null;
-  const tp = mTp ? Number(mTp[1]) : null;
   return {
-    lufs_integrado: lufs !== null && Number.isFinite(lufs) ? lufs : null,
-    true_peak_dbtp: tp !== null && Number.isFinite(tp) ? tp : null,
+    ...lerResumoEbur128(`${resumo.erro}\n${resumo.saida}`),
     margem_fala_fundo_db: margem,
   };
 }
