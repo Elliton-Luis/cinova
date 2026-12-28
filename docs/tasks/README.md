@@ -29,7 +29,7 @@ Cada task tem um contrato (`t0N_<assunto>.md`) e, no fim, uma explicação (`t0N
 | Título que provoca e fala direto com a pessoa, e completa a thumb sem repetir a frase dela. | "gostei desse novo titulo, essa é a ideia" (2026-12-27), sobre "Você não entende a ciência. Você só acredita nela." | Título que só faz sentido para quem viu o vídeo ("O nome disso é fé") |
 | Moldes: sequências prontas de 2 a 4 cenas. Fixa a identidade (cores, letras, molduras, legenda); o agente escolhe obras, ordem, lado, transição e ritmo; uma cena por vídeo é livre. | "esse risco de todo video ficar igual mata, vamos dar essa liberdade, gostei da forma que você separou" (2026-12-27) | Estrutura única para todos os vídeos |
 | A reflexão pessoal é um trecho dentro do vídeo de filosofia, com clima mais íntimo. O vídeo nunca mostra o lugar real nem dado que revele onde o autor vive. | "seria a reflexão dentro desse novo video de filosofia, não videos diferentes"; "iria me expor, onde eu vivo" (2026-12-27) | Perfil separado; foto real do lugar |
-| Clima do trecho pessoal: 1 ou 2 pinturas de paisagem que voltam com outra luz; texto em itálico, só com palavras da fala; sem rótulo, moldura nem barra; corte seco e silêncio na perda. | "gostei das imagens, essa é a ideia" (2026-12-27), sobre `out/clima_pessoal/clima.jpg` | Síntese ou moral escrita na tela |
+| Clima do trecho pessoal: 1 ou 2 pinturas de paisagem que voltam com outra luz; texto em itálico, só com palavras da fala; sem rótulo, moldura nem barra; corte seco e silêncio na perda. | "gostei das imagens, essa é a ideia" (2026-12-27), sobre `out/bastidores/clima_pessoal/clima.jpg` | Síntese ou moral escrita na tela |
 | O acervo livre (imagens, músicas e `assets/indice.json`) vai para o Git, um item por vez, com `git add -f`. | "pode incluir as imagens, o índice e as músicas também" (2026-12-27) | Cada clone buscar tudo de novo |
 | Qualquer agente (Claude, Gemini) deve produzir o vídeo a partir do clone. | "n vou usar o claude mas o gemini" (2026-12-27) | Passos que só existem na conversa |
 
@@ -52,13 +52,24 @@ Medida que apoia o JPEG: quadro JPEG 100 contra PNG tem PSNR médio de 50 dB. A 
 
 ## Próximas
 
-Cada uma terá o seu contrato antes do código.
+Pedido do usuário, 2026-12-27: "separe as ideias"; "prepare todas, pense em tudo". Os contratos estão prontos. O código de cada task espera a ordem do usuário.
 
-Logo depois da T12, antes do catálogo: medir quanto contexto os textos de instrução ocupam para quem cria um vídeo (`AGENTS.md`, `docs/`, `REGRAS.md`, saída dos comandos), o que se repete e o que se contradiz. Só análise, sem retirar nada (usuário, 2026-12-27).
+| Ordem | Contrato | Ideias | Depende de | Tamanho |
+|---|---|---|---|---|
+| feita | `t24_som_do_ensaio.md` | música audível e efeitos | nada | médio |
+| 0 | `t25_transicoes_selos_e_sons.md` | transições novas, selos e mais sons | T24 | grande |
+| 1 | `t13_instrucoes_por_estilo.md` | instruções por estilo | nada | pequeno |
+| 2 | `t14_catalogo_e_memoria.md` | catálogo e memória de uso | nada | médio |
+| 3 | `t15_plano_e_folha_rapida.md` | plano, folha rápida e começo forte | nada | médio |
+| 4 | `t16_fontes_dos_fatos.md` | conferência de fatos | nada | pequeno |
+| 5 | `t17_cena_pessoal_e_som.md` | cena pessoal, silêncio e sons | parada: o usuário vai pensar em outro jeito para a cena | médio |
+| 6 | `t18_moldes.md` | sequências prontas | T14 e T17 | médio |
+| 7 | Refazer o vídeo de teste e medir tempo e tokens | "refaça o video ao fim de tudo" | T13 a T18 | sem código |
+| 8 | `t19_audio_bruto.md` | áudio bruto | escolha do serviço de transcrição | grande |
+| 9 | `t20_pacote_de_publicacao.md` | pacote e legenda em inglês | T14 e T16 | médio |
+| 10 | Publicar um vídeo real | decisão do usuário | T20 | sem código |
+| 11 | `t21_cortes_verticais.md` | cortes verticais | T19 | médio |
+| 12 | `t22_gravador.md` | gravador com "errei" | T19 | grande |
+| 13 | `t23_numeros_do_canal.md` | números do YouTube | vídeo publicado | médio |
 
-No fim de tudo, antes do corte do áudio bruto: refazer o vídeo de teste com o projeto pronto e medir tempo e tokens (usuário, 2026-12-27: "refaça o video ao fim de tudo").
-
-1. Catálogo de imagens e músicas em texto: autor, título, tamanho, ponto do rosto, clima e a ideia que cada item representa, para o agente escolher sem abrir os arquivos.
-2. Áudio bruto: transcrição, lista de cortes para aprovar, corte e tratamento da voz depois do corte.
-3. Pacote de publicação: thumb, título, descrição, capítulos e créditos das imagens.
-4. Gravador na Cabine, com o botão "errei".
+Cada task termina com revisão, explicação e um commit próprio, com o OK do usuário.

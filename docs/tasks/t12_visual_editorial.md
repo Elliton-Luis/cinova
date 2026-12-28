@@ -2,7 +2,7 @@
 
 **Objetivo:** o perfil produz, só com `roteiro.txt`, um vídeo com o visual do teste livre do Gemini, sem os defeitos dele.
 **Fonte:** usuário, 2026-12-27, sobre o vídeo do Gemini: "eu achei o dele incrivel, mais rico"; "Eu prefiro o Gemini com correções"; "Eu gostei da LEgenda, é inclusivo, meu medo é a poluição"; "o texto grande sempre deve ser uma sintese útil, algo que facilita aprender, não uma mera representação"; "textos estrangeiros ou palavras dificeis devem ter seus significados".
-**Referência visual:** `out/teste_livre/carbon/video.mp4` e o código em `out/referencia_aprovada/gemini_carbon/src/`. A pasta `out/` não vai para o Git: copie o que for preciso.
+**Referência visual:** `out/bastidores/teste_livre/carbon/video.mp4` e o código em `out/bastidores/referencia_aprovada/gemini_carbon/src/`. A pasta `out/` não vai para o Git: copie o que for preciso.
 **Base:** T10 e T11. Este contrato manda no visual: cores, fontes, molduras, fundo e organização da tela seguem a referência. Os recursos da T11 (dueto, risco, X, `foco`, `zoom`, `entrada`) continuam e recebem o visual novo.
 
 ## Defeitos da referência que não podem voltar
@@ -41,7 +41,7 @@
 14. Um roteiro da T11 continua válido e recebe o visual novo.
 15. O MP4 final sai com um arquivo `.srt` ao lado, com o mesmo texto e os mesmos tempos da legenda, também quando a legenda está desligada.
 16. `REGRAS.md`: regras do texto (abaixo), quando usar cada cena, um exemplo completo e uma tabela com fala, cópia ruim e síntese boa. O que as regras da T11 dizem contra este contrato sai.
-17. `out/t12/roteiro_referencia.txt` cobre a fala inteira do vídeo de teste, sem avisos de cópia, e vira um vídeo completo.
+17. `out/bastidores/t12/roteiro_referencia.txt` cobre a fala inteira do vídeo de teste, sem avisos de cópia, e vira um vídeo completo.
 
 18. **Leitura sobre a obra:** nenhuma caixa escura com borda visível atrás do texto. A obra inteira escurece de leve, como na referência, e um degradê largo parte da borda da tela até o lado do texto. O escurecimento entra junto com o texto: nunca aparece uma área escura vazia. O contraste do comportamento 9 continua valendo.
 19. **Gravura clara:** uma obra quase toda branca (gravura, diagrama) não estoura a tela. `ensaio_*` aceita `inverter=true` (traço claro em fundo escuro, como as esferas da referência), e a tela cheia reduz o brilho dela.
@@ -89,7 +89,7 @@ Fora desta rodada: o movimento que depende da posição da cena (sugestão 8) e 
 
 ### Defeitos vistos nos quatro vídeos de temas diferentes
 
-Vídeos: `out/temas/{teseu,semmelweis,noite,tulipas}/video.mp4`. Os itens continuam a numeração acima.
+Vídeos: `out/bastidores/temas/{teseu,semmelweis,noite,tulipas}/video.mp4`. Os itens continuam a numeração acima.
 
 11. **Crédito sobre obra clara.** O `credito` em tela cheia não cria uma mancha escura oval. Ele fica legível (contraste mínimo de 4,5) com um escurecimento sem borda visível. Decisão: um degradê reto, da largura inteira da tela, escuro no alto e transparente logo abaixo do crédito. Ele serve também ao nome do canal. Não use elipse nem degradê de canto.
 12. **Quadro vazio.** O quadro da `ensaio_definicao` só aparece junto com o termo. O rótulo pode vir antes, sem o quadro.

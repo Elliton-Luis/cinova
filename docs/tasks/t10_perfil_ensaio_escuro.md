@@ -1,13 +1,13 @@
 # T10: perfil `ensaio_escuro`
 
 **Objetivo:** um perfil simples e bem acabado para vídeos falados de opinião, filosofia e história, com textos que entram no tempo da voz.
-**Fonte:** pedido do usuário de 2026-12-27: "um video mais simples, embora muito bem feito"; "eu gosto dessas cores amarelo, vermelho e preto"; "gostei, pode criar o perfil com esse visual", sobre `out/amostra_visual/amostra_visual.mp4`.
-**Referência visual:** código da amostra aprovada em `out/amostra_visual/src/index.tsx` e as imagens de `out/referencias_ensaio/`. A pasta `out/` não vai para o Git: copie o que for preciso. As imagens mostram a organização da tela; nunca copie textos nem imagens delas.
+**Fonte:** pedido do usuário de 2026-12-27: "um video mais simples, embora muito bem feito"; "eu gosto dessas cores amarelo, vermelho e preto"; "gostei, pode criar o perfil com esse visual", sobre `out/bastidores/amostra_visual/amostra_visual.mp4`.
+**Referência visual:** código da amostra aprovada em `out/bastidores/amostra_visual/src/index.tsx` e as imagens de `out/bastidores/referencias_ensaio/`. A pasta `out/` não vai para o Git: copie o que for preciso. As imagens mostram a organização da tela; nunca copie textos nem imagens delas.
 
 ## Decisões
 - Padrão `16:9`, 24 fps, sem grão. Funciona também em `9:16`.
 - Cores: fundo `#0D0A09`, texto `#EDE6D6`, texto suave `#8F887B`, amarelo `#E0AD3C` (destaque), vermelho `#D9322A` (carimbo e alerta).
-- Fontes OFL: Cormorant Garamond (títulos), Inter (corpo), Bebas Neue (carimbo) e IBM Plex Mono Regular (chapéu e datas). Os arquivos estão em `out/amostra_visual/publico/`.
+- Fontes OFL: Cormorant Garamond (títulos), Inter (corpo), Bebas Neue (carimbo) e IBM Plex Mono Regular (chapéu e datas). Os arquivos estão em `out/bastidores/amostra_visual/publico/`.
 - O fundo tem textura leve e parada, e poucos pontos de poeira. O visual fica parado quando ninguém fala, sem enfeite.
 
 - **Tom** (usuário, 2026-12-27: "um ar intelectual, mas que seja compreensivel por qualquer um, imagens mostrando, evite criar imagens como fazemos nos shorts, exceto se for realmente preciso"): imagens reais primeiro (pintura, gravura, manuscrito, mapa, foto de época). Desenho feito em código só quando nenhuma imagem real mostra a ideia. O texto na tela usa palavras simples e explica o termo difícil na primeira vez. O `REGRAS.md` traz essas regras.

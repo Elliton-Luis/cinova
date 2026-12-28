@@ -2,7 +2,7 @@
 
 **Objetivo:** qualquer agente produz, só com `roteiro.txt` e os comandos do projeto, um vídeo com o estilo do teste aprovado.
 **Fonte:** usuário, 2026-12-27, sobre a terceira versão do vídeo de teste: "agora ficou incrivel". Antes: "eu gostei da transição com o zoom"; "deixe mais dinamico"; "alguns efeitos [...] foram repetidos muitas vezes, ficaram cansativos". Também: "o video será feito no meu pc com o gemini".
-**Referência visual:** `out/referencia_aprovada/index.tsx` e `out/video_v3/previa.mp4`. A pasta `out/` não vai para o Git: copie o que for preciso.
+**Referência visual:** `out/bastidores/referencia_aprovada/index.tsx` e `out/bastidores/video_v3/previa.mp4`. A pasta `out/` não vai para o Git: copie o que for preciso.
 **Base:** T10. Tudo o que o contrato da T10 diz continua valendo, exceto o que este contrato muda.
 
 ## Cenas e parâmetros novos
