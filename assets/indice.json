@@ -864,6 +864,313 @@
         "little cat in the big wide space"
       ],
       "adicionado_em": "2026-12-28T00:48:46.808Z"
+    },
+    {
+      "id": "imagens_0453ebb6c6d0",
+      "hash_sha1": "0453ebb6c6d0",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/moulin_renoir_0453ebb6c6d0.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Auguste_Renoir_-_Dance_at_Le_Moulin_de_la_Galette_-_Mus%C3%A9e_d%27Orsay_RF_2739_(derivative_work_-_AutoContrast_edit_in_LCH_space).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "renoir",
+        "moulin de la galette",
+        "multidão",
+        "festa",
+        "grupo",
+        "amigos"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_20b8d9e72274",
+      "hash_sha1": "20b8d9e72274",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/janela_friedrich_20b8d9e72274.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_018.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "friedrich",
+        "mulher à janela",
+        "espera",
+        "solidão",
+        "desejo",
+        "fomo"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_217cf7fdc117",
+      "hash_sha1": "217cf7fdc117",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/avarento_bosch_217cf7fdc117.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch,_Death_and_the_Miser,_c._1485-1490,_NGA_41645.jpg",
+      "licenca": "CC0",
+      "tags": [
+        "bosch",
+        "a morte e o avarento",
+        "avareza",
+        "ganância",
+        "morte"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_98820293ac5b",
+      "hash_sha1": "98820293ac5b",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/drama_daumier_98820293ac5b.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Honor%C3%A9_Daumier_026.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "daumier",
+        "o drama",
+        "plateia",
+        "teatro",
+        "espetáculo",
+        "público"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_16ab44c6f260",
+      "hash_sha1": "16ab44c6f260",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/familia_steen_16ab44c6f260.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Jan_Havicksz._Steen_-_Het_vrolijke_huisgezin_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "jan steen",
+        "a família alegre",
+        "família",
+        "festa",
+        "casa"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_4aba28daf511",
+      "hash_sha1": "4aba28daf511",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/rua_vermeer_4aba28daf511.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Gezicht_op_huizen_in_Delft,_bekend_als_%27Het_straatje%27_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "vermeer",
+        "a ruela",
+        "casa",
+        "rua",
+        "endereço"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_a3842fe5deca",
+      "hash_sha1": "a3842fe5deca",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/jogadores_cezanne_a3842fe5deca.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Les_Joueurs_de_cartes,_par_Paul_C%C3%A9zanne.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "cézanne",
+        "jogadores de cartas",
+        "jogo",
+        "dupla",
+        "amizade"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_def50f42e34e",
+      "hash_sha1": "def50f42e34e",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/cobradores_marinus_def50f42e34e.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Marinus_Claesz._van_Reymerswaele_001.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "marinus van reymerswaele",
+        "cobradores",
+        "dinheiro",
+        "imposto",
+        "cobiça"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_4f6a6af2a96e",
+      "hash_sha1": "4f6a6af2a96e",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/hobbema_4f6a6af2a96e.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Meindert_Hobbema_001.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "hobbema",
+        "estrada",
+        "caminho",
+        "árvores",
+        "abertura"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_1628b0db34d0",
+      "hash_sha1": "1628b0db34d0",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/midas_crane_1628b0db34d0.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Midas_gold2.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "walter crane",
+        "midas",
+        "ouro",
+        "ganância",
+        "mito"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_acf2a540e627",
+      "hash_sha1": "acf2a540e627",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/cartazes_parry_acf2a540e627.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Parrywatercolour.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "john orlando parry",
+        "cartazes",
+        "propaganda",
+        "anúncio",
+        "rua"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_c0bfbd67f532",
+      "hash_sha1": "c0bfbd67f532",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/barqueiros_renoir_c0bfbd67f532.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "renoir",
+        "almoço dos barqueiros",
+        "amigos",
+        "mesa",
+        "alegria"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_332250fda6af",
+      "hash_sha1": "332250fda6af",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/jogos_bruegel_332250fda6af.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Children%E2%80%99s_Games_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "bruegel",
+        "jogos infantis",
+        "jogo",
+        "brincadeira",
+        "multidão"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_b4b2549f3bed",
+      "hash_sha1": "b4b2549f3bed",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/rico_rembrandt_b4b2549f3bed.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Parable_of_the_Rich_Fool.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "rembrandt",
+        "o rico insensato",
+        "dinheiro",
+        "avareza",
+        "moeda"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_955ef3fa7f58",
+      "hash_sha1": "955ef3fa7f58",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/comedores_van_gogh_955ef3fa7f58.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Van-willem-vincent-gogh-die-kartoffelesser-03850.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "van gogh",
+        "comedores de batata",
+        "pobreza",
+        "mesa",
+        "partilha"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_2cdce7fa6f37",
+      "hash_sha1": "2cdce7fa6f37",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/cambista_massys_2cdce7fa6f37.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Massysm_Quentin_%E2%80%94_The_Moneylender_and_his_Wife_%E2%80%94_1514.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "quentin massys",
+        "cambista",
+        "dinheiro",
+        "moedas",
+        "comércio"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_f9a94331f04e",
+      "hash_sha1": "f9a94331f04e",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/piratas_gregos_f9a94331f04e.jpg",
+      "origem": "https://clevelandart.org/art/95261",
+      "licenca": "CC0",
+      "tags": [
+        "piratas",
+        "navio",
+        "mar",
+        "ataque",
+        "pirataria"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_fcd6ff1f9847",
+      "hash_sha1": "fcd6ff1f9847",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/porta_hammershoi_fcd6ff1f9847.jpg",
+      "origem": "https://clevelandart.org/art/87891",
+      "licenca": "CC0",
+      "tags": [
+        "hammershøi",
+        "porta",
+        "casa",
+        "silêncio",
+        "restrição"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
+    },
+    {
+      "id": "imagens_067c24044eef",
+      "hash_sha1": "067c24044eef",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/refeicao_le_nain_067c24044eef.jpg",
+      "origem": "https://clevelandart.org/art/135141",
+      "licenca": "CC0",
+      "tags": [
+        "le nain",
+        "refeição",
+        "família",
+        "mesa",
+        "partilha"
+      ],
+      "adicionado_em": "2026-12-28T13:26:05.000Z"
     }
   ]
 }
