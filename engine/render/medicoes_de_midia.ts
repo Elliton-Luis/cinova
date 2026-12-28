@@ -71,11 +71,17 @@ export async function medirBrilhoMedioYavg(caminhoMp4: string): Promise<number |
   return Math.round((valores.reduce((a, b) => a + b, 0) / valores.length) * 10) / 10;
 }
 
+// Saída do filtro `ametadata` com o `lavfi.r128.M`: o volume momentâneo de cada instante.
+export function lerLeiturasMomentaneas(saida: string): { t: number; db: number }[] {
+  return [...saida.matchAll(/pts_time:([\d.]+)[\s\S]*?lavfi\.r128\.M=(-?[\d.inf]+)/g)].map((m) => ({
+    t: Number(m[1]),
+    db: Number(m[2]),
+  }));
+}
+
 function calcularMargemFalaFundo(leiturasMomentaneas: string, timeline: TimelineProjeto): number | null {
   const fps = timeline.formato.fps;
-  const leituras = [...leiturasMomentaneas.matchAll(/pts_time:([\d.]+)[\s\S]*?lavfi\.r128\.M=(-?[\d.inf]+)/g)].map(
-    (m) => ({ t: Number(m[1]), db: Number(m[2]) }),
-  );
+  const leituras = lerLeiturasMomentaneas(leiturasMomentaneas);
   const falando = (t: number) =>
     timeline.falas.some((f) => t >= f.inicio / fps + 0.15 && t <= (f.inicio + f.duracao) / fps - 0.1);
   const longe = (t: number) =>

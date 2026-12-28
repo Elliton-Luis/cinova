@@ -1,22 +1,12 @@
 import type { CSSProperties } from 'react';
 import { interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { normalizarPalavra, type PalavraDaFrase } from '../../../engine/roteiro/tempo_dos_elementos.ts';
+import type { PalavraDaFrase } from '../../../engine/roteiro/tempo_dos_elementos.ts';
 import { CLAMP, useTemaPerfil } from '../../_base/params.ts';
 import { useEntrada } from './comum.tsx';
+import { marcarDestaque } from './destaque.ts';
 import { Mascara, useQuadrosDaSubida } from './mascara.tsx';
 
 const DURACAO_DO_RISCO_S = 0.45;
-
-// Palavras do texto que fazem parte do destaque: a sequência exata ou, sem ela, cada palavra igual.
-export function marcarDestaque(termos: string[], destaque: string): boolean[] {
-  const doTexto = termos.map(normalizarPalavra);
-  const procuradas = destaque.split(/\s+/).map(normalizarPalavra).filter(Boolean);
-  const marcas = termos.map(() => false);
-  if (!procuradas.length) return marcas;
-  const inicio = doTexto.findIndex((_, i) => procuradas.every((p, k) => doTexto[i + k] === p));
-  if (inicio >= 0) return marcas.map((_, i) => i >= inicio && i < inicio + procuradas.length);
-  return doTexto.map((p) => procuradas.includes(p));
-}
 
 export type Risco = { marcas: boolean[]; em: number };
 type Trecho = { de: number; ate: number; emenda: boolean };
@@ -73,6 +63,3 @@ export const Frase: React.FC<{
     </div>
   );
 };
-
-export const temPalavrasDoDestaque = (texto: string, destaque: string): boolean =>
-  marcarDestaque(texto.split(/\s+/).filter(Boolean), destaque).some(Boolean);

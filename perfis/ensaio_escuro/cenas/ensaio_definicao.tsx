@@ -1,11 +1,13 @@
+import { useVideoConfig } from 'remotion';
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
 import { Apoio, Moldura, Regua } from './camadas.tsx';
-import { Cena, Chapeu, Surge, useEntrada, useEntradas, useTela } from './comum.tsx';
+import { Cena, Chapeu, Surge, useEntrada, useTela } from './comum.tsx';
 import { comEntrada } from './entrada.tsx';
 import { useImagem, type ImagemCarregada } from './imagem.ts';
 import { TextoQueSobe } from './mascara.tsx';
 import { medirMoldura } from './medidas_da_coluna.ts';
 import { LARGURA_DA_LETRA, tamanhoQueCabe } from './medidas.ts';
+import { entradasDaDefinicao } from './tempos_das_cenas.ts';
 import { filtroDoTom } from './tom.ts';
 
 const ATRASO_DO_SIGNIFICADO = 6;
@@ -50,12 +52,8 @@ const Obra: React.FC<{ params: PropsCena['params']; imagem: ImagemCarregada; em:
 const EnsaioDefinicao: React.FC<PropsCena> = ({ params, duracao, palavras = [], movimento }) => {
   const { u, deitado, area } = useTela();
   const imagem = useImagem(txt(params, 'imagem'));
-  const elemento = (k: string, noComeco = false) => ({ texto: txt(params, k), quando: txt(params, `quando_${k}`), noComeco });
-  const entradas = useEntradas(
-    [elemento('imagem', true), elemento('chapeu', true), elemento('termo', !imagem), elemento('texto')],
-    palavras,
-    duracao,
-  );
+  const { fps } = useVideoConfig();
+  const entradas = entradasDaDefinicao(params, palavras, { duracao, fps });
   const emLinha = deitado && Boolean(imagem);
   const largura = emLinha ? Math.min(880 * u, area.width - 840 * u) : area.width * (deitado ? 0.66 : 1);
   return (

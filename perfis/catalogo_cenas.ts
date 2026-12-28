@@ -1,4 +1,14 @@
 import type { ExemploCena } from './_base/params.ts';
+import {
+  instantesDaComparacao,
+  instantesDaDefinicao,
+  instantesDaEntrada,
+  instantesDaFrase,
+  instantesDaImagem,
+  instantesDaImagemTexto,
+  instantesDoDueto,
+  type InstantesDosElementos,
+} from './ensaio_escuro/instantes_dos_elementos.ts';
 
 export type EspecificacaoCatalogoCena = {
   tipo: string;
@@ -15,11 +25,12 @@ export type EspecificacaoCatalogoCena = {
   parametros_de_sintese?: string[]; // textos que não podem copiar a fala
   parametros_do_texto_grande?: string[]; // com citacao=true, não se repetem na legenda
   limites_de_caracteres?: Record<string, number>; // no lugar do limite do perfil
+  instantes_dos_elementos?: InstantesDosElementos; // onde tocam os sons presos a um parâmetro
 };
 
 const COMUNS_DO_ENSAIO = [
   '../engine/roteiro/tempo_dos_elementos.ts',
-  ...['comum.tsx', 'medidas.ts', 'medidas_do_carimbo.ts', 'texto.tsx', 'carimbo.tsx', 'imagem.ts', 'mascara.tsx', 'entrada.tsx', 'tom.ts', 'enquadramento.ts', 'camadas.tsx', 'obra_cheia.tsx', 'movimento_da_obra.ts', 'sombra.tsx', 'claridade.ts'].map((a) => `ensaio_escuro/cenas/${a}`),
+  ...['comum.tsx', 'medidas.ts', 'medidas_do_carimbo.ts', 'texto.tsx', 'carimbo.tsx', 'imagem.ts', 'mascara.tsx', 'entrada.tsx', 'tom.ts', 'enquadramento.ts', 'camadas.tsx', 'obra_cheia.tsx', 'movimento_da_obra.ts', 'sombra.tsx', 'claridade.ts', 'destaque.ts', 'tempos_das_cenas.ts'].map((a) => `ensaio_escuro/cenas/${a}`),
 ];
 
 export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
@@ -346,6 +357,7 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_frase: {
     tipo: 'ensaio_frase',
+    instantes_dos_elementos: instantesDaFrase,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_frase.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat([]),
     usa_movimento: true,
@@ -382,6 +394,7 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_comparacao: {
     tipo: 'ensaio_comparacao',
+    instantes_dos_elementos: instantesDaComparacao,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_comparacao.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat([]),
     parametros_de_sintese: ['esq_titulo', 'esq_texto', 'dir_titulo', 'dir_texto'],
@@ -413,6 +426,7 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_imagem_texto: {
     tipo: 'ensaio_imagem_texto',
+    instantes_dos_elementos: instantesDaImagemTexto,
     aceita_foto: true,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_imagem_texto.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/medidas_da_coluna.ts', 'ensaio_escuro/cenas/marca_x.tsx']),
@@ -450,6 +464,7 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_imagem: {
     tipo: 'ensaio_imagem',
+    instantes_dos_elementos: instantesDaImagem,
     aceita_foto: true,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_imagem.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/imagem_inteira.tsx', 'ensaio_escuro/cenas/imagem_cheia.tsx', 'ensaio_escuro/cenas/textos_da_imagem.ts']),
@@ -490,6 +505,7 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_definicao: {
     tipo: 'ensaio_definicao',
+    instantes_dos_elementos: instantesDaDefinicao,
     aceita_foto: true,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_definicao.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/medidas_da_coluna.ts']),
@@ -526,6 +542,7 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_mapa: {
     tipo: 'ensaio_mapa',
+    instantes_dos_elementos: instantesDaEntrada,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_mapa.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/mapa_posicoes.ts', 'ensaio_escuro/cenas/parametros.ts']),
     parametros_de_sintese: ['centro'],
@@ -551,6 +568,7 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_linha_tempo: {
     tipo: 'ensaio_linha_tempo',
+    instantes_dos_elementos: instantesDaEntrada,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_linha_tempo.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/linha_eventos.tsx', 'ensaio_escuro/cenas/parametros.ts']),
     parametros_de_sintese: ['titulo', 'subtitulo'],
@@ -578,6 +596,7 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_dueto: {
     tipo: 'ensaio_dueto',
+    instantes_dos_elementos: instantesDoDueto,
     aceita_foto: true,
     campos_de_imagem: ['esq_imagem', 'dir_imagem'],
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_dueto.tsx',
@@ -612,6 +631,7 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_encerramento: {
     tipo: 'ensaio_encerramento',
+    instantes_dos_elementos: instantesDaEntrada,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_encerramento.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat([]),
     sem_nome_do_canal: true,

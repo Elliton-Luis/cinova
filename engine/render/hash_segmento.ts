@@ -20,6 +20,7 @@ export function assinaturaCodigoBase(): string {
     path.join(DIR_ENGINE, 'video/transicoes.tsx'),
     path.join(DIR_PERFIS, 'registro_cenas.ts'),
     path.join(DIR_PERFIS, '_base/params.ts'),
+    path.join(DIR_PERFIS, '_base/leitura_de_params.ts'),
     path.join(DIR_PERFIS, '_base/fontes.ts'),
     path.join(DIR_PERFIS, '_base/midia.ts'),
     path.join(DIR_PERFIS, '_base/papel_editorial.tsx'),
@@ -65,6 +66,8 @@ export function hashSegmentoCena(
     .map((a) => (existsSync(a) ? readFileSync(a, 'utf-8') : c.tipo))
     .join('');
 
+  // `sons` só muda o áudio: a imagem da cena não é refeita.
+  const { sons, ...paramsDaImagem } = c.params;
   const payload = JSON.stringify({
     v: VERSAO_DO_HASH,
     escala,
@@ -83,7 +86,7 @@ export function hashSegmentoCena(
       duracao: c.duracao,
       tipo: c.tipo,
       transicao: c.transicao,
-      params: c.params,
+      params: paramsDaImagem,
     },
     assinaturaMidia: assinarImagemDaCena(c, pastaProjeto),
   });

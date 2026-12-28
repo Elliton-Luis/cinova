@@ -38,29 +38,35 @@ Todo vídeo tem música baixa, do clima do tema, também sem voz. O usuário pod
 
 1. Abra o `assets/indice.json` e leia os itens com `"tipo": "musica"`.
 2. Escolha a faixa pelas `tags`. Exemplo: `meditativo` para filosofia.
-3. Meça o volume da faixa: `ffmpeg -i <faixa> -af ebur128 -f null -`. Leia o valor `I:` do resumo, em LUFS.
-4. Calcule `volume = 10 ^ ((-38 - I) / 20)`.
-5. Escreva no cabeçalho do roteiro `musica: arquivo="..." volume=...`.
-
-O alvo é a música a -38 LUFS: quase imperceptível sob a voz. A engine baixa a música mais um pouco durante a fala.
-
-Em vídeo sem voz, a música é o único som. Troque o -38 por -20 na conta e escolha uma faixa com `I:` de -26 LUFS ou mais alta.
-
-| `I:` da faixa | `volume` |
-|---|---|
-| -15 LUFS | 0.07 |
-| -20 LUFS | 0.13 |
-| -25 LUFS | 0.22 |
-| -30 LUFS | 0.40 |
-| -35 LUFS | 0.70 |
+3. Escreva no cabeçalho `musica: arquivo="..."`, sem `volume`. A engine mede a faixa e acerta o volume.
 
 ```
-musica: arquivo="assets/musicas/<faixa>.mp3" volume=0.07
+musica: arquivo="assets/musicas/<faixa>.mp3"
 ```
-
-Medida com três faixas e 2 minutos de voz: margem entre a fala e o fundo de 25 a 26 dB (o mínimo do `qualidade` é 6 dB).
 
 Para um vídeo sem música, escreva `musica: nenhuma`. Sem essa linha e sem faixa, o `validar` avisa.
+
+## Efeitos sonoros
+1. A cena toca sozinha o som do risco, do carimbo, do termo, da resposta, da imagem emoldurada, das entradas e do encerramento.
+2. Ponha um som só no que a imagem mostra ou na frase mais forte. Na dúvida, não ponha som.
+3. Para pôr um som, escreva `~ carimbo_borracha quando="ciência"` abaixo da cena. Ele toca quando a fala diz a palavra.
+4. Use `quando="ciência#2"` para a segunda vez.
+5. Em `~ relogio 0 v0.7 d3`, `0` é o segundo da cena, `v` o volume, `d` a duração e `dcena` até o fim da cena.
+6. Para ver os sons, execute `npm run -s cli -- referencia sons`.
+7. Uma cena com `~` toca só os sons do `~`.
+8. Escreva `sons=nenhum` no cabeçalho da cena para tirar os sons dela.
+
+Exemplo de tensão: o `relogio` baixo toca na pergunta e para na cena da resposta.
+
+```
+== pergunta ensaio_frase | corte | texto="Você tem certeza?"
+~ relogio 0 v0.7 dcena
+Você tem certeza disso?
+
+== resposta ensaio_frase | corte | texto="Pensar só com certeza?" resposta="Não."
+~ impacto quando="não" v0.37 d2.5
+Pensar só quando tiver certeza? Não.
+```
 
 ## Camadas da tela
 Cada cena mostra no máximo um item de cada camada.
@@ -132,7 +138,7 @@ perfil: ensaio_escuro
 formato: 16:9
 legendas: true
 canal: Crivo Racional
-musica: arquivo="assets/musicas/<faixa>.mp3" volume=0.07
+musica: arquivo="assets/musicas/<faixa>.mp3"
 
 == abertura ensaio_frase | corte | chapeu="ANTES DE COMEÇAR" texto="Não é uma verdade nova." risco="verdade nova"
 Este vídeo não traz uma fonte da verdade, algo que ninguém pensou antes.

@@ -1,9 +1,10 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { calcularEntradaDosElementos, type ElementoDaCena, type PalavraDaCena } from '../../../engine/roteiro/tempo_dos_elementos.ts';
+import type { ElementoDaCena, PalavraDaCena } from '../../../engine/roteiro/tempo_dos_elementos.ts';
 import { useFontesPerfis } from '../../_base/fontes.ts';
 import { CLAMP, useLegendas, useTemaPerfil } from '../../_base/params.ts';
 import { TextoQueSobe } from './mascara.tsx';
+import { calcularEntradas } from './tempos_das_cenas.ts';
 
 const SUAVE = Easing.bezier(0.22, 1, 0.36, 1);
 const PRAZO_DO_COMECO_S = 0.3;
@@ -44,9 +45,7 @@ export function useEntradas(
   duracao: number,
 ): number[] {
   const { fps } = useVideoConfig();
-  // Elemento vazio não conta, mesmo sendo do começo. A imagem leva o seu arquivo como texto.
-  const semVazios = elementos.map((e) => ({ ...e, noComeco: e.noComeco && e.texto.trim() !== '' }));
-  return calcularEntradaDosElementos(semVazios, palavras, { duracao, fps });
+  return calcularEntradas(elementos, palavras, { duracao, fps });
 }
 
 // De 1 a 0 perto de `quadro`: quanto um elemento sozinho ainda ocupa o centro antes de o par chegar.

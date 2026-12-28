@@ -1,4 +1,4 @@
-import type { ItemVerificacaoQualidade, TimelineProjeto } from '../contratos.ts';
+import type { ItemVerificacaoQualidade, PerfilVideo, TimelineProjeto } from '../contratos.ts';
 
 type Medidas = {
   true_peak_dbtp: number | null;
@@ -38,6 +38,20 @@ export function listarAvisosDeQualidade(
   ];
   for (const [ausente, categoria, medida] of ausentes) {
     if (ausente) itens.push(aviso('medicao_ausente', categoria, `Não foi possível medir ${medida}.`));
+  }
+  return itens;
+}
+
+// Só perfis com `mixagem`: quantos efeitos o vídeo tem e quanto a música fica abaixo da voz.
+export function listarItensDeSom(timeline: TimelineProjeto, perfil: PerfilVideo): ItemVerificacaoQualidade[] {
+  if (!perfil.mixagem) return [];
+  const item = (codigo: string, mensagem: string, valor: number): ItemVerificacaoQualidade => ({
+    codigo, categoria: 'audio', status: 'ok', mensagem, valor_medido: valor,
+  });
+  const itens = [item('audio_efeitos', `O vídeo tem ${timeline.sons.length} efeitos sonoros.`, timeline.sons.length)];
+  const db = timeline.musica_abaixo_da_voz_db;
+  if (typeof db === 'number') {
+    itens.push(item('audio_musica_abaixo_da_voz', `A música fica ${db.toFixed(1)} dB abaixo da voz durante a fala.`, db));
   }
   return itens;
 }

@@ -43,7 +43,7 @@ function temImagemUtilizavel(imagem: string, pastaAbs: string): boolean {
 }
 
 // Sem isto a composição ainda pediria ao navegador o arquivo recusado.
-function descartarImagensInutilizaveis(roteiro: RoteiroParsed, pastaAbs: string): void {
+export function descartarImagensInutilizaveis(roteiro: RoteiroParsed, pastaAbs: string): void {
   for (const { cena, campo } of listarAlvos(roteiro)) {
     const imagem = lerImagemDaCena(cena, campo);
     if (imagem && !temImagemUtilizavel(imagem, pastaAbs)) delete cena.params[campo];

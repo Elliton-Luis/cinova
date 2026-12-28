@@ -1,11 +1,11 @@
 import { useVideoConfig } from 'remotion';
-import { quadroMandado, type PalavraDaCena } from '../../../engine/roteiro/tempo_dos_elementos.ts';
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
 import { Carimbo } from './carimbo.tsx';
-import { Cena, useAindaSozinho, useEntrada, useEntradas, useTela } from './comum.tsx';
+import { Cena, useAindaSozinho, useEntrada, useTela } from './comum.tsx';
 import { comEntrada } from './entrada.tsx';
 import { TextoQueSobe } from './mascara.tsx';
 import { alturaDoTexto, LARGURA_DA_LETRA, tamanhoQueCabe } from './medidas.ts';
+import { temposDaComparacao } from './tempos_das_cenas.ts';
 
 type Lado = {
   titulo: string;
@@ -67,25 +67,11 @@ const Quadro: React.FC<Lado> = (lado) => {
   );
 };
 
-// Entradas na ordem da leitura e o momento em que o foco escurece o outro lado.
-function useTemposDaComparacao(params: PropsCena['params'], palavras: PalavraDaCena[], duracao: number) {
-  const { fps } = useVideoConfig();
-  const chaves = ['esq_titulo', 'esq_texto', 'dir_titulo', 'dir_texto', 'carimbo'];
-  const entradas = useEntradas(
-    // O primeiro título entra com a cena, para a tela não começar vazia.
-    chaves.map((k, i) => ({ texto: txt(params, k), quando: txt(params, `quando_${k}`), noComeco: i === 0 })),
-    palavras,
-    duracao,
-  );
-  // Sem `quando_foco`, ou com palavra que não é dita, o foco vem depois dos textos.
-  const emFoco = quadroMandado(txt(params, 'quando_foco'), palavras) ?? Math.max(...entradas.slice(0, 4)) + Math.round(fps * 0.8);
-  return { entradas, emFoco: Math.min(duracao - Math.ceil(fps * 0.7), emFoco) };
-}
-
 const EnsaioComparacao: React.FC<PropsCena> = ({ params, duracao, palavras = [] }) => {
   const entrada = useEntrada();
   const { u, deitado, area } = useTela();
-  const { entradas, emFoco } = useTemposDaComparacao(params, palavras, duracao);
+  const { fps } = useVideoConfig();
+  const { entradas, emFoco } = temposDaComparacao(params, palavras, { duracao, fps });
   const carimbo = txt(params, 'carimbo');
   const foco = txt(params, 'foco');
   const luz = entrada(emFoco, 12);

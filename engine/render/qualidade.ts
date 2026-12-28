@@ -8,7 +8,7 @@ import type {
   TimelineProjeto,
 } from '../contratos.ts';
 import { validarRoteiroContraPerfil } from '../roteiro/validar.ts';
-import { listarAvisosDeQualidade } from './avisos_de_qualidade.ts';
+import { listarAvisosDeQualidade, listarItensDeSom } from './avisos_de_qualidade.ts';
 import { medirAudioEbur128, medirBrilhoMedioYavg, medirDuracaoAudio, medirVideoFfprobe } from './medicoes_de_midia.ts';
 
 // Avalia criterios automaticos de qualidade do perfil. Render concluido != video aprovado.
@@ -150,6 +150,8 @@ export async function avaliarQualidadeProjeto(opts: {
   }
 
   itens.push(...listarAvisosDeQualidade(timeline, { ...aud, brilho_medio_yavg: brilho }, opts.cenasSemImagem ?? []));
+
+  itens.push(...listarItensDeSom(timeline, perfil));
 
   const temFalha = itens.some((i) => i.status === 'falha');
   const relatorio: RelatorioQualidade = {

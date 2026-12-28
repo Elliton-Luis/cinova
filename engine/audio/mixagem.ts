@@ -1,37 +1,140 @@
-import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, statSync } from 'node:fs';
+import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { executarProcesso } from '../ambiente/processos.ts';
-import type { TimelineProjeto } from '../contratos.ts';
+import type { MixagemPerfil, SomTimeline, TimelineProjeto } from '../contratos.ts';
+import { adicionarVoz } from './barramento_de_voz.ts';
+import {
+  criarGrafo,
+  gravarNo,
+  juntarNos,
+  PREPARO_DO_AUDIO,
+  rodarFfmpeg,
+  SR_FINAL,
+  type GrafoDeAudio,
+} from './grafo_ffmpeg.ts';
+import {
+  escolherVolumeDaMusica,
+  filtroDaReducao,
+  filtroDasPontas,
+  montarMusicaContinua,
+} from './musica_de_fundo.ts';
+import { filtroDoPicoDosEfeitos, limitarVolumeDoEfeito } from './teto_dos_efeitos.ts';
 
-const SR_FINAL = 48000;
+const REDUCAO_PADRAO_DA_MUSICA = 'sidechaincompress=threshold=0.015:ratio=10:attack=20:release=500:makeup=1';
 
-async function rodarFfmpeg(args: string[]): Promise<void> {
-  const r = await executarProcesso('ffmpeg', ['-v', 'error', '-y', ...args]);
-  if (r.codigo !== 0) {
-    throw new Error(`FFmpeg falhou na mixagem de áudio: ${r.erro || r.saida}`);
-  }
+type Pedido = {
+  timeline: TimelineProjeto;
+  pastaIntermediarios: string;
+  totalSeg: number;
+  lufsVoz: number;
+  ajustes?: MixagemPerfil;
+};
+
+async function adicionarEfeito(grafo: GrafoDeAudio, s: SomTimeline, pedido: Pedido): Promise<string> {
+  const { fps } = pedido.timeline.formato;
+  const durS = s.duracao ? s.duracao / fps : 0;
+  const corte = durS
+    ? `atrim=0:${durS.toFixed(3)},afade=t=out:st=${Math.max(0, durS - 0.5).toFixed(3)}:d=0.5,`
+    : '';
+  const volume = pedido.ajustes ? await limitarVolumeDoEfeito(s.arquivo, corte, s.volume) : s.volume;
+  const i = grafo.adicionar(['-i', s.arquivo]);
+  const atrasoMs = Math.round((s.inicio / fps) * 1000);
+  grafo.filtros.push(`[${i}:a]${PREPARO_DO_AUDIO},${corte}volume=${volume.toFixed(3)},adelay=${atrasoMs}|${atrasoMs}[s${i}]`);
+  return `[s${i}]`;
 }
 
-async function normalizarVoz(origemAbs: string, pastaInterm: string, lufsAlvo = -16): Promise<string> {
-  const h = createHash('sha1').update(origemAbs).update(String(lufsAlvo)).digest('hex').slice(0, 10);
-  const destino = path.join(pastaInterm, 'falas_norm', `${h}_${path.basename(origemAbs)}.wav`);
-  if (existsSync(destino) && statSync(destino).mtimeMs >= statSync(origemAbs).mtimeMs) {
-    return destino;
+// Barramento de efeitos. Com o bloco `mixagem`, o pico fica no teto aprovado.
+async function adicionarEfeitos(grafo: GrafoDeAudio, pedido: Pedido): Promise<string | null> {
+  const nos: string[] = [];
+  for (const s of pedido.timeline.sons) {
+    if (existsSync(s.arquivo)) nos.push(await adicionarEfeito(grafo, s, pedido));
   }
-  mkdirSync(path.dirname(destino), { recursive: true });
+  if (!nos.length) return null;
+  const barramento = juntarNos(grafo, nos, 'fx_raw');
+  if (!pedido.ajustes) return barramento;
+  const T = pedido.totalSeg.toFixed(3);
+  grafo.filtros.push(`${barramento}apad,atrim=0:${T},${filtroDoPicoDosEfeitos(pedido.ajustes)}[fx_teto]`);
+  return '[fx_teto]';
+}
+
+// Mede a faixa contra a voz antes da mixagem final.
+async function adicionarMusicaMedida(grafo: GrafoDeAudio, faixaAbs: string, ajustes: MixagemPerfil, pedido: Pedido) {
+  const { timeline, pastaIntermediarios, totalSeg } = pedido;
+  mkdirSync(pastaIntermediarios, { recursive: true });
+  const musicaWav = path.join(pastaIntermediarios, 'musica_continua.wav');
+  await montarMusicaContinua(faixaAbs, totalSeg, musicaWav);
+
+  const grafoDaVoz = criarGrafo();
+  const voz = await adicionarVoz(grafoDaVoz, timeline, pastaIntermediarios, pedido.lufsVoz);
+  const vozWav = voz ? path.join(pastaIntermediarios, 'barramento_voz.wav') : null;
+  if (voz && vozWav) await gravarNo(grafoDaVoz, voz, vozWav);
+
+  const escolha = await escolherVolumeDaMusica({
+    musicaWav,
+    vozWav,
+    falas: timeline.falas,
+    fps: timeline.formato.fps,
+    ajustes,
+    volumeDoRoteiro: timeline.musica?.medir_volume ? undefined : timeline.musica?.volume,
+  });
+  const i = grafo.adicionar(['-i', musicaWav]);
+  grafo.filtros.push(`[${i}:a]volume=${escolha.volume.toFixed(5)}[mus]`);
+  return { no: '[mus]', musica_abaixo_da_voz_db: escolha.musica_abaixo_da_voz_db };
+}
+
+async function adicionarMusica(grafo: GrafoDeAudio, faixaAbs: string | undefined, pedido: Pedido) {
+  const { timeline, ajustes, totalSeg } = pedido;
+  if (!faixaAbs || !existsSync(faixaAbs) || !timeline.musica) return null;
+  if (ajustes) return adicionarMusicaMedida(grafo, faixaAbs, ajustes, pedido);
+  const i = grafo.adicionar(['-stream_loop', '-1', '-i', faixaAbs]);
+  grafo.filtros.push(
+    `[${i}:a]${PREPARO_DO_AUDIO},atrim=0:${totalSeg.toFixed(3)},volume=${timeline.musica.volume.toFixed(3)},${filtroDasPontas(totalSeg)}[mus]`,
+  );
+  return { no: '[mus]', musica_abaixo_da_voz_db: undefined };
+}
+
+type Barramentos = { voz: string | null; musica: string | null; efeitos: string | null };
+
+// Com voz, a música abaixa na fala. Os efeitos aprovados não abaixam: só os dos outros perfis.
+function ligarNaVoz(grafo: GrafoDeAudio, { voz, musica, efeitos }: Barramentos, ajustes?: MixagemPerfil): string[] {
+  const abaixaEfeitos = Boolean(efeitos) && !ajustes;
+  if (!voz) return [efeitos, musica].filter((no): no is string => no !== null);
+  const ramos = 1 + (musica ? 1 : 0) + (abaixaEfeitos ? 1 : 0);
+  const finais: string[] = [];
+  if (ramos === 1) finais.push(voz);
+  else {
+    grafo.filtros.push(`${voz}asplit=${ramos}[voz0]${musica ? '[sc_mus]' : ''}${abaixaEfeitos ? '[sc_fx]' : ''}`);
+    finais.push('[voz0]');
+  }
+  if (musica) {
+    grafo.filtros.push(`${musica}[sc_mus]${ajustes ? filtroDaReducao(ajustes) : REDUCAO_PADRAO_DA_MUSICA}[bg_duck]`);
+    finais.push('[bg_duck]');
+  }
+  if (abaixaEfeitos) {
+    grafo.filtros.push(`${efeitos}[sc_fx]sidechaincompress=threshold=0.04:ratio=3:attack=15:release=280:makeup=1[fx_duck]`);
+    finais.push('[fx_duck]');
+  } else if (efeitos) finais.push(efeitos);
+  return finais;
+}
+
+async function gravarSaida(grafo: GrafoDeAudio, finais: string[], pedido: Pedido, saidaWavAbs: string): Promise<void> {
+  const limiteAmostras = Math.max(1, Math.round(pedido.totalSeg * SR_FINAL));
+  // Sem `level=0` o limitador sobe o volume todo, e o teto dos efeitos deixaria de valer.
+  const limitador = pedido.ajustes ? 'alimiter=limit=0.8:level=0:latency=1' : 'alimiter=limit=0.84:latency=1';
+  grafo.filtros.push(
+    `${finais.join('')}amix=inputs=${finais.length}:normalize=0:duration=longest,apad,atrim=end_sample=${limiteAmostras},${limitador}[saida]`,
+  );
   await rodarFfmpeg([
-    '-i',
-    origemAbs,
-    '-af',
-    `loudnorm=I=${lufsAlvo.toFixed(1)}:TP=-1.5:LRA=11`,
+    ...grafo.entradas,
+    '-filter_complex',
+    grafo.filtros.join(';'),
+    '-map',
+    '[saida]',
     '-ar',
     String(SR_FINAL),
     '-ac',
     '2',
-    destino,
+    saidaWavAbs,
   ]);
-  return destino;
 }
 
 // Mixa voz (audio unico ElevenLabs OU clipes TTS) + foley + musica opcional com sidechain ducking.
@@ -42,120 +145,23 @@ export async function mixarAudioProjeto(
   saidaWavAbs: string,
   caminhoMusicaAbs?: string,
   lufsVoz = -16,
-): Promise<void> {
+  ajustes?: MixagemPerfil,
+): Promise<{ musica_abaixo_da_voz_db?: number }> {
   mkdirSync(path.dirname(saidaWavAbs), { recursive: true });
-  const fps = timeline.formato.fps;
-  const totalSeg = timeline.duracao / fps;
-  const T = totalSeg.toFixed(3);
-  const limiteAmostras = Math.max(1, Math.round(totalSeg * SR_FINAL));
+  const totalSeg = timeline.duracao / timeline.formato.fps;
+  const pedido: Pedido = { timeline, pastaIntermediarios, totalSeg, lufsVoz, ajustes };
 
-  const entradas: string[] = [];
-  const filtros: string[] = [];
-  let idxEntrada = 0;
-  const addEntrada = (args: string[]) => {
-    entradas.push(...args);
-    return idxEntrada++;
-  };
-  const prep = `aresample=${SR_FINAL},aformat=channel_layouts=stereo`;
+  const grafo = criarGrafo();
+  const voz = await adicionarVoz(grafo, timeline, pastaIntermediarios, lufsVoz);
+  const efeitos = await adicionarEfeitos(grafo, pedido);
+  const musica = await adicionarMusica(grafo, caminhoMusicaAbs, pedido);
 
-  // 1. Barramento de Voz
-  const nosVoz: string[] = [];
-  if (timeline.audio_unico) {
-    const norm = await normalizarVoz(timeline.audio_unico, pastaIntermediarios, lufsVoz);
-    const i = addEntrada(['-i', norm]);
-    filtros.push(`[${i}:a]${prep},apad,atrim=0:${T}[voz_unica]`);
-    nosVoz.push('[voz_unica]');
-  } else {
-    for (const f of timeline.falas) {
-      const norm = await normalizarVoz(f.arquivo, pastaIntermediarios, lufsVoz);
-      const i = addEntrada(['-i', norm]);
-      const atrasoAmostras = Math.round((f.inicio * SR_FINAL) / fps);
-      filtros.push(`[${i}:a]${prep},adelay=${atrasoAmostras}S|${atrasoAmostras}S[f${i}]`);
-      nosVoz.push(`[f${i}]`);
-    }
+  if (!voz && !efeitos && !musica) {
+    await rodarFfmpeg(['-f', 'lavfi', '-i', `anullsrc=r=${SR_FINAL}:cl=stereo`, '-t', totalSeg.toFixed(3), saidaWavAbs]);
+    return {};
   }
 
-  // 2. Barramento de Foley / Efeitos
-  const nosFoley: string[] = [];
-  for (const s of timeline.sons) {
-    if (!existsSync(s.arquivo)) continue;
-    const i = addEntrada(['-i', s.arquivo]);
-    const atrasoMs = Math.round((s.inicio / fps) * 1000);
-    const durS = s.duracao ? s.duracao / fps : 0;
-    const corte = durS
-      ? `atrim=0:${durS.toFixed(3)},afade=t=out:st=${Math.max(0, durS - 0.5).toFixed(3)}:d=0.5,`
-      : '';
-    filtros.push(`[${i}:a]${prep},${corte}volume=${s.volume.toFixed(3)},adelay=${atrasoMs}|${atrasoMs}[s${i}]`);
-    nosFoley.push(`[s${i}]`);
-  }
-
-  // 3. Barramento de Musica de Fundo (opcional)
-  const nosMusica: string[] = [];
-  if (caminhoMusicaAbs && existsSync(caminhoMusicaAbs) && timeline.musica) {
-    const i = addEntrada(['-stream_loop', '-1', '-i', caminhoMusicaAbs]);
-    const fadeOutIni = Math.max(0, totalSeg - 2.2).toFixed(3);
-    filtros.push(
-      `[${i}:a]${prep},atrim=0:${T},volume=${timeline.musica.volume.toFixed(3)},afade=t=in:d=1.2,afade=t=out:st=${fadeOutIni}:d=2.2[mus]`,
-    );
-    nosMusica.push('[mus]');
-  }
-
-  if (nosVoz.length === 0 && nosFoley.length === 0 && nosMusica.length === 0) {
-    await rodarFfmpeg(['-f', 'lavfi', '-i', `anullsrc=r=${SR_FINAL}:cl=stereo`, '-t', T, saidaWavAbs]);
-    return;
-  }
-
-  const submix = (lista: string[], nome: string): string => {
-    if (lista.length === 1) return lista[0];
-    filtros.push(`${lista.join('')}amix=inputs=${lista.length}:normalize=0:duration=longest[${nome}]`);
-    return `[${nome}]`;
-  };
-
-  const finais: string[] = [];
-  if (nosVoz.length > 0) {
-    const busVoz = submix(nosVoz, 'voz_raw');
-    filtros.push(`${busVoz}apad,atrim=0:${T}[voz]`);
-    const ramos = 1 + (nosMusica.length ? 1 : 0) + (nosFoley.length ? 1 : 0);
-    if (ramos === 1) {
-      finais.push('[voz]');
-    } else {
-      filtros.push(
-        `[voz]asplit=${ramos}[voz0]${nosMusica.length ? '[sc_mus]' : ''}${nosFoley.length ? '[sc_fx]' : ''}`,
-      );
-      finais.push('[voz0]');
-      if (nosMusica.length) {
-        const busMus = submix(nosMusica, 'bg_raw');
-        filtros.push(
-          `${busMus}[sc_mus]sidechaincompress=threshold=0.015:ratio=10:attack=20:release=500:makeup=1[bg_duck]`,
-        );
-        finais.push('[bg_duck]');
-      }
-      if (nosFoley.length) {
-        const busFx = submix(nosFoley, 'fx_raw');
-        filtros.push(
-          `${busFx}[sc_fx]sidechaincompress=threshold=0.04:ratio=3:attack=15:release=280:makeup=1[fx_duck]`,
-        );
-        finais.push('[fx_duck]');
-      }
-    }
-  } else {
-    finais.push(...nosFoley, ...nosMusica);
-  }
-
-  filtros.push(
-    `${finais.join('')}amix=inputs=${finais.length}:normalize=0:duration=longest,apad,atrim=end_sample=${limiteAmostras},alimiter=limit=0.84:latency=1[saida]`,
-  );
-
-  await rodarFfmpeg([
-    ...entradas,
-    '-filter_complex',
-    filtros.join(';'),
-    '-map',
-    '[saida]',
-    '-ar',
-    String(SR_FINAL),
-    '-ac',
-    '2',
-    saidaWavAbs,
-  ]);
+  const finais = ligarNaVoz(grafo, { voz, efeitos, musica: musica?.no ?? null }, ajustes);
+  await gravarSaida(grafo, finais, pedido, saidaWavAbs);
+  return { musica_abaixo_da_voz_db: musica?.musica_abaixo_da_voz_db };
 }

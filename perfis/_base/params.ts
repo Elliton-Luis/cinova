@@ -18,8 +18,7 @@ export type ExemploCena = {
 
 export const CLAMP = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' } as const;
 
-export const txt = (p: Record<string, unknown>, k: string, padrao = ''): string =>
-  typeof p[k] === 'string' ? (p[k] as string) : p[k] !== undefined ? String(p[k]) : padrao;
+export { txt } from './leitura_de_params.ts';
 
 export const num = (p: Record<string, unknown>, k: string, padrao = 0): number =>
   typeof p[k] === 'number' && Number.isFinite(p[k]) ? (p[k] as number) : padrao;

@@ -1,13 +1,16 @@
+import { useVideoConfig } from 'remotion';
 import { quadroMandado } from '../../../engine/roteiro/tempo_dos_elementos.ts';
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
 import { Apoio, Moldura, Regua, Significado } from './camadas.tsx';
 import { Carimbo } from './carimbo.tsx';
-import { Cena, Chapeu, useEntrada, useEntradas, useTela } from './comum.tsx';
+import { Cena, Chapeu, useEntrada, useTela } from './comum.tsx';
 import { comEntrada } from './entrada.tsx';
 import { useImagem, type ImagemCarregada } from './imagem.ts';
 import { MarcaX, useEscurecimento, type PropsMarca } from './marca_x.tsx';
 import { ajustarColuna, medirMoldura } from './medidas_da_coluna.ts';
-import { Frase, temPalavrasDoDestaque } from './texto.tsx';
+import { temPalavrasDoDestaque } from './destaque.ts';
+import { entradasDaImagemTexto } from './tempos_das_cenas.ts';
+import { Frase } from './texto.tsx';
 import { filtroDoTom } from './tom.ts';
 
 type PropsObra = { params: PropsCena['params']; movimento: PropsCena['movimento']; imagem: ImagemCarregada; em: number; marca: PropsMarca | null; teto: number };
@@ -64,28 +67,14 @@ const Coluna: React.FC<PropsColuna> = (p) => {
   );
 };
 
-function useTempos(params: PropsCena['params'], palavras: PropsCena['palavras'] & object, duracao: number) {
-  const elemento = (k: string, valor: string, noComeco = false) => ({ texto: valor, quando: txt(params, `quando_${k}`), noComeco });
-  const de = (k: string, noComeco = false) => elemento(k, txt(params, k), noComeco);
-  const textoAbre = !['imagem', 'chapeu', 'titulo'].some((k) => txt(params, k));
-  return useEntradas(
-    [
-      de('imagem', true), de('chapeu', true), de('titulo', true), de('texto', textoAbre),
-      elemento('termo', txt(params, 'termo') || txt(params, 'significado')),
-      elemento('marca', txt(params, 'marca').toLowerCase() === 'x' ? 'x' : ''), de('carimbo'),
-    ],
-    palavras,
-    duracao,
-  );
-}
-
 const EnsaioImagemTexto: React.FC<PropsCena> = ({ params, duracao, palavras = [], movimento }) => {
   const tela = useTela();
   const { u, deitado, area } = tela;
   const imagem = useImagem(txt(params, 'imagem'));
   const [chapeu, titulo, texto, carimbo, destaque, termo, significado] = ['chapeu', 'titulo', 'texto', 'carimbo', 'destaque', 'termo', 'significado'].map((k) => txt(params, k));
   const solto = destaque && !temPalavrasDoDestaque(`${titulo} ${texto}`, destaque) ? destaque : '';
-  const entradas = useTempos(params, palavras, duracao);
+  const { fps } = useVideoConfig();
+  const entradas = entradasDaImagemTexto(params, palavras, { duracao, fps });
   // O destaque fora do texto entra com o título e não segura os outros.
   const emSolto = quadroMandado(txt(params, 'quando_destaque'), palavras) ?? entradas[2];
   const emLinha = deitado && Boolean(imagem);

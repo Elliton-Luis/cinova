@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { RAIZ_DADOS } from '../caminhos.ts';
 import type { ManifestoProjeto, PerfilVideo, RoteiroParsed, TimelineProjeto } from '../contratos.ts';
-import { aplicarVinculosDeImagens, listarCenasSemImagem } from '../midia/imagens_das_cenas.ts';
+import { aplicarVinculosDeImagens, descartarImagensInutilizaveis, listarCenasSemImagem } from '../midia/imagens_das_cenas.ts';
 import { carregarPerfil } from '../perfis_loader.ts';
 import { avaliarQualidadeProjeto } from '../render/qualidade.ts';
 import {
@@ -61,6 +61,8 @@ export async function reavaliarVideoFinal(manifesto: ManifestoProjeto): Promise<
   mkdirSync(path.join(pastaAbs, 'intermediarios'), { recursive: true });
   const { textoRoteiro, roteiro } = lerRoteiroDoProjeto(manifesto, perfil, pastaAbs);
   aplicarVinculosDeImagens(roteiro, manifesto.imagens_por_cena);
+  // Como na prévia e no final: a imagem sem arquivo não conta no hash nem nos sons.
+  descartarImagensInutilizaveis(roteiro, pastaAbs);
 
   const hashAudioIn = calcularHashAudio(textoRoteiro, roteiro, manifesto, perfil, pastaAbs);
   let timeline = lerTimelineEmCache(manifesto, hashAudioIn, roteiro, pastaAbs);

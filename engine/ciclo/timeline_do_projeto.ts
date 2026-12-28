@@ -6,6 +6,7 @@ import { mixarAudioProjeto } from '../audio/mixagem.ts';
 import { listarNomesSonsRoteiro, montarTimelineProjeto } from '../audio/timeline.ts';
 import type { ManifestoProjeto, PerfilVideo, RoteiroParsed, TimelineProjeto } from '../contratos.ts';
 import { localizarArquivoDoRoteiro } from '../midia/arquivo_do_roteiro.ts';
+import { camposDeImagem, lerImagemDaCena } from '../midia/imagens_das_cenas.ts';
 import { normalizarIdioma } from '../roteiro/idiomas.ts';
 import { localizarMusicaDoRoteiro } from '../midia/musica_do_roteiro.ts';
 import { dividirTextoSemEspacos, marcaDoAlinhamento } from '../roteiro/palavras.ts';
@@ -48,6 +49,13 @@ function localizarAudioOriginal(
   return localizarArquivoDoRoteiro(roteiro.audio_externo, pastaAbs, 'audio') ?? undefined;
 }
 
+// Só com regra `com` a imagem que aparece ou some muda os sons. O alinhamento tem o cache dele.
+function assinarImagensComSom(roteiro: RoteiroParsed, perfil: PerfilVideo): string {
+  if (!Object.values(perfil.foley_padrao).flat().some((r) => r.com)) return '';
+  const presentes = roteiro.cenas.map((c) => camposDeImagem(c.tipo).filter((campo) => lerImagemDaCena(c, campo)).join(','));
+  return `|imagens:${presentes.join(';')}`;
+}
+
 export function calcularHashAudio(
   textoRoteiro: string,
   roteiro: RoteiroParsed,
@@ -59,7 +67,7 @@ export function calcularHashAudio(
   const assinaturaAudio =
     audio && existsSync(audio) ? `${statSync(audio).size}:${Math.round(statSync(audio).mtimeMs)}` : 'sem_arq';
   const marca = marcaDoAlinhamento(roteiro.cenas.flatMap((c) => c.falas.map((f) => f.texto)));
-  return hashTexto(`${textoRoteiro}|${manifesto.modo_voz}|${assinaturaAudio}|${JSON.stringify(perfil)}${marca}`);
+  return hashTexto(`${textoRoteiro}|${manifesto.modo_voz}|${assinaturaAudio}|${JSON.stringify(perfil)}${marca}${assinarImagensComSom(roteiro, perfil)}`);
 }
 
 export function lerTimelineEmCache(
@@ -120,13 +128,15 @@ export async function mixarTimelineDoProjeto(
   saidaWav: string,
 ): Promise<void> {
   const musicaAbs = localizarMusicaDoRoteiro(roteiro, pastaAbs);
-  await mixarAudioProjeto(
+  const medidas = await mixarAudioProjeto(
     timeline,
     path.join(pastaAbs, 'intermediarios'),
     saidaWav,
     musicaAbs,
     perfil.qualidade.lufs_alvo_com_voz,
+    perfil.mixagem,
   );
+  Object.assign(timeline, medidas);
 }
 
 export function salvarTimelineEmCache(timeline: TimelineProjeto, pastaAbs: string): void {

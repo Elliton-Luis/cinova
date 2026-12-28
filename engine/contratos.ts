@@ -69,6 +69,19 @@ export type RegraFoleyCena = {
   max_em_s?: number;
   volume: number;
   duracao_s?: number;
+  com?: string; // nome de um parâmetro da cena: toca quando o elemento dele aparece
+  valor?: string; // com `com`: só com esse valor do parâmetro
+  prioridade?: number; // no conflito de intervalo, o maior ganha
+};
+
+// Música medida e teto dos efeitos. Sem o bloco, a mixagem é a padrão.
+export type MixagemPerfil = {
+  musica_abaixo_da_voz_db: number;
+  musica_reducao_razao: number;
+  musica_reducao_limite: number;
+  efeito_pico_max_dbfs: number;
+  intervalo_min_s?: number; // entre dois sons automáticos
+  efeitos_max_por_minuto?: number; // acima disso o `validar` avisa
 };
 
 export type CriteriosQualidadePerfil = {
@@ -107,6 +120,7 @@ export type PerfilVideo = {
   legenda: ConfigLegendaPerfil;
   cenas_permitidas: string[];
   foley_padrao: Record<string, RegraFoleyCena[]>;
+  mixagem?: MixagemPerfil;
   qualidade: CriteriosQualidadePerfil;
   regras_md?: string; // carregado automaticamente de perfis/<id>/REGRAS.md
 };
@@ -130,6 +144,7 @@ export type FalaCena = {
 export type SomCena = {
   som: string;
   em?: number;
+  quando?: string; // "palavra" ou "palavra#2" da fala da cena
   volume?: number;
   duracao?: number | 'cena';
 };
@@ -152,7 +167,7 @@ export type RoteiroParsed = {
   perfil: string;
   formato: FormatoVideo;
   audio_externo?: string; // caminho relativo ao projeto (ex.: originais/voz.mp3)
-  musica?: { arquivo: string; volume: number };
+  musica?: { arquivo: string; volume: number; medir_volume?: true }; // `medir_volume`: o roteiro não disse
   sem_musica?: boolean; // `musica: nenhuma`: pedido de vídeo sem música
   legendas: boolean;
   vozes: Record<string, ConfigVozRoteiro>;
@@ -202,7 +217,8 @@ export type TimelineProjeto = {
   vinheta: number;
   metodo_alinhamento?: string;
   audio_unico?: string; // quando sincronizado com 1 audio externo inteiro (ElevenLabs)
-  musica?: { arquivo: string; volume: number };
+  musica?: { arquivo: string; volume: number; medir_volume?: true };
+  musica_abaixo_da_voz_db?: number; // medido na mixagem
   cenas: CenaTimeline[];
   falas: FalaTimeline[];
   sons: SomTimeline[];

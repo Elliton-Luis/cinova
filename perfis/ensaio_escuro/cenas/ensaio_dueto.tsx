@@ -1,8 +1,7 @@
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import { quadroMandado, type PalavraDaCena } from '../../../engine/roteiro/tempo_dos_elementos.ts';
 import { CLAMP, txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
 import { ImgObrigatoria } from '../../_base/midia.ts';
-import { Cena, useAindaSozinho, useEntrada, useEntradas, useTela } from './comum.tsx';
+import { Cena, useAindaSozinho, useEntrada, useTela } from './comum.tsx';
 import { CreditoSobreObra } from './camadas.tsx';
 import { ColunaSobreObra, useColunaSobreObra } from './sombra.tsx';
 import { entreCaixas, medirDueto, type Caixa } from './dueto_medidas.ts';
@@ -10,27 +9,10 @@ import { comEntrada } from './entrada.tsx';
 import { useImagem, type ImagemCarregada } from './imagem.ts';
 import { TextoQueSobe } from './mascara.tsx';
 import { LARGURA_DA_LETRA, tamanhoQueCabe } from './medidas.ts';
+import { temposDoDueto } from './tempos_das_cenas.ts';
 import { filtroDoTom } from './tom.ts';
 
 const DURACAO_DO_CRESCIMENTO_S = 1.5;
-const PRAZO_ANTES_DO_FIM_S = 0.7;
-
-// `cresce` é null quando as duas ficam lado a lado até o fim.
-function useTempos(params: PropsCena['params'], palavras: PalavraDaCena[], duracao: number) {
-  const { fps } = useVideoConfig();
-  const elemento = (k: string) => ({ texto: txt(params, k), quando: txt(params, `quando_${k}`) });
-  const [emEsquerda, emEsqTexto, emDirTexto, emTitulo, emTexto] = useEntradas(
-    [{ texto: txt(params, 'esq_imagem'), quando: txt(params, 'quando_esq_imagem'), noComeco: true }, elemento('esq_texto'), elemento('dir_texto'), elemento('final_titulo'), elemento('final_texto')],
-    palavras,
-    duracao,
-  );
-  const mandado = quadroMandado(txt(params, 'quando_cresce'), palavras);
-  const cresce = mandado ?? (txt(params, 'final_titulo') ? emTitulo : null);
-  const limite = duracao - Math.ceil(PRAZO_ANTES_DO_FIM_S * fps);
-  const depois = (quadro: number, segundos: number) => Math.min(limite, Math.max(quadro, (cresce ?? 0) + Math.round(segundos * fps)));
-  const emDireita = txt(params, 'dir_texto') ? emDirTexto : Math.round(duracao * 0.3);
-  return { emEsquerda, emEsqTexto, emDireita, emDirTexto, cresce, emTitulo: depois(emTitulo, 1.2), emTexto: depois(emTexto, 1.9) };
-}
 
 // Os textos dos lados somem antes de a imagem da direita começar a passar por cima deles.
 function useTextosDosLados(cresce: number | null): number {
@@ -103,7 +85,8 @@ const EnsaioDueto: React.FC<PropsCena> = ({ params, duracao, palavras = [] }) =>
   const tela = useTela();
   const esquerda = useImagem(txt(params, 'esq_imagem'));
   const direita = useImagem(txt(params, 'dir_imagem'));
-  const tempos = useTempos(params, palavras, duracao);
+  const { fps } = useVideoConfig();
+  const tempos = temposDoDueto(params, palavras, { duracao, fps });
   const parte = useCrescimento(tempos.cresce);
   const dosLados = useTextosDosLados(tempos.cresce);
   const { esquerdo, direito } = medirDueto(tela);

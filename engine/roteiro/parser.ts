@@ -68,6 +68,21 @@ function parsearVoz(def: string, existentes: Record<string, ConfigVozRoteiro>): 
   return v;
 }
 
+// "nome [segundo] [quando="palavra"] [vVOLUME] [dSEGUNDOS|dcena]"
+function parsearSom(linha: string, erro: (msg: string) => Error): CenaRoteiro['sons'][number] {
+  const [som, ...resto] = tokenizar(linha);
+  if (!som) throw erro('informe o nome do som após "~"');
+  const em = Number.isFinite(Number(resto[0])) ? resto.shift() : undefined;
+  const itemSom: CenaRoteiro['sons'][number] = { som, ...(em !== undefined ? { em: Number(em) } : {}) };
+  for (const x of resto) {
+    if (x.startsWith('quando=')) itemSom.quando = x.slice('quando='.length).replace(/^"|"$/g, '');
+    else if (x.startsWith('v')) itemSom.volume = Number(x.slice(1));
+    else if (x.startsWith('d')) itemSom.duracao = x === 'dcena' ? 'cena' : Number(x.slice(1));
+  }
+  if (em === undefined && !itemSom.quando) itemSom.em = 0;
+  return itemSom;
+}
+
 export function limparBlocoMarkdown(bruto: string): string {
   const texto = bruto.replace(/\r\n?/g, '\n').trim();
   const cerca = texto.match(/```(?:txt|roteiro|text)?\s*\n([\s\S]*?)```/i);
@@ -89,7 +104,7 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
   let fpsExplicitado: number | undefined;
   let titulo = 'Projeto Sem Título';
   let audioExterno: string | undefined;
-  let musica: { arquivo: string; volume: number } | undefined;
+  let musica: RoteiroParsed['musica'];
   let semMusica = false;
   let legendas: boolean | undefined;
   let idioma: string | undefined;
@@ -144,14 +159,7 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
 
       if (l.startsWith('~')) {
         if (!cenaAtual) throw erro('som (~) declarado antes de qualquer cena');
-        const [som, em = '0', ...resto] = l.slice(1).trim().split(/\s+/);
-        if (!som) throw erro('informe o nome do som após "~"');
-        const itemSom: CenaRoteiro['sons'][number] = { som, em: Number(em) };
-        for (const x of resto) {
-          if (x.startsWith('v')) itemSom.volume = Number(x.slice(1));
-          if (x.startsWith('d')) itemSom.duracao = x === 'dcena' ? 'cena' : Number(x.slice(1));
-        }
-        cenaAtual.sons.push(itemSom);
+        cenaAtual.sons.push(parsearSom(l.slice(1), erro));
         return;
       }
 
@@ -179,6 +187,7 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
             musica = {
               arquivo: pm.arquivo.trim(),
               volume: typeof pm.volume === 'number' ? pm.volume : 0.14,
+              ...(typeof pm.volume === 'number' ? {} : { medir_volume: true }),
             };
           }
         } else if (k === 'legendas') {

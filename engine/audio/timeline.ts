@@ -5,10 +5,10 @@ import type {
   PalavraAlinhada,
   PerfilVideo,
   RoteiroParsed,
-  SomTimeline,
   TimelineProjeto,
 } from '../contratos.ts';
 import type { ResultadoAudioVoz } from './adaptadores_voz.ts';
+import { listarSonsDaTimeline, type CenaComSom } from './sons_da_timeline.ts';
 
 export const RITMO_PADRAO = {
   pausaInicialS: 0.25,
@@ -16,58 +16,6 @@ export const RITMO_PADRAO = {
   pausaFinalS: 0.35,
   cenaSemFalaPadraoS: 3.5,
 };
-
-function sonsDaCena(
-  cena: CenaRoteiro,
-  inicioFrame: number,
-  duracaoFrames: number,
-  fps: number,
-  perfil: PerfilVideo,
-  resolverSom: (nome: string) => string,
-): SomTimeline[] {
-  const saida: SomTimeline[] = [];
-  const paraFrames = (s: number) => Math.round(s * fps);
-  const durSegundos = duracaoFrames / fps;
-
-  if (cena.sons.length > 0) {
-    for (const s of cena.sons) {
-      const atraso = paraFrames(s.em ?? 0);
-      const dur =
-        s.duracao === 'cena'
-          ? Math.max(1, duracaoFrames - atraso)
-          : s.duracao
-            ? paraFrames(s.duracao)
-            : undefined;
-      saida.push({
-        arquivo: resolverSom(s.som),
-        inicio: inicioFrame + atraso,
-        ...(dur ? { duracao: dur } : {}),
-        volume: s.volume ?? 0.5,
-      });
-    }
-    return saida;
-  }
-
-  // Injeta o foley declarativo do perfil (perfis/<id>/perfil.json -> foley_padrao) sem nenhum if na engine
-  const regras = perfil.foley_padrao[cena.tipo] ?? [];
-  for (const r of regras) {
-    let instanteS = r.em_s ?? 0;
-    if (r.em_fracao !== undefined) {
-      instanteS = durSegundos * r.em_fracao;
-      if (r.max_em_s !== undefined) instanteS = Math.min(r.max_em_s, instanteS);
-    }
-    if (instanteS >= durSegundos) continue;
-    const atraso = paraFrames(instanteS);
-    const dur = r.duracao_s ? paraFrames(r.duracao_s) : undefined;
-    saida.push({
-      arquivo: resolverSom(r.som),
-      inicio: inicioFrame + atraso,
-      ...(dur ? { duracao: dur } : {}),
-      volume: r.volume,
-    });
-  }
-  return saida;
-}
 
 export function listarNomesSonsRoteiro(roteiro: RoteiroParsed, perfil: PerfilVideo): string[] {
   const nomes = new Set<string>();
@@ -92,7 +40,12 @@ export function montarTimelineProjeto(
 
   const cenasTl: CenaTimeline[] = [];
   const falasTl: FalaTimeline[] = [];
-  const sonsTl: SomTimeline[] = [];
+  const montarSons = (duracoesDaFala: number[]) =>
+    listarSonsDaTimeline(
+      cenasTl.map((timeline, i): CenaComSom => ({ roteiro: roteiro.cenas[i], timeline, duracaoDaFala: duracoesDaFala[i] })),
+      falasTl,
+      { fps, perfil, resolverSom },
+    );
 
   if (audio.modo === 'externo') {
     const mapa = new Map(audio.cenas.map((c) => [c.id, c]));
@@ -132,12 +85,11 @@ export function montarTimelineProjeto(
           palavras: palavrasRel,
         });
       }
-
-      sonsTl.push(...sonsDaCena(c, iniFrame, durFrames, fps, perfil, resolverSom));
       cursorFrame = fimFrame;
     }
 
     const duracaoTotal = Math.max(cursorFrame, paraFrames(audio.duracao_s));
+    const duracoesDaFala = cenasTl.map((c) => c.duracao);
     if (cenasTl.length > 0 && cenasTl[cenasTl.length - 1].inicio + cenasTl[cenasTl.length - 1].duracao < duracaoTotal) {
       const ult = cenasTl[cenasTl.length - 1];
       ult.duracao = duracaoTotal - ult.inicio;
@@ -160,7 +112,7 @@ export function montarTimelineProjeto(
       ...(roteiro.musica ? { musica: roteiro.musica } : {}),
       cenas: cenasTl,
       falas: falasTl,
-      sons: sonsTl,
+      sons: montarSons(duracoesDaFala),
     };
   }
 
@@ -208,7 +160,6 @@ export function montarTimelineProjeto(
       inicio: inicioCena,
       duracao: duracaoCena,
     });
-    sonsTl.push(...sonsDaCena(c, inicioCena, duracaoCena, fps, perfil, resolverSom));
   }
 
   return {
@@ -226,6 +177,6 @@ export function montarTimelineProjeto(
     ...(roteiro.musica ? { musica: roteiro.musica } : {}),
     cenas: cenasTl,
     falas: falasTl,
-    sons: sonsTl,
+    sons: montarSons(cenasTl.map((c) => c.duracao)),
   };
 }

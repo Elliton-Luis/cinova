@@ -64,13 +64,13 @@ test('T12 item 20: o ensaio sem voz toca a musica', async () => {
 
 test('T12 item 20: o REGRAS.md ensina a escolher e a escrever a faixa', () => {
   const regras = readFileSync(new URL('../perfis/ensaio_escuro/REGRAS.md', import.meta.url), 'utf-8');
-  const linha = /musica: arquivo="[^"\n]+" volume=[\d.]+/.exec(regras)?.[0];
+  // T24: a engine calcula o volume, e a linha do REGRAS.md não o traz.
+  const linha = /musica: arquivo="[^"\n]+"/.exec(regras)?.[0];
 
   assert.match(regras, /assets\/indice\.json/);
   assert.match(regras, /\btags?\b/i);
-  assert.ok(linha, 'sem o exemplo da linha musica: arquivo="..." volume=...');
-  const { musica } = interpretarRoteiro(roteiro('ensaio_escuro', ENSAIO, linha));
-  assert.ok(musica && musica.volume > 0 && musica.volume <= 0.3, `música de fundo é baixa: ${musica?.volume}`);
+  assert.ok(linha, 'sem o exemplo da linha musica: arquivo="..."');
+  assert.ok(interpretarRoteiro(roteiro('ensaio_escuro', ENSAIO, linha)).musica, 'a linha do exemplo não pede música');
 });
 
 test('T12 item 20: musica: nenhuma sai sem musica, sem aviso e sem procurar arquivo, em todos os perfis', async () => {

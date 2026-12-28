@@ -78,7 +78,7 @@ ${perfil.regras_md ?? 'Siga estritamente os parâmetros e limites das cenas abai
 CATÁLOGO EXCLUSIVO DE CENAS PERMITIDAS NESTE PERFIL (NÃO use nenhuma outra):
 ${catalogoFormatado}
 
-SONS OPCIONAIS DISPONÍVEIS (~ nome_som segundo v0.22):
+SONS OPCIONAIS DISPONÍVEIS (${perfil.mixagem ? '~ nome_som segundo v0.22, ou ~ nome_som quando="palavra" da fala' : '~ nome_som segundo v0.22'}):
   ${sons.join(', ')}
   (Nota: o perfil já injeta foley padrão automaticamente para suas cenas; só adicione "~" se quiser um destaque pontual extra.)`;
 }

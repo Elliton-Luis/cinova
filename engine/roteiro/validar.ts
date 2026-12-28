@@ -1,4 +1,5 @@
 import { METADADOS_CENAS } from '../../perfis/catalogo_cenas.ts';
+import { avisoDeEfeitosDemais, listarAvisosDePalavraDoSom } from './avisos_de_som.ts';
 import { listarAvisosDeTexto } from './avisos_de_texto.ts';
 import { avisoDeMusicaAusente } from '../midia/musica_do_roteiro.ts';
 import { nomeDoCanalCabe } from '../render/camadas_ass.ts';
@@ -98,7 +99,7 @@ export function validarRoteiroContraPerfil(
       }
     }
 
-    avisos.push(...listarAvisosDeTexto(cena));
+    avisos.push(...listarAvisosDeTexto(cena), ...listarAvisosDePalavraDoSom(cena));
 
     for (const s of cena.sons) {
       if (!ehSnakeCase(s.som) || !sonsSet.has(s.som)) {
@@ -134,11 +135,15 @@ export function validarRoteiroContraPerfil(
   }
 
   if (perfil.exige_musica_por_padrao && !roteiro.musica && !roteiro.sem_musica) {
-    avisos.push(`O perfil "${perfil.id}" pede música de fundo. Escreva musica: arquivo="..." volume=... ou musica: nenhuma.`);
+    const linha = perfil.mixagem ? 'arquivo="..."' : 'arquivo="..." volume=...';
+    avisos.push(`O perfil "${perfil.id}" pede música de fundo. Escreva musica: ${linha} ou musica: nenhuma.`);
   }
 
   const musicaAusente = pastaProjeto ? avisoDeMusicaAusente(roteiro, pastaProjeto) : null;
   if (musicaAusente) avisos.push(musicaAusente);
+
+  const efeitosDemais = avisoDeEfeitosDemais(roteiro, perfil);
+  if (efeitosDemais) avisos.push(efeitosDemais);
 
   const { largura, altura } = roteiro.formato;
   if (perfil.sobreposicao?.nome_do_canal && roteiro.canal && !nomeDoCanalCabe(roteiro.canal, largura, altura)) {

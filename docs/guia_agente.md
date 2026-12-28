@@ -119,6 +119,8 @@ A linha `canal: Nome` no cabeçalho mostra o nome no alto do vídeo. Só os perf
 
 A linha `musica: arquivo="..." volume=0.07` no cabeçalho põe a música de fundo. A engine baixa a música durante a fala.
 
+- Se o `perfil.json` tem o bloco `mixagem`, escreva a linha sem `volume`. A engine calcula o volume.
+
 - `musica: nenhuma` faz o vídeo sair sem música, em todos os perfis. O `validar` não avisa.
 - O perfil com `exige_musica_por_padrao` no `perfil.json` avisa quando falta a linha. O `REGRAS.md` dele diz como escolher a faixa e o volume.
 

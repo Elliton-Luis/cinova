@@ -671,13 +671,13 @@ export async function avancarOuRetomarProjeto(
       salvarManifesto(manifesto);
 
       timeline = await montarTimelineDoProjeto(manifesto, roteiro, perfil, pastaAbs);
-      salvarTimelineEmCache(timeline, pastaAbs);
 
       manifesto.etapas.audio.progresso_pct = 70;
       manifesto.etapas.audio.detalhe = 'Mixando master 48 kHz (voz + foley + sidechain)...';
       salvarManifesto(manifesto);
 
       await mixarTimelineDoProjeto(timeline, roteiro, perfil, pastaAbs, audioFinalAbs);
+      salvarTimelineEmCache(timeline, pastaAbs);
 
       manifesto.caminhos.audio_final = 'audio_final.wav';
       manifesto.etapas.audio = {
