@@ -1,7 +1,8 @@
 {
   "99": {
     "origem": "https://apps.apple.com/br/app/99-corridas-food-pay/id553663691",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "activision": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/activision.svg",
@@ -21,7 +22,8 @@
   },
   "aliexpress": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/aliexpress.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["aliexpress", "ali express"]
   },
   "amazon": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/amazon.svg",
@@ -33,7 +35,8 @@
   },
   "americanas": {
     "origem": "https://apps.apple.com/br/app/americanas-compras-online/id476307592",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "anthropic": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/anthropic.svg",
@@ -45,11 +48,13 @@
   },
   "azul": {
     "origem": "https://apps.apple.com/br/app/azul/id690105616",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "banco_do_brasil": {
     "origem": "https://apps.apple.com/br/app/bb-banco-cart%C3%A3o-cr%C3%A9dito/id330984271",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "nomes": ["banco do brasil"]
   },
   "binance": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/binance.svg",
@@ -73,7 +78,8 @@
   },
   "boticario": {
     "origem": "https://apps.apple.com/br/app/o-botic%C3%A1rio/id978751089",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "bradesco": {
     "origem": "https://apps.apple.com/br/app/banco-bradesco/id336954985",
@@ -81,7 +87,8 @@
   },
   "btg": {
     "origem": "https://apps.apple.com/br/app/btg-pactual-banking/id1467956990",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "nomes": ["btg", "btg pactual"]
   },
   "burger_king": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/burgerking.svg",
@@ -89,11 +96,13 @@
   },
   "c6_bank": {
     "origem": "https://apps.apple.com/br/app/c6-bank-cart%C3%A3o-conta-e-mais/id1463463143",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "nomes": ["c6 bank", "c6"]
   },
   "caixa": {
     "origem": "https://apps.apple.com/br/app/novo-app-caixa/id6752422663",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "canva": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/canva.svg",
@@ -113,11 +122,13 @@
   },
   "claro": {
     "origem": "https://www.claro.com.br",
-    "colecao": "Ícone do site oficial (a marca é da empresa)"
+    "colecao": "Ícone do site oficial (a marca é da empresa)",
+    "ambiguo": true
   },
   "claude": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/claude.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "cloudflare": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/cloudflare.svg",
@@ -125,7 +136,8 @@
   },
   "coca_cola": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/cocacola.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["coca-cola", "coca cola"]
   },
   "dell": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/dell.svg",
@@ -137,7 +149,8 @@
   },
   "disney_plus": {
     "origem": "https://apps.apple.com/br/app/disney/id1446075923",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "nomes": ["disney plus", "disney+", "disney"]
   },
   "duolingo": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/duolingo.svg",
@@ -145,7 +158,8 @@
   },
   "ea": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/ea.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "embraer": {
     "origem": "https://www.embraer.com",
@@ -153,7 +167,8 @@
   },
   "enjoei": {
     "origem": "https://apps.apple.com/br/app/enjoei-compre-e-venda-de-tudo/id783409492",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "epic_games": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/epicgames.svg",
@@ -177,7 +192,8 @@
   },
   "ford": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/ford.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "github": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/github.svg",
@@ -185,7 +201,8 @@
   },
   "globo": {
     "origem": "https://www.globo.com",
-    "colecao": "Ícone do site oficial (a marca é da empresa)"
+    "colecao": "Ícone do site oficial (a marca é da empresa)",
+    "ambiguo": true
   },
   "globoplay": {
     "origem": "https://apps.apple.com/br/app/globoplay-s%C3%A9ries-novelas-e/id536321738",
@@ -193,7 +210,8 @@
   },
   "gol": {
     "origem": "https://apps.apple.com/br/app/gol-passagens-a%C3%A9reas/id337961662",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "google": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/google.svg",
@@ -201,7 +219,8 @@
   },
   "google_gemini": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/googlegemini.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["google gemini", "gemini"]
   },
   "havan": {
     "origem": "https://www.havan.com.br",
@@ -209,7 +228,8 @@
   },
   "hbo_max": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/hbomax.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["hbo max", "hbo"]
   },
   "honda": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/honda.svg",
@@ -245,7 +265,8 @@
   },
   "inter": {
     "origem": "https://apps.apple.com/br/app/inter-empresas-conta-pj/id1439198315",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "itau": {
     "origem": "https://apps.apple.com/br/app/banco-ita%C3%BA-conta-cart%C3%A3o-e/id474505665",
@@ -261,7 +282,8 @@
   },
   "latam": {
     "origem": "https://apps.apple.com/br/app/latam-voos-hot%C3%A9is-carros/id1497908631",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "lenovo": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/lenovo.svg",
@@ -273,11 +295,13 @@
   },
   "linkedin": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/linkedin.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["linkedin", "linked in"]
   },
   "magazine_luiza": {
     "origem": "https://apps.apple.com/br/app/incentivo-magalu/id6760303418",
-    "colecao": "Recorte do ícone do aplicativo (a marca é da empresa)"
+    "colecao": "Recorte do ícone do aplicativo (a marca é da empresa)",
+    "nomes": ["magazine luiza", "magalu"]
   },
   "mastercard": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/mastercard.svg",
@@ -285,11 +309,13 @@
   },
   "mcdonalds": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/mcdonalds.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["mcdonald's", "mcdonalds"]
   },
   "mercado_livre": {
     "origem": "https://apps.apple.com/br/app/mercado-livre-presentes-natal/id463624852",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "nomes": ["mercado livre"]
   },
   "mercado_pago": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/mercadopago.svg",
@@ -297,11 +323,13 @@
   },
   "mercedes_benz": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/mercedes.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["mercedes-benz", "mercedes benz", "mercedes"]
   },
   "meta": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/meta.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "microsoft": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/microsoft.svg",
@@ -317,7 +345,8 @@
   },
   "natura": {
     "origem": "https://apps.apple.com/br/app/natura-perfumes-e-cosm%C3%A9ticos/id1061637276",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "nestle": {
     "origem": "https://www.nestle.com.br",
@@ -337,7 +366,8 @@
   },
   "notion": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/notion.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "nubank": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/nubank.svg",
@@ -349,7 +379,8 @@
   },
   "oi": {
     "origem": "https://www.oi.com.br",
-    "colecao": "Ícone do site oficial (a marca é da empresa)"
+    "colecao": "Ícone do site oficial (a marca é da empresa)",
+    "ambiguo": true
   },
   "olx": {
     "origem": "https://www.olx.com.br",
@@ -357,19 +388,23 @@
   },
   "openai": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/openai.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["openai", "open ai", "chatgpt"]
   },
   "pag_bank": {
     "origem": "https://www.pagbank.com.br",
-    "colecao": "Ícone do site oficial (a marca é da empresa)"
+    "colecao": "Ícone do site oficial (a marca é da empresa)",
+    "nomes": ["pagbank", "pag bank", "pagseguro"]
   },
   "paypal": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/paypal.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["paypal", "pay pal"]
   },
   "picpay": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/picpay.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["picpay", "pic pay"]
   },
   "pinterest": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/pinterest.svg",
@@ -381,19 +416,23 @@
   },
   "playstation": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/playstation.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["playstation", "play station"]
   },
   "prime_video": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/primevideo.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["prime video", "amazon prime video", "amazon prime"]
   },
   "puma": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/puma.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "quinto_andar": {
     "origem": "https://apps.apple.com/br/app/quintoandar-aluguel-e-compra/id1109011232",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "nomes": ["quintoandar", "quinto andar"]
   },
   "rappi": {
     "origem": "https://www.rappi.com.br",
@@ -401,7 +440,8 @@
   },
   "red_bull": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/redbull.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["red bull", "redbull"]
   },
   "reddit": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/reddit.svg",
@@ -413,11 +453,13 @@
   },
   "riachuelo": {
     "origem": "https://apps.apple.com/br/app/riachuelo-roupas-e-compras/id1488532824",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "riot_games": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/riotgames.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["riot games", "riot"]
   },
   "roblox": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/roblox.svg",
@@ -441,7 +483,8 @@
   },
   "shell": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/shell.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "shopee": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/shopee.svg",
@@ -449,11 +492,13 @@
   },
   "slack": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/slack.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "smart_fit": {
     "origem": "https://apps.apple.com/br/app/smart-fit-app/id1308265270",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "nomes": ["smart fit", "smartfit"]
   },
   "sony": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/sony.svg",
@@ -477,7 +522,8 @@
   },
   "stone": {
     "origem": "https://apps.apple.com/br/app/stone-maquininha-e-conta-pj/id1438680035",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "telegram": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/telegram.svg",
@@ -489,15 +535,18 @@
   },
   "tesla": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/tesla.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "tiktok": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/tiktok.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["tiktok", "tik tok"]
   },
   "tim": {
     "origem": "https://apps.apple.com/br/app/%CE%BCeu-tim/id668591218",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "totvs": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/totvs.svg",
@@ -521,19 +570,23 @@
   },
   "vale": {
     "origem": "https://www.vale.com",
-    "colecao": "Ícone do site oficial (a marca é da empresa)"
+    "colecao": "Ícone do site oficial (a marca é da empresa)",
+    "ambiguo": true
   },
   "visa": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/visa.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "vivo": {
     "origem": "https://apps.apple.com/br/app/vivo-fatura-suporte-e-mais/id475915064",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "volkswagen": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/volkswagen.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "nomes": ["volkswagen", "volks"]
   },
   "walmart": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/walmart.svg",
@@ -549,7 +602,8 @@
   },
   "x": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/x.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   },
   "xbox": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@11.0.0/icons/xbox.svg",
@@ -561,11 +615,13 @@
   },
   "xp": {
     "origem": "https://apps.apple.com/br/app/xp-investimentos/id1300713021",
-    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)"
+    "colecao": "Ícone oficial do aplicativo (a marca é da empresa)",
+    "ambiguo": true
   },
   "youtube": {
     "origem": "https://commons.wikimedia.org/wiki/File:YouTube_full-color_icon_(2017).svg",
-    "colecao": "Wikimedia Commons (a marca é da empresa)"
+    "colecao": "Wikimedia Commons (a marca é da empresa)",
+    "nomes": ["youtube", "you tube"]
   },
   "zara": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/zara.svg",
@@ -577,6 +633,7 @@
   },
   "zoom": {
     "origem": "https://cdn.jsdelivr.net/npm/simple-icons@16.42.0/icons/zoom.svg",
-    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)"
+    "colecao": "Simple Icons (arquivo CC0; a marca é da empresa)",
+    "ambiguo": true
   }
 }

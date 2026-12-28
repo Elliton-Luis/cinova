@@ -1,5 +1,5 @@
 import { METADADOS_CENAS } from '../../perfis/catalogo_cenas.ts';
-import type { CenaRoteiro, ImagemDaCena, ManifestoProjeto, RoteiroParsed } from '../contratos.ts';
+import type { CenaRoteiro, CenaTimeline, ImagemDaCena, ManifestoProjeto, RoteiroParsed } from '../contratos.ts';
 import { buscarImagens, materializarImagemNoProjeto } from './imagens.ts';
 import { localizarArquivoDoRoteiro } from './arquivo_do_roteiro.ts';
 
@@ -19,6 +19,11 @@ export function lerImagemDaCena(cena: Pick<CenaRoteiro, 'params'>, campo = 'imag
 
 export function listarImagensDaCena(cena: Pick<CenaRoteiro, 'tipo' | 'params'>): string[] {
   return camposDeImagem(cena.tipo).map((campo) => lerImagemDaCena(cena, campo)).filter(Boolean);
+}
+
+// As da cena e as dos selos: tudo o que o render precisa ler.
+export function listarImagensNaTela(cena: Pick<CenaTimeline, 'tipo' | 'params' | 'selos'>): string[] {
+  return [...listarImagensDaCena(cena), ...(cena.selos ?? []).map((s) => s.imagem)];
 }
 
 // `imagem` mantém a chave antiga (o id da cena): os manifestos já gravados continuam válidos.

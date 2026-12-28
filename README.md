@@ -7,6 +7,8 @@ O projeto é de código aberto, para uso local e pessoal. O idioma padrão é `p
 
 **Veja um exemplo:** [O médico que mandou lavar as mãos](exemplos/o_medico_que_mandou_lavar_as_maos/video.mp4), feito no modelo `ensaio_escuro`, com voz sintética.
 
+**Primeira vez aqui?** Clone o projeto, abra o seu agente de IA na pasta e diga: "Leia o GUIA.md inteiro. Prepare o projeto, me entreviste, monte o meu perfil e faça o primeiro vídeo comigo." O [GUIA.md](GUIA.md) ensina o agente a conhecer o seu gosto, criar o seu perfil e entregar o vídeo com título e thumbs.
+
 ## Instalar
 
 Antes, instale o Node.js 22.18+, o Python 3.11 a 3.14 e o FFmpeg. Funciona no Windows e no Linux.
@@ -56,6 +58,7 @@ A Cabine não tem login e atende só o seu computador.
 
 ## Documentação
 
+- [Guia para o primeiro vídeo](GUIA.md): do zero ao vídeo pronto.
 - [Guia do agente](docs/guia_agente.md): fluxo, comandos, roteiro e instalação opcional.
 - [Arquitetura](docs/arquitetura.md): como o projeto funciona por dentro.
 - [Perfis](docs/formatos/README.md): quando usar cada modelo.

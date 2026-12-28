@@ -8,23 +8,48 @@ import type {
   RegraFoleyCena,
   SomTimeline,
 } from '../contratos.ts';
-import { listarPalavrasDaCena, quadroMandado, type PalavraDaCena } from '../roteiro/tempo_dos_elementos.ts';
+import { selosNaImagem } from '../roteiro/comeco_vazio.ts';
+import { listarPalavrasDaCena, quadroMandado, type PalavraDaCena, type TempoDaCena } from '../roteiro/tempo_dos_elementos.ts';
 
 export type CenaComSom = {
   roteiro: CenaRoteiro;
   timeline: CenaTimeline;
   duracaoDaFala: number; // sem a sobra do fim do áudio, que só a última cena ganha
+  tempo: TempoDaCena;
+  atraso: number; // quadros em que a cena anterior ainda cobre esta
 };
 
 type Candidato = SomTimeline & { automatico: boolean; prioridade: number };
 type Contexto = { fps: number; perfil: PerfilVideo; resolverSom: (nome: string) => string };
 
 const VOLUME_DO_SOM_DO_ROTEIRO = 0.5;
+const SOM_DO_SELO = { carta: 'carimbo_borracha', print: 'papel_pousando' };
+
+export const somDoSelo = (tipo: keyof typeof SOM_DO_SELO): string => SOM_DO_SELO[tipo];
+
+// Volume e prioridade são os que o perfil já dá a esse som nas cenas.
+function listarSonsDosSelos(cena: CenaComSom, { perfil, resolverSom }: Contexto): Candidato[] {
+  if (cena.roteiro.params.sons === 'nenhum') return [];
+  const regras = Object.values(perfil.foley_padrao).flat();
+  return selosNaImagem(cena.timeline, cena.atraso).map((selo) => {
+    const som = somDoSelo(selo.tipo);
+    const regra = regras.find((r) => r.som === som);
+    return {
+      arquivo: resolverSom(som),
+      inicio: cena.timeline.inicio + selo.entra,
+      volume: regra?.volume ?? VOLUME_DO_SOM_DO_ROTEIRO,
+      automatico: true,
+      prioridade: regra?.prioridade ?? 0,
+    };
+  });
+}
 
 function listarSonsDoRoteiro(cena: CenaComSom, palavras: PalavraDaCena[], { fps, resolverSom }: Contexto): Candidato[] {
   return cena.roteiro.sons.map((s) => {
     // Palavra que a fala não tem: o som toca no começo da cena.
-    const atraso = s.quando ? (quadroMandado(s.quando, palavras) ?? 0) : Math.round((s.em ?? 0) * fps);
+    const pedido = s.quando ? (quadroMandado(s.quando, palavras) ?? 0) : Math.round((s.em ?? 0) * fps);
+    // Nada toca antes de a imagem da cena aparecer.
+    const atraso = Math.max(pedido, cena.atraso);
     const dur =
       s.duracao === 'cena'
         ? Math.max(1, cena.duracaoDaFala - atraso)
@@ -48,9 +73,9 @@ function calcularAtraso(r: RegraFoleyCena, cena: CenaComSom, palavras: PalavraDa
     const valor = String(cena.roteiro.params[r.com] ?? '').trim();
     if (!valor || (r.valor !== undefined && valor !== r.valor)) return null;
     const { duracao } = cena.timeline;
-    const instantes = METADADOS_CENAS[cena.roteiro.tipo]?.instantes_dos_elementos?.(cena.roteiro.params, palavras, { duracao, fps });
+    const instantes = METADADOS_CENAS[cena.roteiro.tipo]?.instantes_dos_elementos?.(cena.roteiro.params, palavras, cena.tempo);
     const quadro = instantes?.[r.com];
-    return quadro === undefined || quadro >= duracao ? null : quadro;
+    return quadro === undefined || quadro >= duracao ? null : Math.max(quadro, cena.atraso);
   }
   const durSegundos = cena.duracaoDaFala / fps;
   let instanteS = r.em_s ?? 0;
@@ -58,7 +83,7 @@ function calcularAtraso(r: RegraFoleyCena, cena: CenaComSom, palavras: PalavraDa
     instanteS = durSegundos * r.em_fracao;
     if (r.max_em_s !== undefined) instanteS = Math.min(r.max_em_s, instanteS);
   }
-  return instanteS >= durSegundos ? null : Math.round(instanteS * fps);
+  return instanteS >= durSegundos ? null : Math.max(Math.round(instanteS * fps), cena.atraso);
 }
 
 function listarSonsAutomaticos(cena: CenaComSom, palavras: PalavraDaCena[], { fps, perfil, resolverSom }: Contexto): Candidato[] {
@@ -92,9 +117,11 @@ function afastarAutomaticos(candidatos: Candidato[], intervalo: number): Candida
 export function listarSonsDaTimeline(cenas: CenaComSom[], falas: FalaTimeline[], contexto: Contexto): SomTimeline[] {
   const candidatos = cenas.flatMap((cena) => {
     const palavras = listarPalavrasDaCena(falas, cena.timeline);
-    return cena.roteiro.sons.length > 0
+    // O "~" troca só os sons automáticos da cena: o do selo toca de todo jeito.
+    const daCena = cena.roteiro.sons.length > 0
       ? listarSonsDoRoteiro(cena, palavras, contexto)
       : listarSonsAutomaticos(cena, palavras, contexto);
+    return [...daCena, ...listarSonsDosSelos(cena, contexto)];
   });
   const intervalo = Math.round((contexto.perfil.mixagem?.intervalo_min_s ?? 0) * contexto.fps);
   const escolhidos = intervalo ? afastarAutomaticos(candidatos, intervalo) : candidatos;

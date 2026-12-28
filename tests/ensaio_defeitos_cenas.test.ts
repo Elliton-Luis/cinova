@@ -42,9 +42,11 @@ test('T12 item 12: o quadro da definicao so aparece junto com o termo', async (t
       const tl = roteiroEmTela(cena, formato, falas);
       const antes = bordasRetas(await tela(tl, 60, true));
       const depois = bordasRetas(await tela(tl, tl.duracao - 2, true));
+      // T31 comp. 10c: sem obra o termo pode entrar no começo. Então o quadro já vem com ele.
+      const temTermo = (await tela(tl, 60)).textos.some((x) => x.texto.toLowerCase() === 'paradoxo' && x.opacidade >= 0.3);
 
       assert.ok(depois >= 2, `sem quadro depois do termo: ${depois} bordas`);
-      assert.equal(antes, 0, 'quadro vazio antes do termo');
+      assert.ok(antes === 0 || temTermo, 'quadro vazio antes do termo');
     });
   }
 });

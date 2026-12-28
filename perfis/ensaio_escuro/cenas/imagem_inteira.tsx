@@ -1,4 +1,6 @@
+import { useContext } from 'react';
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
+import { ContextoComSelo } from '../../_base/tela.ts';
 import { Apoio, BORDA_DA_MOLDURA, Moldura, Significado } from './camadas.tsx';
 import { Carimbo } from './carimbo.tsx';
 import { Cena, Chapeu, useEntrada, useTela } from './comum.tsx';
@@ -9,6 +11,7 @@ import { lerTextosDaImagem } from './textos_da_imagem.ts';
 import { filtroDoTom } from './tom.ts';
 
 export type PropsDaImagem = { params: PropsCena['params']; imagem: ImagemCarregada | null; entradas: number[]; movimento: PropsCena['movimento'] };
+type PropsInteira = PropsDaImagem & { falta?: number }; // 1 com a obra ainda no centro
 type TextosDaImagem = ReturnType<typeof lerTextosDaImagem>;
 
 const Textos: React.FC<{ t: TextosDaImagem; largura: number; alinhar: 'left' | 'center' }> = ({ t, largura, alinhar }) => {
@@ -30,9 +33,14 @@ function medirReserva(t: TextosDaImagem, u: number): number {
   return ((t.chapeu.conteudo ? 56 : 0) + (t.titulo.conteudo ? 100 : 0) + (t.apoio.conteudo ? 60 : 0) + (t.termo || t.significado ? 130 : 0)) * u;
 }
 
+// Na base da obra, o carimbo para acima do crédito, mesmo em duas linhas.
+const ALTURA_DO_CREDITO = 100;
+
 const Obra: React.FC<Omit<PropsDaImagem, 'imagem'> & { imagem: ImagemCarregada; alturaMaxima: number; larguraMaxima: number }> = ({ params, imagem, entradas, movimento, alturaMaxima, larguraMaxima }) => {
   const { u, area } = useTela();
   const e = useEntrada()(entradas[0], 18);
+  // O selo ocupa o meio ou o alto da obra: com ele, o carimbo vai para a base.
+  const comSelo = useContext(ContextoComSelo);
   const bordas = 2 * BORDA_DA_MOLDURA * u;
   const altura = Math.min(alturaMaxima - bordas, (larguraMaxima - bordas) / imagem.proporcao);
   const largura = altura * imagem.proporcao;
@@ -40,14 +48,14 @@ const Obra: React.FC<Omit<PropsDaImagem, 'imagem'> & { imagem: ImagemCarregada; 
     <div style={{ position: 'relative', flexShrink: 0, opacity: e }}>
       <Moldura imagem={imagem} largura={largura} altura={altura} filtro={filtroDoTom(params)} movimento={movimento} credito={txt(params, 'credito')} />
       {/* A faixa do carimbo é mais larga que a imagem estreita, para ele não encolher demais. */}
-      <div style={{ position: 'absolute', top: 0, bottom: 0, left: '50%', width: area.width * 0.6, marginLeft: -area.width * 0.3, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ position: 'absolute', top: 0, bottom: comSelo && txt(params, 'credito') ? ALTURA_DO_CREDITO * u : 0, left: '50%', width: area.width * 0.6, marginLeft: -area.width * 0.3, display: 'flex', alignItems: comSelo ? 'flex-end' : 'center', justifyContent: 'center' }}>
         <Carimbo texto={txt(params, 'carimbo')} em={entradas[6]} largura={Math.min(area.width * 0.6, 900 * u)} maximo={130} />
       </div>
     </div>
   );
 };
 
-export const ImagemInteira: React.FC<PropsDaImagem> = (props) => {
+export const ImagemInteira: React.FC<PropsInteira> = (props) => {
   const { u, deitado, area } = useTela();
   const t = lerTextosDaImagem(props.params, props.entradas);
   const camadas = [t.titulo.conteudo, t.apoio.conteudo, t.termo || t.significado, t.chapeu.conteudo].filter(Boolean).length;
@@ -55,10 +63,18 @@ export const ImagemInteira: React.FC<PropsDaImagem> = (props) => {
   const aoLado = deitado && camadas > 1 && Boolean(props.imagem);
   const credito = txt(props.params, 'credito') ? 50 * u : 0;
   const alturaMaxima = area.height - credito - (aoLado ? 0 : medirReserva(t, u) + (camadas ? 30 * u : 0));
+  const vao = (aoLado ? 90 : 30) * u;
+  const larguraDoTexto = aoLado ? area.width * 0.42 : area.width * (deitado ? 0.8 : 0.96);
+  const falta = props.falta ?? 0;
+  const deslocamento = aoLado ? `translateX(${falta * (vao + larguraDoTexto) / 2}px)` : `translateY(${falta * (vao + medirReserva(t, u)) / 2}px)`;
   return (
-    <Cena style={{ flexDirection: aoLado ? 'row' : 'column', gap: (aoLado ? 90 : 30) * u }}>
-      {props.imagem ? <Obra {...props} imagem={props.imagem} alturaMaxima={alturaMaxima} larguraMaxima={aoLado ? area.width * 0.48 : area.width} /> : null}
-      {camadas ? <Textos t={t} largura={aoLado ? area.width * 0.42 : area.width * (deitado ? 0.8 : 0.96)} alinhar={aoLado ? 'left' : 'center'} /> : null}
+    <Cena style={{ flexDirection: aoLado ? 'row' : 'column', gap: vao }}>
+      {props.imagem ? (
+        <div style={{ flexShrink: 0, transform: deslocamento }}>
+          <Obra {...props} imagem={props.imagem} alturaMaxima={alturaMaxima} larguraMaxima={aoLado ? area.width * 0.48 : area.width} />
+        </div>
+      ) : null}
+      {camadas ? <Textos t={t} largura={larguraDoTexto} alinhar={aoLado ? 'left' : 'center'} /> : null}
       {props.imagem ? null : <Carimbo texto={t.carimbo.conteudo} em={t.carimbo.em} largura={area.width * 0.7} maximo={120} />}
     </Cena>
   );

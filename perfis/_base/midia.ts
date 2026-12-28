@@ -14,6 +14,16 @@ export const TENTATIVAS_DE_MIDIA = 3;
 export const esperarNovaTentativa = (tentativa: number): Promise<void> =>
   new Promise((pronto) => setTimeout(pronto, 500 * tentativa));
 
+export function abrirImagem(src: string, aoAbrir: (imagem: HTMLImageElement) => void, aoDesistir: () => void, tentativa = 1): void {
+  const carregando = new Image();
+  carregando.onload = () => aoAbrir(carregando);
+  carregando.onerror = () => {
+    if (tentativa >= TENTATIVAS_DE_MIDIA) aoDesistir();
+    else void esperarNovaTentativa(tentativa).then(() => abrirImagem(src, aoAbrir, aoDesistir, tentativa + 1));
+  };
+  carregando.src = src;
+}
+
 export type PararSemMidia = (tipo: 'a imagem' | 'a fonte', arquivo: string) => never;
 
 /** Para o render: um quadro sem a mídia não pode ser gravado. */

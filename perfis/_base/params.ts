@@ -56,6 +56,9 @@ const TEMA_FALLBACK: TemaVisualPerfil = {
 // O id da cena, para o erro de render dizer onde a mídia faltou. Vazio fora de uma cena.
 export const ContextoCena = createContext('');
 
+// `atraso`: quadros em que a cena anterior ainda cobre esta. `semSegurar`: ela não pode cobrir.
+export const ContextoComecoDaCena = createContext({ atraso: 0, semSegurar: false });
+
 export const ContextoTemaPerfil = createContext<TemaVisualPerfil>(TEMA_FALLBACK);
 export const useTemaPerfil = () => useContext(ContextoTemaPerfil);
 

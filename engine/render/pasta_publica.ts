@@ -2,7 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, statSync } from 'node
 import path from 'node:path';
 import { DIR_FONTES } from '../caminhos.ts';
 import type { TimelineProjeto } from '../contratos.ts';
-import { listarImagensDaCena, localizarImagemDoProjeto } from '../midia/imagens_das_cenas.ts';
+import { listarImagensNaTela, localizarImagemDoProjeto } from '../midia/imagens_das_cenas.ts';
 
 export function prepararPublicDirProjeto(
   timeline: TimelineProjeto,
@@ -22,7 +22,7 @@ export function prepararPublicDirProjeto(
       }
     }
   }
-  for (const img of timeline.cenas.flatMap(listarImagensDaCena)) {
+  for (const img of timeline.cenas.flatMap(listarImagensNaTela)) {
     const origem = img ? localizarImagemDoProjeto(img, pastaProjeto) : null;
     if (!origem) continue;
     const destino = path.join(pub, img);

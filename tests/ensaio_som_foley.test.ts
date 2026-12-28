@@ -11,15 +11,17 @@ const RISCO: Cena = {
   falas: [['Não', 1], ['é', 1.5], ['uma', 2], ['verdade', 2.5], ['nova.', 3]],
 };
 const PERGUNTA: [string, number][] = [['Pensar', 1], ['só', 1.5], ['com', 2], ['certeza?', 2.5]];
+// T31 comp. 2: as mesmas palavras sem espera maior que 1 s na tela, para a frase continuar a seguir a fala.
+const SEM_ESPERA: [string, number][] = [['Pensar', 0.25], ['só', 1], ['com', 1.75], ['certeza?', 2.5]];
 const tocam = (som: string, c: Cena) => sonsDe([c]).filter(([n]) => n === som).map(([, q]) => q);
 
 test('T24 comp. 9 e 10: o som toca no instante em que o elemento aparece', async (t) => {
   const casos: [string, Cena, string, number][] = [
     ['risco', RISCO, 'caneta_papel', 3 * FPS],
     ['carimbo', { tipo: 'ensaio_comparacao', params: 'esq_titulo="A" dir_titulo="B" carimbo="NÃO É PROVA" quando_carimbo="prova"', falas: [['prova', 4]] }, 'carimbo_borracha', 4 * FPS],
-    ['termo', { tipo: 'ensaio_definicao', params: 'termo="Filosofar" significado="Refletir" quando_termo="filosofar"', falas: [['filosofar', 3]] }, 'caneta_papel', 3 * FPS],
+    ['termo', { tipo: 'ensaio_definicao', params: `${IMAGEM} termo="Filosofar" significado="Refletir" quando_termo="filosofar"`, falas: [['filosofar', 3]] }, 'caneta_papel', 3 * FPS],
     ['resposta dita', { params: 'texto="Pensar só com certeza?" resposta="Não."', falas: [...PERGUNTA, ['Não.', 4]] }, 'impacto', 4 * FPS],
-    ['resposta nao dita', { params: 'texto="Pensar só com certeza?" resposta="Não."', falas: PERGUNTA }, 'impacto', 60 + 19],
+    ['resposta nao dita', { params: 'texto="Pensar só com certeza?" resposta="Não."', falas: SEM_ESPERA }, 'impacto', 60 + 19],
     ['segunda imagem do dueto', { tipo: 'ensaio_dueto', params: 'esq_imagem="originais/a.jpg" dir_imagem="originais/b.jpg" esq_texto="Reza" dir_texto="Repete" quando_dir_texto="repete"', falas: [['repete', 5]] }, 'whoosh', 5 * FPS],
   ];
   for (const [nome, c, som, quadro] of casos) {

@@ -21,6 +21,7 @@ import type {
   ProporcaoTela,
 } from '../contratos.ts';
 import { promoverAssetParaAcervo } from '../midia/acervo.ts';
+import { avisarSobreRepeticao } from '../midia/avisos_de_repeticao.ts';
 import { resolverImagensDasCenas } from '../midia/imagens_das_cenas.ts';
 import { carregarPerfil } from '../perfis_loader.ts';
 import { renderizarProjeto2D } from '../render/renderizador.ts';
@@ -36,6 +37,8 @@ import { validarRoteiroContraPerfil } from '../roteiro/validar.ts';
 import { avisoDeMusicaAusente, localizarMusicaDoRoteiro } from '../midia/musica_do_roteiro.ts';
 import { calcularAssinaturaFinal, existeVideoFinal, verificarFinalAtualizado } from './assinatura_final.ts';
 import { localizarProjeto } from './id_projeto.ts';
+import { lerRoteirosDosProjetos } from './roteiros_dos_projetos.ts';
+import { gravarTranscricao, temFala } from './transcricao_do_projeto.ts';
 import { carregarManifestoDaPasta, estaDentro, lerManifestoListavel } from './manifesto_seguro.ts';
 import { gerarPreviaDeCena } from './previa_de_cena.ts';
 import { precisaReavaliarFinal, reavaliarVideoFinal, registrarQualidade } from './qualidade_do_projeto.ts';
@@ -49,6 +52,7 @@ import {
   montarTimelineDoProjeto,
   salvarTimelineEmCache,
 } from './timeline_do_projeto.ts';
+import { assinarRegrasDeTempo } from './versao_dos_tempos.ts';
 
 const EXTS_AUDIO = new Set(['.mp3', '.wav', '.m4a', '.ogg', '.flac', '.aac']);
 const EXTS_IMAGEM = new Set(['.jpg', '.jpeg', '.png', '.webp']);
@@ -122,8 +126,8 @@ function etapasIniciais(): Record<EtapaId, EstadoEtapa> {
   };
 }
 
-export function salvarManifesto(manifesto: ManifestoProjeto): void {
-  manifesto.atualizado_em = new Date().toISOString();
+export function salvarManifesto(manifesto: ManifestoProjeto, { manterData = false } = {}): void {
+  if (!manterData) manifesto.atualizado_em = new Date().toISOString();
   const pastaAbs = path.join(RAIZ_DADOS, manifesto.caminhos.pasta_projeto);
   mkdirSync(pastaAbs, { recursive: true });
   writeFileSync(
@@ -181,6 +185,7 @@ export type OpcoesCriarProjeto = {
   modoVoz?: ModoVozProjeto;
   tema?: string;
   roteiroTexto?: string;
+  transcricaoTexto?: string;
   consumirInput?: boolean;
   idioma?: string;
   duracaoAlvoS?: number;
@@ -307,6 +312,9 @@ export async function criarProjeto(opcoes: OpcoesCriarProjeto): Promise<Manifest
     }
   }
 
+  // Depois da ingestão: a transcrição pedida vale mais que um arquivo de mesmo nome vindo de input/.
+  if (opcoes.transcricaoTexto && (!parsedInicial || temFala(parsedInicial))) gravarTranscricao(pastaAbs, opcoes.transcricaoTexto);
+
   manifesto.etapas.ingestao = {
     status: 'concluido',
     progresso_pct: 100,
@@ -330,7 +338,7 @@ export async function criarProjeto(opcoes: OpcoesCriarProjeto): Promise<Manifest
       perfilPadrao: perfil.id,
       proporcaoForcada: proporcao,
     });
-    const val = validarRoteiroContraPerfil(parsed, perfil, modoVoz);
+    const val = validarRoteiroContraPerfil(parsed, perfil, modoVoz, undefined, pastaAbs);
     if (!val.valido) {
       manifesto.status = 'erro';
       manifesto.etapas.roteiro = {
@@ -359,9 +367,10 @@ export async function criarProjeto(opcoes: OpcoesCriarProjeto): Promise<Manifest
       detalhe: `Roteiro validado (${parsed.cenas.length} cenas).`,
     };
     const musicaAusente = avisoDeMusicaAusente(parsed, pastaAbs);
-    if (musicaAusente) {
-      console.warn(`[AVISO] ${musicaAusente}`);
-      manifesto.etapas.roteiro.detalhe += ` ${musicaAusente}`;
+    const repeticoes = avisarSobreRepeticao(parsed, lerRoteirosDosProjetos(listarProjetos(), pastaAbs));
+    for (const aviso of [...(musicaAusente ? [musicaAusente] : []), ...repeticoes]) {
+      console.warn(`[AVISO] ${aviso}`);
+      manifesto.etapas.roteiro.detalhe += ` ${aviso}`;
     }
   } else if (opcoes.tema?.trim()) {
     const promptCompleto = montarPromptExterno({
@@ -470,12 +479,12 @@ export function atualizarRoteiroProjeto(
     perfilPadrao: perfil.id,
     proporcaoForcada: manifesto.proporcao,
   });
-  const val = validarRoteiroContraPerfil(parsed, perfil, manifesto.modo_voz);
+  const pastaAbs = path.join(RAIZ_DADOS, manifesto.caminhos.pasta_projeto);
+  const val = validarRoteiroContraPerfil(parsed, perfil, manifesto.modo_voz, undefined, pastaAbs);
   if (!val.valido) {
     throw new Error(`Roteiro inválido para "${perfil.id}":\n${val.erros.join('\n')}`);
   }
 
-  const pastaAbs = path.join(RAIZ_DADOS, manifesto.caminhos.pasta_projeto);
   writeFileSync(path.join(pastaAbs, 'roteiro.txt'), normalizado, 'utf-8');
   writeFileSync(
     path.join(pastaAbs, 'locucao_elevenlabs.txt'),
@@ -772,6 +781,7 @@ export async function avancarOuRetomarProjeto(
         status: 'concluido',
         progresso_pct: 100,
         hash_entrada: assinaturaFinal,
+        versao_dos_tempos: assinarRegrasDeTempo(roteiro, perfil) || undefined,
         concluido_em: new Date().toISOString(),
         detalhe: `MP4 definitivo 100% gerado em ${manifesto.caminhos.output_final_mp4}.`,
       };

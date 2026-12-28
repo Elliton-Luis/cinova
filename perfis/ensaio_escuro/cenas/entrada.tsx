@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { AbsoluteFill, useVideoConfig } from 'remotion';
-import { txt, type PropsCena } from '../../_base/params.ts';
+import { useContext } from 'react';
+import { ContextoComecoDaCena, txt, type PropsCena } from '../../_base/params.ts';
 import { ContextoComecoPronto, Fundo, useEntrada } from './comum.tsx';
 
 const MODOS = ['direita', 'sobe', 'circulo'] as const;
@@ -13,7 +14,9 @@ const CENTRO_DO_CIRCULO = { x: 0.32, y: 0.6 };
 function useEstiloDaEntrada(modo: Modo): CSSProperties {
   const { width, height, fps } = useVideoConfig();
   const segundos = modo === 'circulo' ? DURACAO_DO_CIRCULO_S : DURACAO_DO_DESLIZE_S;
-  const e = useEntrada()(0, Math.round(segundos * fps));
+  // Com a cena anterior segurada, o movimento começa quando esta aparece.
+  const { atraso } = useContext(ContextoComecoDaCena);
+  const e = useEntrada()(atraso, Math.round(segundos * fps));
   if (e >= 1) return {};
   if (modo === 'direita') return { transform: `translateX(${(1 - e) * width}px)` };
   if (modo === 'sobe') return { transform: `translateY(${(1 - e) * height}px)` };

@@ -3,7 +3,20 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import type { TimelineProjeto } from '../contratos.ts';
-import { juntarNos, PREPARO_DO_AUDIO, rodarFfmpeg, SR_FINAL, type GrafoDeAudio } from './grafo_ffmpeg.ts';
+import {
+  criarGrafo,
+  gravarNo,
+  juntarNos,
+  PREPARO_DO_AUDIO,
+  rodarFfmpeg,
+  SR_FINAL,
+  type GrafoDeAudio,
+} from './grafo_ffmpeg.ts';
+
+// Mais que isto num comando do FFmpeg passa do limite da linha de comando do Windows.
+const CLIPES_POR_LOTE = 40;
+
+type Clipe = { arquivo: string; atraso: number }; // atraso em amostras
 
 async function normalizarVoz(origemAbs: string, pastaInterm: string, lufsAlvo = -16): Promise<string> {
   const h = createHash('sha1').update(origemAbs).update(String(lufsAlvo)).digest('hex').slice(0, 10);
@@ -26,6 +39,50 @@ async function normalizarVoz(origemAbs: string, pastaInterm: string, lufsAlvo = 
   return destino;
 }
 
+function posicionarClipes(grafo: GrafoDeAudio, clipes: Clipe[], inicio = 0): string[] {
+  return clipes.map(({ arquivo, atraso }) => {
+    const i = grafo.adicionar(['-i', arquivo]);
+    const amostras = atraso - inicio;
+    grafo.filtros.push(`[${i}:a]${PREPARO_DO_AUDIO},adelay=${amostras}S|${amostras}S[f${i}]`);
+    return `[f${i}]`;
+  });
+}
+
+// Soma em WAV float, sem normalizar. O lote começa no seu primeiro clipe, para não gravar silêncio.
+async function gravarLote(lote: Clipe[], destino: string): Promise<Clipe> {
+  const inicio = lote.reduce((menor, c) => Math.min(menor, c.atraso), Infinity);
+  const grafo = criarGrafo();
+  const nos = posicionarClipes(grafo, lote, inicio);
+  grafo.filtros.push(`${juntarNos(grafo, nos, 'lote')}anull[somado]`);
+  await gravarNo(grafo, '[somado]', destino);
+  return { arquivo: destino, atraso: inicio };
+}
+
+// Junta em lotes até caber num comando só: o comando não cresce com o número de clipes.
+async function reduzirALotes(clipes: Clipe[], pastaInterm: string): Promise<Clipe[]> {
+  const pasta = path.join(pastaInterm, 'lotes_de_voz');
+  let restantes = clipes;
+  for (let volta = 0; restantes.length > CLIPES_POR_LOTE; volta++) {
+    mkdirSync(pasta, { recursive: true });
+    const somados: Clipe[] = [];
+    for (let i = 0; i < restantes.length; i += CLIPES_POR_LOTE) {
+      const destino = path.join(pasta, `lote_${volta}_${somados.length}.wav`);
+      somados.push(await gravarLote(restantes.slice(i, i + CLIPES_POR_LOTE), destino));
+    }
+    restantes = somados;
+  }
+  return restantes;
+}
+
+async function normalizarClipes(timeline: TimelineProjeto, pastaInterm: string, lufsVoz: number): Promise<Clipe[]> {
+  const clipes: Clipe[] = [];
+  for (const f of timeline.falas) {
+    const arquivo = await normalizarVoz(f.arquivo, pastaInterm, lufsVoz);
+    clipes.push({ arquivo, atraso: Math.round((f.inicio * SR_FINAL) / timeline.formato.fps) });
+  }
+  return clipes;
+}
+
 // A voz já no tamanho do vídeo, ou null sem voz.
 export async function adicionarVoz(
   grafo: GrafoDeAudio,
@@ -41,13 +98,8 @@ export async function adicionarVoz(
     grafo.filtros.push(`[${i}:a]${PREPARO_DO_AUDIO},apad,atrim=0:${T}[voz_unica]`);
     nos.push('[voz_unica]');
   } else {
-    for (const f of timeline.falas) {
-      const norm = await normalizarVoz(f.arquivo, pastaIntermediarios, lufsVoz);
-      const i = grafo.adicionar(['-i', norm]);
-      const atraso = Math.round((f.inicio * SR_FINAL) / timeline.formato.fps);
-      grafo.filtros.push(`[${i}:a]${PREPARO_DO_AUDIO},adelay=${atraso}S|${atraso}S[f${i}]`);
-      nos.push(`[f${i}]`);
-    }
+    const clipes = await normalizarClipes(timeline, pastaIntermediarios, lufsVoz);
+    nos.push(...posicionarClipes(grafo, await reduzirALotes(clipes, pastaIntermediarios)));
   }
   if (!nos.length) return null;
   grafo.filtros.push(`${juntarNos(grafo, nos, 'voz_raw')}apad,atrim=0:${T}[voz]`);

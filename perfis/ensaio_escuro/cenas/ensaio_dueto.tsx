@@ -1,7 +1,7 @@
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
 import { CLAMP, txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
 import { ImgObrigatoria } from '../../_base/midia.ts';
-import { Cena, useAindaSozinho, useEntrada, useTela } from './comum.tsx';
+import { Cena, useAindaSozinho, useEntrada, useTela, useTempoDaCena } from './comum.tsx';
 import { CreditoSobreObra } from './camadas.tsx';
 import { ColunaSobreObra, useColunaSobreObra } from './sombra.tsx';
 import { entreCaixas, medirDueto, type Caixa } from './dueto_medidas.ts';
@@ -85,8 +85,8 @@ const EnsaioDueto: React.FC<PropsCena> = ({ params, duracao, palavras = [] }) =>
   const tela = useTela();
   const esquerda = useImagem(txt(params, 'esq_imagem'));
   const direita = useImagem(txt(params, 'dir_imagem'));
-  const { fps } = useVideoConfig();
-  const tempos = temposDoDueto(params, palavras, { duracao, fps });
+  const tempo = useTempoDaCena(duracao);
+  const tempos = temposDoDueto(params, palavras, tempo);
   const parte = useCrescimento(tempos.cresce);
   const dosLados = useTextosDosLados(tempos.cresce);
   const { esquerdo, direito } = medirDueto(tela);

@@ -34,6 +34,24 @@ O `criar` move os arquivos de `input/` para `projetos/<perfil>/<id>/originais/`.
 Sem `--modo-voz`, um roteiro `colagem_editorial` sem linha `@narrador` fica sem narração.
 Com o áudio já em `input/`, use `--avancar` para gerar a prévia na mesma execução.
 
+### Acervo
+
+Escolha imagem e música pelo texto do acervo. Não abra as imagens.
+
+```bash
+npm run -s cli -- acervo [imagens|musicas] [--busca="..."]   # uma linha por item, com os usos
+npm run -s cli -- acervo medir                               # preenche tamanho, LUFS e duração que faltam
+npm run -s cli -- acervo anotar <id> campo="valor"           # aceita mais de um campo
+```
+
+- No lugar do `<id>`, o `anotar` aceita o caminho. A listagem mostra os dois. Em `ideias` e `clima`, separe os termos com vírgula.
+- `usos` conta os 5 projetos mais recentes que têm `roteiro.txt`. Conta o caminho `assets/...` do roteiro e o que `busca_imagem` trouxe do acervo.
+- O `validar` e o `criar` avisam quando a imagem, a música ou a primeira cena repete. O aviso não recusa o roteiro.
+
+### Plano antes do render
+
+`npm run -s cli -- plano <roteiro.txt | id_projeto>` mostra uma linha por cena e os avisos, sem renderizar. Sem áudio alinhado, o tempo é estimado. Leia o plano e corrija o roteiro antes do `conferir`.
+
 ## 3. Projeto só com tema
 
 O comando `criar --tema="..."` deixa o projeto em `aguardando_roteiro`, com o `prompt_roteiro.txt`.
@@ -43,6 +61,8 @@ O comando `criar --tema="..."` deixa o projeto em `aguardando_roteiro`, com o `p
 3. Execute `npm run -s roteiro -- validar <pasta>/roteiro.txt --perfil=<id>`.
 4. Execute `npm run -s roteiro -- locucao <pasta>/roteiro.txt`.
 5. Grave a saída em `<pasta>/locucao_elevenlabs.txt`, em UTF-8. No PowerShell 5.1, o `>` grava UTF-16.
+
+**Prints do usuário:** antes de montar, pergunte se ele tem prints ou fotos para o vídeo. Projeto novo: ponha os arquivos em `input/` antes do `criar` e use `@ selo imagem="originais/imagens/<arquivo>"`. Projeto que já existe: ponha em `originais/selos/` e use `@ selo imagem="originais/selos/<arquivo>"`. O `perfis/ensaio_escuro/REGRAS.md` explica os selos e o logo automático. Só o perfil `ensaio_escuro` tem selos conferidos.
 
 ## 4. Áudio externo
 
@@ -54,10 +74,13 @@ O comando `criar --tema="..."` deixa o projeto em `aguardando_roteiro`, com o `p
 ## 5. Prévia e qualidade
 
 1. Execute `npm run -s cli -- recados <id_projeto>`.
-2. Execute `npm run -s conferir -- <id_projeto>`. A engine refaz só as cenas que mudaram.
-3. Abra `intermediarios/conferir.jpg` e confira margens, contraste e tipografia.
-4. Mostre ao usuário LUFS, True Peak, YAVG e margem fala×fundo.
-5. Diga que nenhuma pessoa assistiu nem ouviu o vídeo.
+2. Execute `npm run -s conferir -- <id_projeto> --folha` e olhe `intermediarios/folha_rapida.jpg`. São até 9 quadros parados; escolha outros com `--cenas=a,b`.
+3. Execute `npm run -s conferir -- <id_projeto>`. A engine refaz só as cenas que mudaram.
+4. Abra `intermediarios/conferir.jpg` e confira margens, contraste e tipografia.
+5. Mostre ao usuário LUFS, True Peak, YAVG e margem fala×fundo.
+6. Diga que nenhuma pessoa assistiu nem ouviu o vídeo.
+
+A folha rápida não mostra a legenda nem o nome do canal. Ela não substitui o vídeo na aprovação.
 
 Para ver uma só cena, use `--cena=<id_cena>`. A engine grava `intermediarios/previa_cena.mp4`. A prévia completa, a qualidade e o estado não mudam.
 
@@ -85,6 +108,42 @@ Regras da aprovação:
 - Se o projeto mudou depois do vídeo final, o `aprovar` recusa. Execute `produzir` de novo.
 - Se a qualidade tem falha, o `aprovar` recusa. `--forcar` ignora só essa falha, com ordem do usuário.
 - A aprovação guarda os assets marcados em `assets/` e apaga `intermediarios/`.
+
+### Thumbs
+
+Escreva `thumbs.txt` na pasta do projeto, com 3 opções em 3 estilos diferentes. Cada opção ocupa uma linha.
+
+```
+== 1 carimbo | imagem="originais/imagens/a.jpg" foco="0.36,0.40" zoom=1.6 texto="Valia / uma casa." carimbo="Murchou"
+== 2 desmorona | imagem="assets/imagens/b.jpg" texto="Certeza"
+== 3 cruza | imagem="assets/imagens/c.jpg" texto="Ninguém viu." negativo=cor
+```
+
+```bash
+npm run -s cli -- referencia thumbs [--perfil=<id>]   # estilos, textos de cada um e exemplos
+npm run -s cli -- thumbs <id_projeto>                 # grava em output/<perfil>/<id>_thumbs/
+npm run -s cli -- thumbs --arquivo=<thumbs.txt> --saida=<pasta> --perfil=<id>   # sem projeto
+```
+
+- O comando grava `thumb_1.jpg`, `thumb_2.jpg`, `thumb_3.jpg` e `folha.jpg`. Olhe a folha no tamanho pequeno.
+- O caminho da imagem começa na pasta do `thumbs.txt` ou em `assets/`.
+- Em todos os estilos valem `foco`, `zoom`, `luz` e `logo=<nome>`.
+- `lado=direita` troca a obra e o texto de lado. O `cruza` é centrado: nele, `lado` gera um aviso.
+- Valores aceitos: `foco="x,y"` de 0 a 1, `zoom` de 1 a 3, `luz` de 0.5 a 2, `lado=esquerda|direita`, `negativo=cor`, `recorte=sim|nao`.
+- `texto` aceita até 24 caracteres, e `carimbo` aceita até 12. ` / ` quebra a linha.
+- O bloco `thumb` do `perfil.json` define os estilos permitidos, as cores e as fontes.
+- No tema escuro, o `objeto` usa fundo escuro e recorta o fundo claro da foto. `recorte=nao` desliga o recorte.
+- No tema claro, o `objeto` usa papel.
+- Gerar de novo com menos opções apaga as `thumb_N.jpg` antigas do projeto. Com `--saida`, nada é apagado.
+- As thumbs não mudam o estado do projeto nem a qualidade do vídeo.
+
+### Perfil novo
+
+```bash
+npm run -s cli -- novo-perfil --id=<id> --base=<perfil> [--nome="..."]
+```
+
+O comando cria `perfis/<id>/` com `perfil.json` e `REGRAS.md`, copiados da base. O perfil novo funciona na hora, com as cenas da base. Depois, mude as regras e as cores.
 
 ## 8. Formato de `roteiro.txt`
 
@@ -114,6 +173,21 @@ A legenda é escolha do usuário. Se ele ainda não disse, pergunte antes de esc
 ### Nome do canal
 
 A linha `canal: Nome` no cabeçalho mostra o nome no alto do vídeo. Só os perfis com `sobreposicao` no `perfil.json` usam essa linha.
+
+### Roteiro igual à fala
+Grave a transcrição da fala em `material/transcricao.txt`, ou passe `--transcricao=<arquivo>` a `validar` e a `criar`. O sistema compara a transcrição com o roteiro.
+
+- Um "não" ou um número que falta ou muda é erro.
+- Outra palavra que muda é aviso.
+- Sem transcrição, `validar` diz "Fala × roteiro: não conferido".
+
+### Filme antigo
+
+A linha `filme_antigo: 0` a `1` no cabeçalho dá a força do efeito. Ela vale mais que o campo `filme_antigo` do `perfil.json`. Sem os dois, o vídeo sai sem o efeito.
+
+O parâmetro `filme=troca` numa cena faz o filme escorregar no começo dela. Use de 1 a 4 trocas num vídeo de mais de 1 minuto, onde o assunto muda. A folha rápida e as thumbs saem sem o efeito.
+
+Com o efeito ligado, a cena com `filme=troca` entra por corte seco quando o roteiro não escolhe a transição. Se ele escolhe outra, o `plano` avisa. O `validar` avisa o valor desconhecido de `filme` e a troca na primeira cena.
 
 ### Música de fundo
 

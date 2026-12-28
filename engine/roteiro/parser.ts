@@ -8,6 +8,7 @@ import type {
 } from '../contratos.ts';
 import { carregarPerfil, listarIdsPerfis } from '../perfis_loader.ts';
 import { normalizarIdioma } from './idiomas.ts';
+import { lerSelo } from './selos.ts';
 
 const TRANSICOES_VALIDAS: readonly TipoTransicao[] = [
   'corte',
@@ -35,7 +36,7 @@ function converterValor(v: string): unknown {
 const tokenizar = (s: string): string[] =>
   s.match(/"[^"]*"|\S+=\[[^\]]*\]|\S+="[^"]*"|\S+/g) ?? [];
 
-function parsearParams(s: string): Record<string, unknown> {
+export function parsearParams(s: string): Record<string, unknown> {
   const p: Record<string, unknown> = {};
   for (const t of tokenizar(s)) {
     const i = t.indexOf('=');
@@ -107,6 +108,8 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
   let musica: RoteiroParsed['musica'];
   let semMusica = false;
   let legendas: boolean | undefined;
+  let semLogos = false;
+  let filmeAntigo: number | undefined;
   let idioma: string | undefined;
   let canal: string | undefined;
   const vozes: Record<string, ConfigVozRoteiro> = Object.create(null);
@@ -146,6 +149,14 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
           }
         }
         cenas.push(cenaAtual);
+        return;
+      }
+
+      // "@ selo ..."; com ":" depois do nome é a definição de uma voz.
+      const mSelo = l.match(/^@\s*selo(?=\s|$)(?!\s*:)(.*)$/);
+      if (mSelo) {
+        if (!cenaAtual) throw erro('selo declarado antes de qualquer cena');
+        (cenaAtual.selos ??= []).push(lerSelo(parsearParams(mSelo[1])));
         return;
       }
 
@@ -192,6 +203,12 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
           }
         } else if (k === 'legendas') {
           legendas = v === 'true';
+        } else if (k === 'logos') {
+          semLogos = v === 'nenhum';
+        } else if (k === 'filme_antigo') {
+          const n = v === '' ? Number.NaN : Number(v);
+          if (!(n >= 0 && n <= 1)) throw erro('filme_antigo deve ser um número de 0 a 1');
+          filmeAntigo = n;
         }
         return;
       }
@@ -231,6 +248,8 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
     ...(musica ? { musica } : {}),
     ...(semMusica ? { sem_musica: true } : {}),
     legendas: legendasAtivas,
+    ...(semLogos ? { sem_logos: true as const } : {}),
+    ...(filmeAntigo !== undefined ? { filme_antigo: filmeAntigo } : {}),
     ...(canal ? { canal } : {}),
     ...(idioma ? { idioma } : {}),
     vozes,

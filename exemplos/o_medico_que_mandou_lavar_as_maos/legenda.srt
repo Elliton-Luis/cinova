@@ -1,82 +1,86 @@
 1
-00:00:00,250 --> 00:00:00,833
+00:00:00,125 --> 00:00:00,975
 Viena, 1847.
 
 2
-00:00:00,833 --> 00:00:05,308
+00:00:03,667 --> 00:00:07,058
 No mesmo hospital, havia duas alas de parto.
 
 3
-00:00:05,542 --> 00:00:08,875
+00:00:07,333 --> 00:00:11,267
 Em uma, os partos eram feitos
 por médicos e estudantes.
 
 4
-00:00:08,875 --> 00:00:10,292
+00:00:11,417 --> 00:00:13,475
 Na outra, por parteiras.
 
 5
-00:00:10,292 --> 00:00:13,642
+00:00:13,750 --> 00:00:17,225
 E morriam muito mais mulheres na ala dos médicos.
 
 6
-00:00:13,875 --> 00:00:16,167
+00:00:17,625 --> 00:00:20,350
 Ignaz Semmelweis queria saber por quê.
 
 7
-00:00:16,167 --> 00:00:19,375
+00:00:20,708 --> 00:00:25,392
 Ele comparou tudo: o ar, a
 comida, a posição do parto.
 
 8
-00:00:19,375 --> 00:00:20,600
+00:00:25,708 --> 00:00:27,058
 Nada explicava.
 
 9
-00:00:20,833 --> 00:00:26,392
+00:00:27,375 --> 00:00:33,225
 Até que um colega se feriu durante uma autópsia
 e morreu com os mesmos sinais daquelas mães.
 
 10
-00:00:26,625 --> 00:00:30,625
+00:00:33,583 --> 00:00:38,017
 Os médicos saíam da sala de
 autópsia e iam direto fazer partos.
 
 11
-00:00:30,625 --> 00:00:33,058
+00:00:38,167 --> 00:00:40,517
 Eles carregavam a morte nas mãos.
 
 12
-00:00:33,292 --> 00:00:37,375
+00:00:40,917 --> 00:00:45,058
 Semmelweis mandou todos lavarem
 as mãos com uma solução de cloro.
 
 13
-00:00:37,375 --> 00:00:39,808
+00:00:45,250 --> 00:00:47,767
 As mortes caíram em poucos meses.
 
 14
-00:00:40,042 --> 00:00:41,167
+00:00:48,042 --> 00:00:49,475
 E ele foi ignorado.
 
 15
-00:00:41,167 --> 00:00:45,167
+00:00:49,750 --> 00:00:54,267
 Ele não sabia explicar o motivo,
 porque ninguém falava ainda em germes.
 
 16
-00:00:45,167 --> 00:00:49,308
+00:00:54,417 --> 00:00:58,892
 E muitos médicos não aceitaram a
 ideia de que eles eram a causa.
 
 17
-00:00:49,542 --> 00:00:51,708
-Ele morreu em 1865, em um asilo.
+00:00:59,167 --> 00:01:00,183
+Ele morreu em 1865,
 
 18
-00:00:51,708 --> 00:00:53,625
-Os dados estavam certos.
+00:01:02,000 --> 00:01:03,017
+em um asilo.
 
 19
-00:00:53,625 --> 00:00:56,058
+00:01:03,333 --> 00:01:05,225
+Os dados estavam certos.
+
+20
+00:01:05,417 --> 00:01:07,683
 O orgulho falou mais alto.

@@ -221,8 +221,9 @@ export async function buscarImagens(
       const achados = await ad.buscar(consulta, limite - acumulados.length);
       acumulados.push(...achados.filter((r) => temEnderecoAceito(r.url_download)));
       if (acumulados.length >= limite) break;
-    } catch {
-      // Fallback silencioso para o proximo adaptador
+    } catch (erro) {
+      // As fontes da rede falham em silêncio; o acervo local só falha com o índice estragado, e isso se corrige.
+      if (ad === adaptadorImagemLocal) console.warn(`[AVISO] ${(erro as Error).message}`);
     }
   }
   return acumulados.slice(0, limite);

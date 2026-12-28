@@ -35,7 +35,7 @@ test('T24 comp. 14: o relatorio mostra a quantidade de efeitos e quantos dB a mu
   const daMusica = mensagens.find((m) => /m[uú]sica/i.test(m) && /dB/.test(m) && /abaixo/i.test(m));
   assert.ok(daMusica, mensagens.join('\n'));
   const db = Number(/(\d+(?:[.,]\d+)?)\s*dB/.exec(daMusica)![1].replace(',', '.'));
-  assert.ok(db >= 13 && db <= 17, daMusica);
+  assert.ok(db >= 16 && db <= 20, daMusica);
 });
 
 test('T24 comp. 14: volume=0 na musica nao derruba o relatorio de qualidade', async (t) => {

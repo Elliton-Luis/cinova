@@ -1,6 +1,6 @@
 // T10 comp. 5, 6, 7 e 13: ensaio_imagem_texto com textos no limite, medido no quadro.
 import {
-  assertDiferentes, falaCom, lerPixels, linhaDoTempo, prepararQuadros, quadro,
+  assertDiferentes, assertIguais, falaCom, lerPixels, linhaDoTempo, prepararQuadros, quadro,
 } from './quadro_de_teste.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -20,10 +20,13 @@ const difere = (a: Buffer, b: Buffer, i: number): boolean =>
 const pontos = (rgb: Buffer): number[] => Array.from({ length: rgb.length / 3 }, (_, p) => p);
 const mudados = (a: Buffer, b: Buffer): number[] => pontos(a).filter((p) => difere(a, b, p * 3));
 
-async function desenhar(params: string, formato: string, legendas: boolean, selo = 5): Promise<Buffer> {
+async function desenharPng(params: string, formato: string, legendas: boolean, selo = 5, frame = 150): Promise<Buffer> {
   const tl = linhaDoTempo(`ensaio_imagem_texto | 8s | ${params}`, falaCom(['selo', selo]), 'ensaio_escuro', formato);
-  return lerPixels(await quadro({ ...tl, legendas }, 150));
+  return quadro({ ...tl, legendas }, frame);
 }
+
+const desenhar = async (params: string, formato: string, legendas: boolean): Promise<Buffer> =>
+  lerPixels(await desenharPng(params, formato, legendas));
 
 function assertNaAreaUtil(conteudo: number[], largura: number, altura: number, limiteDeBaixo: number): void {
   assert.ok(conteudo.length > 0, 'quadro vazio');
@@ -44,7 +47,11 @@ test('T10 comp. 5, 6 e 13: textos no limite ficam na area util e o carimbo nao c
       // Referência: a mesma cena sem parâmetro nenhum (só o fundo).
       const fundo = await desenhar('', formato, legendas);
       const comCarimbo = await desenhar(`${TEXTOS} ${CARIMBO}`, formato, legendas);
-      const antesDoCarimbo = await desenhar(`${TEXTOS} ${CARIMBO}`, formato, legendas, 180);
+      // Referência do texto: a mesma cena parada, antes de o carimbo entrar. Tirar o parâmetro
+      // `carimbo` mudaria o lugar do texto. A palavra tardia deixa o carimbo para o fim.
+      const paradoCedo = await desenharPng(`${TEXTOS} ${CARIMBO}`, formato, legendas, 180, 100);
+      const paradoTarde = await desenharPng(`${TEXTOS} ${CARIMBO}`, formato, legendas, 180, 130);
+      const antesDoCarimbo = lerPixels(paradoTarde);
       const comImagem = await desenhar(`${TEXTOS} ${CARIMBO} imagem="alta.png"`, formato, legendas);
 
       await t.test(`${nome}: so texto`, () => {
@@ -54,6 +61,7 @@ test('T10 comp. 5, 6 e 13: textos no limite ficam na area util e o carimbo nao c
         assertNaAreaUtil(mudados(comImagem, fundo), largura, altura, limite);
       });
       await t.test(`${nome}: o carimbo nao cobre o texto`, () => {
+        assertIguais(paradoCedo, paradoTarde, 'o texto parado antes do carimbo');
         const carimbo = mudados(comCarimbo, antesDoCarimbo);
         const coberto = carimbo.filter((p) => difere(antesDoCarimbo, fundo, p * 3));
         assert.ok(carimbo.length > 50, `o carimbo não apareceu: ${carimbo.length} pontos`);

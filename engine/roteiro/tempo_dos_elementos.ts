@@ -3,7 +3,8 @@ import type { FalaTimeline } from '../contratos.ts';
 import { dividirPalavras, palavrasVisiveis } from './palavras.ts';
 
 export type PalavraDaCena = { texto: string; inicio: number; fim: number };
-export type TempoDaCena = { duracao: number; fps: number };
+// `semSegurar`: a cena anterior não pode cobrir o começo desta.
+export type TempoDaCena = { duracao: number; fps: number; semSegurar?: boolean };
 // `noComeco`: título e imagem principal. `quando`: "palavra" ou "palavra#2".
 export type ElementoDaCena = { texto: string; quando?: string; noComeco?: boolean };
 export type PalavraDaFrase = { texto: string; inicio: number };

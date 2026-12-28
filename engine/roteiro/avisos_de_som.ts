@@ -3,7 +3,9 @@ import { RITMO_PADRAO } from '../audio/timeline.ts';
 import { listarSonsDaTimeline, type CenaComSom } from '../audio/sons_da_timeline.ts';
 import type { CenaRoteiro, PerfilVideo, RoteiroParsed } from '../contratos.ts';
 import { camposDeImagem, lerImagemDaCena } from '../midia/imagens_das_cenas.ts';
+import { planejarSelosDoRoteiro } from '../midia/logos.ts';
 import { dividirPalavras } from './palavras.ts';
+import { colocarSelos } from './selos.ts';
 import { quadroMandado } from './tempo_dos_elementos.ts';
 
 const PALAVRAS_POR_SEGUNDO = 2.4;
@@ -27,22 +29,24 @@ function contarImagensPedidas(cena: CenaRoteiro): CenaRoteiro {
 }
 
 // Antes do áudio, a duração de cada cena sai do número de palavras.
-function estimarCenas(roteiro: RoteiroParsed): CenaComSom[] {
+function estimarCenas(roteiro: RoteiroParsed, perfil: PerfilVideo): CenaComSom[] {
   const { fps } = roteiro.formato;
+  const selos = planejarSelosDoRoteiro(roteiro, perfil).porCena;
   let inicio = 0;
-  return roteiro.cenas.map(contarImagensPedidas).map((cena) => {
+  return roteiro.cenas.map(contarImagensPedidas).map((cena, i) => {
     const fala = palavrasDaFala(cena).length / PALAVRAS_POR_SEGUNDO;
     const segundos = Math.max(cena.duracao_min ?? 0, fala) || RITMO_PADRAO.cenaSemFalaPadraoS;
     const duracao = Math.round(segundos * fps);
     const timeline = { id: cena.id, tipo: cena.tipo, transicao: 'corte' as const, params: cena.params, inicio, duracao };
     inicio += duracao;
-    return { roteiro: cena, timeline, duracaoDaFala: duracao };
+    colocarSelos(timeline, selos[i], [], roteiro.formato);
+    return { roteiro: cena, timeline, duracaoDaFala: duracao, tempo: { duracao, fps, semSegurar: i === 0 }, atraso: 0 };
   });
 }
 
 export function avisoDeEfeitosDemais(roteiro: RoteiroParsed, perfil: PerfilVideo): string | null {
   const maximo = perfil.mixagem?.efeitos_max_por_minuto;
-  const cenas = estimarCenas(roteiro);
+  const cenas = estimarCenas(roteiro, perfil);
   const ultima = cenas.at(-1)?.timeline;
   if (!maximo || !ultima) return null;
   const { fps } = roteiro.formato;

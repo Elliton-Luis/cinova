@@ -1,6 +1,8 @@
 import { METADADOS_CENAS } from '../../perfis/catalogo_cenas.ts';
 import { avisoDeEfeitosDemais, listarAvisosDePalavraDoSom } from './avisos_de_som.ts';
 import { listarAvisosDeTexto } from './avisos_de_texto.ts';
+import { lerForcaDoFilme, listarAvisosDoFilmeNoRoteiro } from './filme_antigo.ts';
+import { validarSelos } from './validar_selos.ts';
 import { avisoDeMusicaAusente } from '../midia/musica_do_roteiro.ts';
 import { nomeDoCanalCabe } from '../render/camadas_ass.ts';
 import { camposDeImagem } from '../midia/imagens_das_cenas.ts';
@@ -144,6 +146,17 @@ export function validarRoteiroContraPerfil(
 
   const efeitosDemais = avisoDeEfeitosDemais(roteiro, perfil);
   if (efeitosDemais) avisos.push(efeitosDemais);
+
+  try {
+    lerForcaDoFilme(roteiro, perfil);
+  } catch (e) {
+    erros.push((e as Error).message);
+  }
+  avisos.push(...listarAvisosDoFilmeNoRoteiro(roteiro));
+
+  const selos = validarSelos(roteiro, perfil, pastaProjeto);
+  erros.push(...selos.erros);
+  avisos.push(...selos.avisos);
 
   const { largura, altura } = roteiro.formato;
   if (perfil.sobreposicao?.nome_do_canal && roteiro.canal && !nomeDoCanalCabe(roteiro.canal, largura, altura)) {

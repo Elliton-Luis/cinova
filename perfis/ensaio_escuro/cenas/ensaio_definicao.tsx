@@ -1,16 +1,18 @@
-import { useVideoConfig } from 'remotion';
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
 import { Apoio, Moldura, Regua } from './camadas.tsx';
-import { Cena, Chapeu, Surge, useEntrada, useTela } from './comum.tsx';
+import { Cena, Chapeu, Surge, useEntrada, useTela, useTempoDaCena } from './comum.tsx';
 import { comEntrada } from './entrada.tsx';
 import { useImagem, type ImagemCarregada } from './imagem.ts';
 import { TextoQueSobe } from './mascara.tsx';
 import { medirMoldura } from './medidas_da_coluna.ts';
 import { LARGURA_DA_LETRA, tamanhoQueCabe } from './medidas.ts';
-import { entradasDaDefinicao } from './tempos_das_cenas.ts';
+import { useObraNoCentro } from './obra_no_centro.ts';
+import { leituraDaDefinicao } from '../leitura_das_cenas.ts';
+import { ATRASO_DO_SIGNIFICADO, entradasDaDefinicao } from './tempos_das_cenas.ts';
 import { filtroDoTom } from './tom.ts';
 
-const ATRASO_DO_SIGNIFICADO = 6;
+// Em 9:16, quanto a obra fica acima do centro com o cartão embaixo.
+const RECUO_EM_PE = 0.2;
 
 const Cartao: React.FC<{ params: PropsCena['params']; entradas: number[]; largura: number }> = ({ params, entradas, largura }) => {
   const tema = useTemaPerfil();
@@ -52,13 +54,22 @@ const Obra: React.FC<{ params: PropsCena['params']; imagem: ImagemCarregada; em:
 const EnsaioDefinicao: React.FC<PropsCena> = ({ params, duracao, palavras = [], movimento }) => {
   const { u, deitado, area } = useTela();
   const imagem = useImagem(txt(params, 'imagem'));
-  const { fps } = useVideoConfig();
-  const entradas = entradasDaDefinicao(params, palavras, { duracao, fps });
+  const tempo = useTempoDaCena(duracao);
+  const entradas = entradasDaDefinicao(params, palavras, tempo);
   const emLinha = deitado && Boolean(imagem);
   const largura = emLinha ? Math.min(880 * u, area.width - 840 * u) : area.width * (deitado ? 0.66 : 1);
+  const noCentro = useObraNoCentro(leituraDaDefinicao(params, palavras, tempo), tempo, movimento);
+  const vao = (emLinha ? 80 : 30) * u;
+  const deslocamento = emLinha
+    ? `translateX(${noCentro.falta * (vao + largura) / 2}px)`
+    : `translateY(${noCentro.falta * area.height * RECUO_EM_PE}px)`;
   return (
-    <Cena style={{ flexDirection: emLinha ? 'row' : 'column', gap: (emLinha ? 80 : 30) * u }}>
-      {imagem ? <Obra params={params} imagem={imagem} em={entradas[0]} movimento={movimento} /> : null}
+    <Cena style={{ flexDirection: emLinha ? 'row' : 'column', gap: vao }}>
+      {imagem ? (
+        <div style={{ flexShrink: 0, transform: deslocamento }}>
+          <Obra params={params} imagem={imagem} em={entradas[0]} movimento={noCentro.movimento} />
+        </div>
+      ) : null}
       <Cartao params={params} entradas={entradas} largura={largura} />
     </Cena>
   );

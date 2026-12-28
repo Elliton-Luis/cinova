@@ -17,6 +17,7 @@ Vídeo falado de opinião, filosofia e história (`16:9` por padrão, também `9
 6. Frase marcante é a que a pessoa repetiria para um amigo: tem uma ideia completa, força própria e o jeito de falar do autor. A maioria das cenas não tem uma.
 7. Use `citacao=true` só para a frase marcante e para as palavras de outra pessoa.
 8. A síntese mantém o sentido e soa como português falado. Leia a síntese sozinha antes de usar.
+9. A síntese dá nome à ideia, em 3 a 5 palavras. Exemplo: a fala conta que o médico perdeu o emprego por mandar lavar as mãos, e a tela diz "Punido por acertar".
 
 ## Texto da fala no roteiro
 A legenda e o `.srt` usam a fala do `roteiro.txt`. O tempo vem do áudio.
@@ -68,6 +69,41 @@ Você tem certeza disso?
 Pensar só quando tiver certeza? Não.
 ```
 
+## Selos: prints e logos
+Um selo fica por cima da cena. Há dois tipos: o print que o usuário manda e o selo de carta com o logo de uma empresa.
+
+### Como pedir
+Escreva a linha `@ selo` dentro da cena:
+
+```
+== conta ensaio_frase | corte | texto="A porta se fechou"
+@ selo imagem="originais/imagens/netflix.png" quando="compartilhar" lugar=direita
+@ selo logo=netflix quando="netflix"
+A Netflix disse que você não pode compartilhar a conta.
+```
+
+1. Use `imagem="..."` para um print ou `logo=<nome>` para um logo de `assets/logos/`. Nunca os dois na mesma linha.
+2. `quando` diz a palavra em que o selo entra. `quando="conta#2"` é a segunda vez. Sem `quando`, ele entra 0,5 s depois do começo da cena.
+3. `ate="palavra"` diz quando ele sai. Sem `ate`, ele fica até 0,3 s antes do fim da cena.
+4. `lugar` aceita `alto_esquerda`, `alto_direita`, `baixo_direita`, `direita` e `centro`.
+5. Deixe o `lugar` vazio. O padrão não cobre título, legenda nem crédito. Numa cena sem imagem, o texto encolhe um pouco (até 87% com um logo, 76% com um print ou dois selos) e dá lugar ao selo.
+6. Um `lugar` escrito pode cobrir o texto. Confira na prévia.
+7. Cada cena aceita no máximo 2 selos. Se os dois aparecem juntos, ficam lado a lado.
+
+### Quando usar
+1. Use um print como prova do que a fala diz: um aviso, um e-mail, uma tela.
+2. Use de 3 a 5 prints num vídeo de 3 minutos. Mais do que isso polui a tela.
+3. Tire do print o nome, o e-mail e outros dados pessoais antes de usar. O sistema não recorta sozinho.
+
+### Logo automático
+1. Na primeira vez que a fala cita uma empresa do acervo, o selo de carta entra sozinho e fica 4 s.
+2. Entram no máximo 5 logos automáticos por vídeo.
+3. Um nome comum, como "vale" ou "oi", não entra sozinho. O `validar` avisa e mostra a linha para escrever.
+4. Para desligar no vídeo inteiro, escreva `logos: nenhum` no cabeçalho.
+
+### Som
+O selo de carta toca um carimbo, e o print toca um papel. `sons=nenhum` cala o selo. O selo também toca na cena com `~`. Se os dois sons ficam muito perto, o do `~` ganha.
+
 ## Camadas da tela
 Cada cena mostra no máximo um item de cada camada.
 
@@ -81,6 +117,14 @@ Cada cena mostra no máximo um item de cada camada.
 | Legenda | `legendas: true` | só ela ocupa a faixa de baixo |
 
 O `canal: Nome` no cabeçalho do roteiro mostra o nome do canal no alto. Use um nome curto: a validação avisa quando ele não cabe. O encerramento não o mostra. Uma linha dourada no topo mostra o andamento do vídeo.
+
+## Filme antigo
+O vídeo sai com o ar de filme antigo. A legenda e o nome do canal ficam firmes.
+
+1. Escreva `filme=troca` na cena em que o assunto muda, de 1 a 4 vezes num vídeo de mais de 1 minuto.
+2. A cena com `filme=troca` entra por corte seco. Não escreva outra transição nela, porque o escorregão quase não aparece.
+3. `filme=troca` na primeira cena não faz nada.
+4. Para mudar a força, escreva `filme_antigo: 0` a `1` no cabeçalho. O padrão do perfil é 1.
 
 ## Quando usar cada cena
 | Cena | Use para |
@@ -190,6 +234,14 @@ Eu vou pensar sobre isso só quando tiver certeza? Não.
 2. Para mudar o momento, use `quando_<elemento>="palavra"`. Exemplos: `quando_carimbo="prova"`, `quando_dir_titulo="saber#2"` (a segunda vez).
 3. Em `ramos` e `eventos`, dê uma lista na ordem: `quando_ramos="crença;razão"`.
 4. Sem fala, os elementos entram em intervalos iguais.
+
+### Ritmo do texto
+A engine cuida do ritmo. Escreva `quando_*` só quando o momento importa.
+1. A frase entra inteira em ritmo igual. Nenhuma palavra fica presa à espera da fala.
+2. Todo texto fica completo na tela por tempo suficiente para ser lido. A engine adianta o que entraria tarde demais.
+3. Com `citacao=true`, as palavras seguem a fala, e `quando_texto` não vale.
+4. Se a cena nova ainda não tem o que mostrar, a anterior fica na tela até ela ter.
+5. Quando `validar` ou `plano` avisa que a cena fica parada muito tempo, divida a cena ou acrescente um elemento.
 
 ## Imagens
 1. Use somente imagens livres para uso comercial. Prefira domínio público e CC0.

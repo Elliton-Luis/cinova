@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react';
-import { useVideoConfig } from 'remotion';
 import { CreditoSobreObra, Regua, Significado } from './camadas.tsx';
 import { ColunaSobreObra, Sombra, useColunaSobreObra } from './sombra.tsx';
 import { ObraCheia } from './obra_cheia.tsx';
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
-import { Cena, Chapeu, useTela } from './comum.tsx';
+import { Cena, Chapeu, useTela, useTempoDaCena } from './comum.tsx';
 import { comEntrada } from './entrada.tsx';
 import { useImagem, type ImagemCarregada } from './imagem.ts';
 import { TextoQueSobe } from './mascara.tsx';
@@ -27,13 +26,13 @@ const SobreObra: React.FC<PropsSobre> = ({ params, imagem, movimento, em, childr
 };
 
 const EnsaioFrase: React.FC<PropsCena> = ({ params, duracao, palavras = [], movimento }) => {
-  const { fps } = useVideoConfig();
+  const tempo = useTempoDaCena(duracao);
   const tema = useTemaPerfil();
   const { u, deitado, area, minimo } = useTela();
   const imagem = useImagem(txt(params, 'imagem'));
   const [texto, chapeu, resposta] = ['texto', 'chapeu', 'resposta'].map((k) => txt(params, k));
   const [termo, significado] = [txt(params, 'termo'), txt(params, 'significado')];
-  const { emChapeu, emTermo, frase, emResposta, risco } = temposDaFrase(params, palavras, { duracao, fps });
+  const { emChapeu, emTermo, frase, emResposta, risco } = temposDaFrase(params, palavras, tempo);
   const coluna = useColunaSobreObra();
   const largura = imagem ? coluna.largura : area.width * (deitado ? 0.82 : 1);
   const caixa = { largura: largura * 0.94, minimo, entrelinha: 1.22, larguraDaLetra: LARGURA_DA_LETRA.titulo };

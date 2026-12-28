@@ -31,6 +31,32 @@ from letras import (
     texto_do_modelo,
 )
 
+JANELA_S = 30
+SOBRA_S = 2
+AMOSTRAS_POR_QUADRO = 320  # passo do MMS_FA em 16 kHz
+
+
+def emitir_em_janelas(torch, modelo, onda, total: int, sr: int):
+    """Passa o audio pelo modelo por janelas, para a memoria nao crescer com a duracao."""
+    janela, sobra = JANELA_S * sr, SOBRA_S * sr
+    duracao_s = round(total / sr)
+    print(f"Alinhando a fala: 0 de {duracao_s} s", flush=True)
+    if total <= janela + 2 * sobra:
+        emissao, _ = modelo(onda)
+        print(f"Alinhando a fala: {duracao_s} de {duracao_s} s", flush=True)
+        return emissao
+    partes = []
+    for inicio in range(0, total, janela):
+        fim = min(inicio + janela, total)
+        inicio_com_sobra = max(0, inicio - sobra)
+        emissao, _ = modelo(onda[:, inicio_com_sobra : fim + sobra])
+        primeiro = (inicio - inicio_com_sobra) // AMOSTRAS_POR_QUADRO
+        depois_do_ultimo = primeiro + janela // AMOSTRAS_POR_QUADRO if fim < total else emissao.size(1)
+        # clone: a fatia sozinha segura na memoria a emissao inteira da janela
+        partes.append(emissao[:, primeiro:depois_do_ultimo].clone())
+        print(f"Alinhando a fala: {round(fim / sr)} de {duracao_s} s", flush=True)
+    return torch.cat(partes, dim=1)
+
 
 def listar_palavras(item: dict) -> list[str]:
     # O Node manda a lista pronta: texto sem espacos nao se divide aqui.
@@ -128,12 +154,13 @@ def modo_unico(arq_audio: Path, arq_cenas: Path, arq_saida: Path) -> None:
             try:
                 onda = torch.from_numpy(dados).unsqueeze(0)
                 with torch.inference_mode():
-                    emissao, _ = modelo(onda)
+                    emissao = emitir_em_janelas(torch, modelo, onda, len(dados), sr_alvo)
                 spans_globais = alinhador(emissao[0], tokenizador(todas_validas))
                 razao = onda.size(1) / emissao.size(1) / sr_alvo
                 metodo = "mms_fa"
-            except Exception:  # noqa: BLE001
+            except Exception as falha:  # noqa: BLE001
                 spans_globais = None
+                print(f"Aviso: o alinhamento falhou ({type(falha).__name__}). Cada palavra fica com tempo estimado.", flush=True)
 
         cenas_saida: list[dict] = []
         if spans_globais is not None:

@@ -23,8 +23,8 @@ const fala = (inicio: number): FalaTimeline => ({
 });
 
 // Uma cena de 96 a 192 quadros, com a fala dentro dela.
-function linhaDoTempo(tipo: string, perfil = 'ensaio_escuro'): TimelineProjeto {
-  const roteiro = interpretarRoteiro(`titulo: Hash\nperfil: ${perfil}\n== c1 ${tipo} | 4s | texto="Um muro"\n`);
+function linhaDoTempo(tipo: string, perfil = 'ensaio_escuro', cabecalho = ''): TimelineProjeto {
+  const roteiro = interpretarRoteiro(`titulo: Hash\nperfil: ${perfil}\n${cabecalho}\n== c1 ${tipo} | 4s | texto="Um muro"\n`);
   const tl = montarTimelineProjeto(roteiro, carregarPerfil(perfil), { modo: 'sem_voz' }, (s) => s);
   return { ...tl, legendas: true, cenas: [{ ...tl.cenas[0], inicio: 96, duracao: 96 }], falas: [fala(120)] };
 }
@@ -72,11 +72,19 @@ test('T10 comp. 4: nas cenas antigas o tempo das palavras nao muda o hash', asyn
   }
 });
 
-test('T10 comp. 4: deslocar a cena junto com a fala nao muda o hash', () => {
-  const tl = linhaDoTempo('ensaio_frase');
-  const deslocada = alterada(tl, (c) => { c.cenas[0].inicio += 48; c.falas[0].inicio += 48; });
+const deslocar = (tl: TimelineProjeto) => alterada(tl, (c) => { c.cenas[0].inicio += 48; c.falas[0].inicio += 48; });
 
-  assert.equal(hash(deslocada), hash(tl));
+test('T10 comp. 4: deslocar a cena junto com a fala nao muda o hash', () => {
+  // T33: com o filme ligado, os defeitos dependem do lugar no vídeo. Aqui ele fica desligado.
+  const tl = linhaDoTempo('ensaio_frase', 'ensaio_escuro', 'filme_antigo: 0');
+
+  assert.equal(hash(deslocar(tl)), hash(tl));
+});
+
+test('T33 comp. 6: com o filme ligado, deslocar a cena muda o hash', () => {
+  const tl = linhaDoTempo('ensaio_frase', 'ensaio_escuro', 'filme_antigo: 1');
+
+  assert.notEqual(hash(deslocar(tl)), hash(tl));
 });
 
 test('T10 comp. 4: a fala de outra cena nao muda o hash', () => {

@@ -21,8 +21,11 @@ const risco = (segundo: number, segundos = 4): Cena => ({
 });
 
 test('T24 comp. 12: com 2 s exatos tocam os dois, e com um quadro a menos so o de maior prioridade', () => {
-  assert.deepEqual(sonsDe([termoECarimbo(3)]), [['caneta_papel', 24], ['carimbo_borracha', 72]]);
-  assert.deepEqual(sonsDe([termoECarimbo(71 / 24)]), [['carimbo_borracha', 71]]);
+  // T31 comp. 10: na primeira cena o texto entraria no começo; com uma cena antes, ele segue a fala.
+  const antes: Cena = { segundos: 3 };
+
+  assert.deepEqual(sonsDe([antes, termoECarimbo(3)]), [['caneta_papel', 96], ['carimbo_borracha', 144]]);
+  assert.deepEqual(sonsDe([antes, termoECarimbo(71 / 24)]), [['carimbo_borracha', 143]]);
 });
 
 test('T24 comp. 12: a ordem resposta, carimbo, risco, encerramento, circulo e os outros vale entre cenas vizinhas', async (t) => {
@@ -32,7 +35,7 @@ test('T24 comp. 12: a ordem resposta, carimbo, risco, encerramento, circulo e os
     ['encerramento vence circulo', [circulo(), sino(4)], 'sino'],
     ['risco vence encerramento', [sino(), risco(0.25)], 'caneta_papel'],
     ['carimbo vence risco', [risco(0.5, 1.5), carimbo(0.25, 4)], 'carimbo_borracha'],
-    ['resposta vence carimbo', [carimbo(0.5, 1.5), resposta], 'impacto'],
+    ['resposta vence carimbo', [carimbo(0, 1.25), resposta], 'impacto'], // T31 comp. 7: cena curta adianta o texto
   ];
   for (const [nome, cenas, vence] of casos) {
     await t.test(nome, () => assert.deepEqual(nomes(sonsDe(cenas)), [vence]));
@@ -64,7 +67,7 @@ test('T24 comp. 12: automatico a menos de 2 s de um som do roteiro nao toca, ant
   const comSom = (som: string): Cena => ({ segundos: 2, sons: [som] });
   const casos: [string, Cena[], [string, number][]][] = [
     ['depois do ~', [comSom('apito 1.5'), termo(0.25)], [['apito', 36]]],
-    ['antes do ~', [termo(1.25, 2), comSom('apito 0')], [['apito', 2 * FPS]]],
+    ['antes do ~', [circulo(), comSom('apito 0')], [['apito', 36]]], // T31 comp. 7: o texto já não entra a menos de 2 s do corte
     ['2 s exatos', [comSom('apito 0'), termo(0, 4)], [['apito', 0], ['caneta_papel', 2 * FPS]]],
     ['ganha do de maior prioridade', [comSom('apito 1.5'), carimbo(0.25)], [['apito', 36]]],
   ];

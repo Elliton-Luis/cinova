@@ -1,8 +1,10 @@
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { ARQ_INDICE_ASSETS, DIR_ASSETS, RAIZ_DADOS } from '../caminhos.ts';
 import type { AssetProjeto } from '../contratos.ts';
+import type { FichaDoAcervo } from './ficha_do_acervo.ts';
+import { comTrava, repetirSeOcupado, trocarPorRenomeacao } from './trava_de_arquivo.ts';
 
 export type ItemAcervo = {
   id: string;
@@ -13,6 +15,7 @@ export type ItemAcervo = {
   licenca: string;
   tags: string[];
   adicionado_em: string;
+  ficha?: FichaDoAcervo;
 };
 
 export type IndiceAcervo = {
@@ -27,17 +30,20 @@ export function carregarIndiceAcervo(): IndiceAcervo {
   if (!existsSync(ARQ_INDICE_ASSETS)) {
     return { versao: 1, itens: [] };
   }
+  // Índice que existe e não se lê nunca vale como vazio: a próxima gravação o apagaria.
   try {
-    const lido = JSON.parse(readFileSync(ARQ_INDICE_ASSETS, 'utf-8')) as IndiceAcervo;
-    return { versao: 1, itens: Array.isArray(lido.itens) ? lido.itens : [] };
+    const lido = JSON.parse(repetirSeOcupado(() => readFileSync(ARQ_INDICE_ASSETS, 'utf-8'))) as IndiceAcervo;
+    if (Array.isArray(lido?.itens)) return { versao: 1, itens: lido.itens };
   } catch {
-    return { versao: 1, itens: [] };
+    // A mensagem do JSON.parse cita o conteúdo: ela não sai daqui.
   }
+  throw new Error(`O índice do acervo "${ARQ_INDICE_ASSETS}" existe e não se lê. Corrija o arquivo.`);
 }
 
 export function salvarIndiceAcervo(indice: IndiceAcervo): void {
   mkdirSync(path.dirname(ARQ_INDICE_ASSETS), { recursive: true });
-  writeFileSync(ARQ_INDICE_ASSETS, JSON.stringify(indice, null, 2) + '\n', 'utf-8');
+  // A troca por renomeação nunca deixa o índice pela metade.
+  trocarPorRenomeacao(ARQ_INDICE_ASSETS, JSON.stringify(indice, null, 2) + '\n');
 }
 
 function slugLimpo(texto: string): string {
@@ -86,6 +92,11 @@ export function promoverAssetParaAcervo(
   const origemAbs = path.join(pastaProjeto, asset.caminho_no_projeto);
   if (!existsSync(origemAbs)) return null;
 
+  return comTrava(ARQ_INDICE_ASSETS, () => guardarNoAcervo(origemAbs, asset, asset.tipo as ItemAcervo['tipo']));
+}
+
+// Só com a trava do índice: lê, muda e grava.
+function guardarNoAcervo(origemAbs: string, asset: AssetProjeto, tipo: ItemAcervo['tipo']): string {
   const doUsuario = DO_USUARIO.test(asset.origem);
   const bytes = readFileSync(origemAbs);
   const hash = createHash('sha1').update(bytes).digest('hex').slice(0, 12);
@@ -102,8 +113,7 @@ export function promoverAssetParaAcervo(
     return existente.caminho_relativo;
   }
 
-  const subpasta =
-    asset.tipo === 'imagem' ? 'imagens' : asset.tipo === 'musica' ? 'musicas' : 'sons';
+  const subpasta = tipo === 'imagem' ? 'imagens' : tipo === 'musica' ? 'musicas' : 'sons';
   const ext = path.extname(origemAbs).toLowerCase() || '.bin';
   const baseSlug = slugLimpo(path.basename(origemAbs, ext));
   const nomeFinal = `${baseSlug}_${hash}${ext}`;
@@ -116,7 +126,7 @@ export function promoverAssetParaAcervo(
   indice.itens.push({
     id: `${subpasta}_${hash}`,
     hash_sha1: hash,
-    tipo: asset.tipo,
+    tipo,
     caminho_relativo: relRaiz,
     origem: asset.origem,
     licenca: asset.licenca ?? 'Uso próprio / Livre',

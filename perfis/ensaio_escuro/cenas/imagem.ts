@@ -1,19 +1,9 @@
 import { useEffect, useState } from 'react';
 import { continueRender, delayRender } from 'remotion';
-import { esperarNovaTentativa, resolverSrcMidia, TENTATIVAS_DE_MIDIA, usePararSemMidia } from '../../_base/midia.ts';
+import { abrirImagem, resolverSrcMidia, usePararSemMidia } from '../../_base/midia.ts';
 import { ehQuaseBranca } from './claridade.ts';
 
 export type ImagemCarregada = { src: string; proporcao: number; quaseBranca: boolean };
-
-function abrirImagem(src: string, aoAbrir: (imagem: HTMLImageElement) => void, aoDesistir: () => void, tentativa = 1): void {
-  const carregando = new Image();
-  carregando.onload = () => aoAbrir(carregando);
-  carregando.onerror = () => {
-    if (tentativa >= TENTATIVAS_DE_MIDIA) aoDesistir();
-    else void esperarNovaTentativa(tentativa).then(() => abrirImagem(src, aoAbrir, aoDesistir, tentativa + 1));
-  };
-  carregando.src = src;
-}
 
 // null enquanto carrega ou sem imagem: a cena mostra só o texto. Arquivo que não abre para o render.
 export function useImagem(caminho: string): ImagemCarregada | null {

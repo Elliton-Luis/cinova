@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 
-export type OpcoesProcesso = { cwd?: string; env?: NodeJS.ProcessEnv; tempoMaximoMs?: number };
+export type OpcoesProcesso = { cwd?: string; env?: NodeJS.ProcessEnv; tempoMaximoMs?: number; aoReceberSaida?: (parte: Buffer) => void };
 
 export type ResultadoProcesso = { codigo: number | null; saida: string; erro: string };
 
@@ -20,7 +20,10 @@ export function executarProcesso(
     });
     const saida: Buffer[] = [];
     const erro: Buffer[] = [];
-    processo.stdout.on('data', (parte: Buffer) => saida.push(parte));
+    processo.stdout.on('data', (parte: Buffer) => {
+      saida.push(parte);
+      opcoes.aoReceberSaida?.(parte);
+    });
     processo.stderr.on('data', (parte: Buffer) => erro.push(parte));
     processo.on('error', (falha: NodeJS.ErrnoException) => {
       rejeitar(falha.code === 'ENOENT' ? new Error(`${comando} não encontrado. Rode "npm run preparar".`) : falha);

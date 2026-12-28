@@ -16,12 +16,24 @@ import {
 } from '../engine/ciclo/orquestrador.ts';
 import type { EscopoLimpeza, ModoVozProjeto, ProporcaoTela } from '../engine/contratos.ts';
 import { carregarPerfil, listarPerfis } from '../engine/perfis_loader.ts';
+import { conferirFala, FALA_NAO_CONFERIDA, lerTranscricaoDoRoteiro, lerTranscricaoPedida, temFala } from '../engine/ciclo/transcricao_do_projeto.ts';
+import { lerRoteirosDosProjetos } from '../engine/ciclo/roteiros_dos_projetos.ts';
+import { avisarSobreRepeticao } from '../engine/midia/avisos_de_repeticao.ts';
+import { montarBaseDoRoteiro } from '../engine/ciclo/plano_do_projeto.ts';
+import { listarAvisosDeRitmoDoTexto } from '../engine/roteiro/avisos_de_ritmo.ts';
 import { montarPromptExterno } from '../engine/roteiro/gerador.ts';
 import { normalizarIdioma } from '../engine/roteiro/idiomas.ts';
+import { listarIdsDeLogos } from '../engine/midia/logos.ts';
 import { extrairTextoLocucaoElevenLabs, interpretarRoteiro } from '../engine/roteiro/parser.ts';
+import { LUGARES_DO_SELO } from '../engine/roteiro/selos.ts';
 import { listarSonsDisponiveis, validarRoteiroContraPerfil } from '../engine/roteiro/validar.ts';
 import { listarCenasDoPerfil, listarTodasCenas } from '../perfis/catalogo_cenas.ts';
+import { rodarComandoAcervo } from './cli_acervo.ts';
 import { avisarInvalidos, rodarComandoRecados } from './cli_recados.ts';
+import { rodarComandoFolha } from './cli_folha.ts';
+import { rodarComandoPlano } from './cli_plano.ts';
+import { inferirModoVoz } from './modo_de_voz.ts';
+import { mostrarReferenciaDeThumbs, rodarComandoNovoPerfil, rodarComandoThumbs } from './cli_thumbs.ts';
 import { gerarExemploDoPerfil } from './gerar_exemplo.ts';
 
 function parsearFlags(args: string[]): { pos: string[]; flags: Record<string, string | boolean> } {
@@ -112,23 +124,23 @@ async function main(): Promise<void> {
         ...(proporcao ? { proporcaoForcada: proporcao } : {}),
       });
       const perfil = carregarPerfil(flags.perfil || flags.estilo ? perfilId : parsed.perfil);
-      const modoInferido: ModoVozProjeto = semVoz
-        ? 'sem_voz'
-        : flags['modo-voz']
-          ? modoVoz
-          : parsed.cenas.every((c) => c.falas.length === 0)
-            ? 'sem_voz'
-            : Object.keys(parsed.vozes).length > 0
-              ? 'tts_kokoro'
-              : 'externo';
+      const modoInferido: ModoVozProjeto = semVoz ? 'sem_voz' : flags['modo-voz'] ? modoVoz : inferirModoVoz(parsed);
       const pastaDoRoteiro = arq === '-' ? RAIZ_DADOS : path.dirname(path.resolve(arq));
       const val = validarRoteiroContraPerfil(parsed, perfil, modoInferido, undefined, pastaDoRoteiro);
-      if (!val.valido) {
-        console.error(val.erros.join('\n'));
+      const transcricao = lerTranscricaoDoRoteiro(flags.transcricao, pastaDoRoteiro);
+      const fala = conferirFala(parsed, transcricao.texto, normalizarIdioma(parsed.idioma ?? idioma));
+      if (transcricao.projetoSemCopia && temFala(parsed)) console.log(FALA_NAO_CONFERIDA);
+      const erros = [...val.erros, ...fala.erros];
+      if (erros.length) {
+        console.error(erros.join('\n'));
+        for (const av of fala.avisos) console.log(`  aviso: ${av}`);
         process.exit(1);
       }
       console.log(`OK: "${parsed.titulo}" | perfil=${perfil.id} | formato=${parsed.formato.proporcao} | cenas=${parsed.cenas.length}`);
-      for (const av of val.avisos) console.log(`  aviso: ${av}`);
+      const repeticoes = avisarSobreRepeticao(parsed, lerRoteirosDosProjetos(separarProjetos().projetos, pastaDoRoteiro));
+      const { timeline } = montarBaseDoRoteiro(parsed, perfil, modoInferido, pastaDoRoteiro);
+      const ritmo = listarAvisosDeRitmoDoTexto(timeline).map((av) => `${av} (tempo estimado)`);
+      for (const av of [...val.avisos, ...fala.avisos, ...repeticoes, ...ritmo]) console.log(`  aviso: ${av}`);
       return;
     }
 
@@ -141,6 +153,7 @@ async function main(): Promise<void> {
         ...(proporcao ? { proporcao } : {}),
         ...(flags['modo-voz'] || semVoz ? { modoVoz } : {}),
         roteiroTexto: bruto,
+        transcricaoTexto: lerTranscricaoPedida(flags.transcricao),
         idioma,
         consumirInput: Boolean(flags['consumir-input']),
         autoAvancarPrevia: false,
@@ -177,6 +190,7 @@ async function main(): Promise<void> {
       modoVoz,
       tema,
       roteiroTexto,
+      transcricaoTexto: lerTranscricaoPedida(flags.transcricao),
       idioma: typeof flags.idioma === 'string' ? flags.idioma : undefined,
       consumirInput: flags['sem-input'] ? false : true,
       provedorTexto: flags.provedor ? String(flags.provedor) : undefined,
@@ -202,7 +216,12 @@ async function main(): Promise<void> {
 
   if (cmd === 'previa' || cmd === 'conferir') {
     const id = pos[0];
-    if (!id) throw new Error('Uso: npm run conferir -- <id_projeto> [--cena=<id_cena>]');
+    if (!id) throw new Error('Uso: npm run conferir -- <id_projeto> [--cena=<id_cena> | --folha [--cenas=a,b]]');
+    if (flags.folha) {
+      await rodarComandoFolha(id, flags.cenas);
+      return;
+    }
+    if (flags.cenas) throw new Error('--cenas vale só junto de --folha.');
     const m = await avancarOuRetomarProjeto(id, {
       ateEtapa: 'previa',
       somenteCenaId: flags.cena ? String(flags.cena) : undefined,
@@ -217,6 +236,11 @@ async function main(): Promise<void> {
       console.log(`Folha contato : ${path.join(m.caminhos.pasta_projeto, m.caminhos.folha_contato)}`);
     }
     imprimirQualidade(m.id);
+    return;
+  }
+
+  if (cmd === 'plano') {
+    rodarComandoPlano(pos[0], flags);
     return;
   }
 
@@ -261,6 +285,21 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (cmd === 'thumbs') {
+    await rodarComandoThumbs(pos[0], flags);
+    return;
+  }
+
+  if (cmd === 'novo-perfil') {
+    rodarComandoNovoPerfil(flags);
+    return;
+  }
+
+  if (cmd === 'acervo') {
+    await rodarComandoAcervo(pos, flags.busca);
+    return;
+  }
+
   if (cmd === 'recados') {
     rodarComandoRecados(pos[0], flags.resolver);
     return;
@@ -293,6 +332,17 @@ async function main(): Promise<void> {
     const sub = pos[0];
     if (sub === 'sons') {
       console.log(listarSonsDisponiveis().join('\n'));
+      return;
+    }
+    if (sub === 'selos') {
+      console.log('@ selo imagem="originais/selos/<arquivo>" | logo=<nome> [quando="palavra"] [ate="palavra"] [lugar=<lugar>]');
+      console.log(`lugares: ${LUGARES_DO_SELO.join(', ')}`);
+      console.log('cabeçalho "logos: nenhum" desliga o logo automático');
+      console.log(`logos: ${listarIdsDeLogos().join(', ')}`);
+      return;
+    }
+    if (sub === 'thumbs') {
+      mostrarReferenciaDeThumbs(flags);
       return;
     }
     if (sub === 'cenas') {
@@ -332,12 +382,19 @@ async function main(): Promise<void> {
 Comandos:
   npm run cabine                                          Sobe a Cabine Web em http://localhost:3000
   npm run cli -- listar                                   Lista fila input/ e projetos existentes
-  npm run cli -- perfis | referencia [cenas|sons]         Catálogo de perfis, cenas 2D e sons
+  npm run cli -- perfis | referencia [cenas|sons|selos|thumbs]  Catálogo de perfis, cenas 2D, sons, selos e thumbs
+  npm run cli -- acervo [imagens|musicas] [--busca="..."] Catálogo do acervo em texto (também: medir, anotar)
+  npm run cli -- thumbs <id_projeto>                      Gera as 3 thumbs do thumbs.txt do projeto
+  npm run cli -- novo-perfil --id=<id> --base=<perfil>    Cria um perfil a partir de outro
   npm run cli -- criar --perfil=<id> [--tema="..."]       Cria projeto (ingere input/ automaticamente)
+  npm run roteiro -- validar <roteiro.txt>                Valida o roteiro sem gravar
+      --transcricao=<arquivo> (em validar e criar)        Fala gravada, para comparar com o roteiro
   npm run cli -- anexar-audio <id_projeto> [<audio.mp3>]  Anexa áudio externo (ElevenLabs) ao projeto
   npm run cli -- gerar-exemplo --perfil=<id>              Refaz o vídeo de exemplo do modelo
   npm run cli -- recados [<id_projeto>] [--resolver=<n>]  Lista ou resolve os recados deixados na Cabine
+  npm run cli -- plano <roteiro.txt | id_projeto>         Tabela das cenas e avisos, sem renderizar
   npm run conferir -- <id_projeto> [--cena=<id>]          Renderiza prévia incremental + avalia qualidade
+  npm run conferir -- <id_projeto> --folha [--cenas=a,b]  Folha rápida com até 9 quadros parados
   npm run produzir -- <id_projeto>                        Renderiza MP4 definitivo 100% + avalia qualidade
   npm run qualidade -- <id_projeto>                       Exibe métricas LUFS, True Peak, YAVG e regras
   npm run aprovar -- <id_projeto>                         Promove assets marcados e apaga intermediários

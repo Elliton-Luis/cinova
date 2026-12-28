@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { executarProcesso } from '../ambiente/processos.ts';
 
@@ -21,20 +21,31 @@ function montarLayoutDaGrade(quantidade: number, colunas: number): string {
   }).join('|');
 }
 
-export async function montarFolhaContatoDeMiniaturas(miniaturasAbs: string[], saidaJpg: string): Promise<void> {
+export async function montarFolhaContatoDeMiniaturas(
+  miniaturasAbs: string[],
+  saidaJpg: string,
+  { colunas: colunasMaximas = 5, exigirTodas = false } = {},
+): Promise<void> {
   const existentes = miniaturasAbs.filter((m) => existsSync(m));
+  if (exigirTodas && existentes.length < miniaturasAbs.length) throw new Error('Falha ao montar a folha: falta um quadro.');
   if (existentes.length === 0) return;
   mkdirSync(path.dirname(saidaJpg), { recursive: true });
   if (existentes.length === 1) {
     copyFileSync(existentes[0], saidaJpg);
     return;
   }
-  const colunas = Math.min(5, existentes.length);
+  const colunas = Math.min(colunasMaximas, existentes.length);
   const entradas = existentes.flatMap((m) => ['-i', m]);
   const rotulos = existentes.map((_, i) => `[${i}:v]`).join('');
-  const filtro = `${rotulos}xstack=inputs=${existentes.length}:layout=${montarLayoutDaGrade(existentes.length, colunas)}`;
+  const filtro = `${rotulos}xstack=inputs=${existentes.length}:layout=${montarLayoutDaGrade(existentes.length, colunas)}:fill=black`;
   const res = await executarProcesso('ffmpeg', [
     '-v', 'error', '-y', ...entradas, '-filter_complex', filtro, '-frames:v', '1', '-q:v', '3', saidaJpg,
   ]);
-  if (res.codigo !== 0) copyFileSync(existentes[0], saidaJpg);
+  if (res.codigo === 0) return;
+  if (!exigirTodas) {
+    copyFileSync(existentes[0], saidaJpg);
+    return;
+  }
+  rmSync(saidaJpg, { force: true });
+  throw new Error(`Falha ao montar a folha: ${res.erro}`);
 }

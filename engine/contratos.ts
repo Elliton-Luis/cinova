@@ -112,6 +112,7 @@ export type PerfilVideo = {
   fps_padrao: number;
   grao_1080p: number;
   vinheta: number;
+  filme_antigo?: number; // força do filme antigo, de 0 a 1
   transicao_padrao: TipoTransicao;
   usa_gancho_overlay?: boolean;
   exige_fala_por_padrao?: boolean;
@@ -121,6 +122,16 @@ export type PerfilVideo = {
   cenas_permitidas: string[];
   foley_padrao: Record<string, RegraFoleyCena[]>;
   mixagem?: MixagemPerfil;
+  selos?: { logo_automatico?: boolean };
+  ritmo?: { min_s: number; max_s: number }; // o `plano` avisa a cena fora destes limites
+  avisa_comeco?: boolean; // o `plano` avisa um começo fraco
+  thumb?: {
+    estilos?: string[];
+    cor_forte?: string;
+    cor_do_carimbo?: string;
+    fonte_forte?: string;
+    fonte_papel?: string;
+  };
   qualidade: CriteriosQualidadePerfil;
   regras_md?: string; // carregado automaticamente de perfis/<id>/REGRAS.md
 };
@@ -149,6 +160,11 @@ export type SomCena = {
   duracao?: number | 'cena';
 };
 
+export type LugarDoSelo = 'alto_esquerda' | 'alto_direita' | 'baixo_direita' | 'direita' | 'centro';
+
+// Linha "@ selo" do roteiro, como foi escrita: o `validar` confere os valores.
+export type SeloCena = { imagem?: string; logo?: string; quando?: string; ate?: string; lugar?: string };
+
 export type CenaRoteiro = {
   id: string;
   tipo: string;
@@ -157,6 +173,7 @@ export type CenaRoteiro = {
   params: Record<string, unknown>;
   falas: FalaCena[];
   sons: SomCena[];
+  selos?: SeloCena[];
   busca_imagem?: string; // consulta opcional para adaptador de imagens quando faltar foto local
 };
 
@@ -170,6 +187,8 @@ export type RoteiroParsed = {
   musica?: { arquivo: string; volume: number; medir_volume?: true }; // `medir_volume`: o roteiro não disse
   sem_musica?: boolean; // `musica: nenhuma`: pedido de vídeo sem música
   legendas: boolean;
+  filme_antigo?: number; // vale mais que o do perfil
+  sem_logos?: true; // `logos: nenhum`: sem logo automático
   vozes: Record<string, ConfigVozRoteiro>;
   cenas: CenaRoteiro[];
 };
@@ -194,6 +213,16 @@ export type SomTimeline = {
   volume: number;
 };
 
+export type SeloTimeline = {
+  tipo: 'print' | 'carta';
+  imagem: string; // no projeto ou em assets/
+  entra: number; // quadros desde o começo da cena
+  sai: number;
+  lugar: LugarDoSelo;
+  lugar_padrao?: true; // o roteiro não disse o lugar: a cena pode ceder espaço
+  fica_na_tela?: true; // só na folha rápida: o selo não sai
+};
+
 export type CenaTimeline = {
   id: string;
   tipo: string;
@@ -201,6 +230,7 @@ export type CenaTimeline = {
   params: Record<string, unknown>;
   inicio: number; // frame absoluto
   duracao: number; // frames
+  selos?: SeloTimeline[];
 };
 
 export type TimelineProjeto = {
@@ -215,6 +245,7 @@ export type TimelineProjeto = {
   legendas: boolean;
   grao_1080p: number;
   vinheta: number;
+  filme_antigo?: number; // força, de 0 a 1; sem o campo, sem efeito
   metodo_alinhamento?: string;
   audio_unico?: string; // quando sincronizado com 1 audio externo inteiro (ElevenLabs)
   musica?: { arquivo: string; volume: number; medir_volume?: true };
@@ -241,6 +272,8 @@ export type EstadoEtapa = {
   status: StatusEtapa;
   progresso_pct: number;
   hash_entrada?: string;
+  // Só na etapa `final`: as regras de tempo com que o MP4 foi feito.
+  versao_dos_tempos?: string;
   detalhe?: string;
   iniciado_em?: string;
   concluido_em?: string;

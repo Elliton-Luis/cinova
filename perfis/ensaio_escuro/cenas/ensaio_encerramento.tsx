@@ -1,25 +1,20 @@
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
 import { ImgObrigatoria } from '../../_base/midia.ts';
 import { Regua } from './camadas.tsx';
-import { Cena, Surge, useEntradas, useTela } from './comum.tsx';
+import { Cena, Surge, useTela, useTempoDaCena } from './comum.tsx';
 import { comEntrada } from './entrada.tsx';
 import { useImagem } from './imagem.ts';
 import { TextoQueSobe } from './mascara.tsx';
 import { LARGURA_DA_LETRA, tamanhoQueCabe } from './medidas.ts';
+import { entradasDoEncerramento } from './tempos_das_cenas.ts';
 
 const EnsaioEncerramento: React.FC<PropsCena> = ({ params, duracao, palavras = [] }) => {
   const tema = useTemaPerfil();
   const { u, area, minimo } = useTela();
   const marca = useImagem(txt(params, 'imagem'));
   const titulo = txt(params, 'titulo');
-  const [emMarca, emTitulo] = useEntradas(
-    [
-      { texto: txt(params, 'imagem'), quando: txt(params, 'quando_imagem'), noComeco: true },
-      { texto: titulo, quando: txt(params, 'quando_titulo'), noComeco: true },
-    ],
-    palavras,
-    duracao,
-  );
+  const tempo = useTempoDaCena(duracao);
+  const [emMarca, emTitulo] = entradasDoEncerramento(params, palavras, tempo);
   const tamanho = tamanhoQueCabe(titulo, { largura: area.width * 0.94, altura: 260 * u, maxima: 88 * u, minimo, entrelinha: 1.3, larguraDaLetra: 0.86 });
   return (
     <Cena>

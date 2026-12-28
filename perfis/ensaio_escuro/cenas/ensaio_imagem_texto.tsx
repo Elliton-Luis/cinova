@@ -1,15 +1,16 @@
-import { useVideoConfig } from 'remotion';
 import { quadroMandado } from '../../../engine/roteiro/tempo_dos_elementos.ts';
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
 import { Apoio, Moldura, Regua, Significado } from './camadas.tsx';
 import { Carimbo } from './carimbo.tsx';
-import { Cena, Chapeu, useEntrada, useTela } from './comum.tsx';
+import { Cena, Chapeu, useEntrada, useTela, useTempoDaCena } from './comum.tsx';
 import { comEntrada } from './entrada.tsx';
 import { useImagem, type ImagemCarregada } from './imagem.ts';
 import { MarcaX, useEscurecimento, type PropsMarca } from './marca_x.tsx';
 import { ajustarColuna, medirMoldura } from './medidas_da_coluna.ts';
 import { temPalavrasDoDestaque } from './destaque.ts';
-import { entradasDaImagemTexto } from './tempos_das_cenas.ts';
+import { useObraNoCentro } from './obra_no_centro.ts';
+import { leituraDaImagemTexto } from '../leitura_das_cenas.ts';
+import { destaqueSolto, entradaDoDestaqueSolto, entradasDaImagemTexto } from './tempos_das_cenas.ts';
 import { Frase } from './texto.tsx';
 import { filtroDoTom } from './tom.ts';
 
@@ -72,22 +73,33 @@ const EnsaioImagemTexto: React.FC<PropsCena> = ({ params, duracao, palavras = []
   const { u, deitado, area } = tela;
   const imagem = useImagem(txt(params, 'imagem'));
   const [chapeu, titulo, texto, carimbo, destaque, termo, significado] = ['chapeu', 'titulo', 'texto', 'carimbo', 'destaque', 'termo', 'significado'].map((k) => txt(params, k));
-  const solto = destaque && !temPalavrasDoDestaque(`${titulo} ${texto}`, destaque) ? destaque : '';
-  const { fps } = useVideoConfig();
-  const entradas = entradasDaImagemTexto(params, palavras, { duracao, fps });
+  const solto = destaqueSolto(params);
+  const tempo = useTempoDaCena(duracao);
+  const entradas = entradasDaImagemTexto(params, palavras, tempo);
   // O destaque fora do texto entra com o título e não segura os outros.
-  const emSolto = quadroMandado(txt(params, 'quando_destaque'), palavras) ?? entradas[2];
+  const emSolto = entradaDoDestaqueSolto(params, palavras, tempo, entradas[2]);
   const emLinha = deitado && Boolean(imagem);
   const marca = txt(params, 'marca').toLowerCase() === 'x' ? { em: entradas[5], some: quadroMandado(txt(params, 'quando_marca_some'), palavras) } : null;
   const largura = emLinha ? Math.min(900 * u, area.width - 840 * u) : area.width * (deitado ? 0.72 : 0.96);
+  const noCentro = useObraNoCentro(leituraDaImagemTexto(params, palavras, tempo), tempo, movimento);
   // Em 9:16 a imagem fica em cima e cede espaço primeiro; a letra só diminui com ela no mínimo.
   const empilhada = Boolean(imagem) && !deitado;
   const disponivel = area.height - (empilhada ? (OBRA_MINIMA + ENTRE_OBRA_E_COLUNA) * u : 0);
   const medidas = ajustarColuna({ chapeu, titulo, solto, texto, termo, significado, carimbo }, { largura, disponivel, temImagem: Boolean(imagem), deitado, u });
   const teto = empilhada ? Math.max(OBRA_MINIMA * u, area.height - medidas.total - ENTRE_OBRA_E_COLUNA * u) : Infinity;
+  const direita = txt(params, 'lado') === 'direita';
+  const vao = (emLinha ? 90 : 36) * u;
+  // Do centro da tela até o lugar da obra: metade do vão e do que o texto ocupa.
+  const deslocamento = emLinha
+    ? `translateX(${(direita ? -1 : 1) * noCentro.falta * (vao + largura) / 2}px)`
+    : `translateY(${noCentro.falta * (vao + medidas.total) / 2}px)`;
   return (
-    <Cena style={{ flexDirection: emLinha ? (txt(params, 'lado') === 'direita' ? 'row-reverse' : 'row') : 'column', gap: (emLinha ? 90 : 36) * u }}>
-      {imagem ? <Obra params={params} movimento={movimento} imagem={imagem} em={entradas[0]} marca={marca} teto={teto} /> : null}
+    <Cena style={{ flexDirection: emLinha ? (direita ? 'row-reverse' : 'row') : 'column', gap: vao }}>
+      {imagem ? (
+        <div style={{ flexShrink: 0, transform: deslocamento }}>
+          <Obra params={params} movimento={noCentro.movimento} imagem={imagem} em={entradas[0]} marca={marca} teto={teto} />
+        </div>
+      ) : null}
       <Coluna {...{ chapeu, titulo, texto, carimbo, destaque, solto, termo, significado, entradas, emSolto, emLinha, largura, medidas }} />
     </Cena>
   );

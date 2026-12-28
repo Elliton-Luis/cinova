@@ -29,10 +29,13 @@ function criarFoto(foto, aoUsar) {
   ]);
 }
 
-export function mostrarAcervo(acervo, id) {
+export function mostrarAcervo(acervo, id, aviso = '') {
   idProjeto = id;
   const itens = acervo?.itens ?? [];
-  porId('acervo-vazio').hidden = itens.length > 0;
+  porId('aviso-do-acervo').textContent = aviso;
+  porId('aviso-do-acervo').hidden = !aviso;
+  // Acervo que não se leu não é acervo vazio.
+  porId('acervo-vazio').hidden = itens.length > 0 || Boolean(aviso);
   sincronizarLista(porId('lista-acervo'), itens, (item) => item.caminho_relativo, (item) =>
     criarElemento('li', {}, [
       ...(item.tipo === 'imagem' ? [criarElemento('img', { src: enderecoDeMidia(item.caminho_relativo), alt: '', loading: 'lazy' })] : []),

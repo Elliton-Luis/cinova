@@ -60,4 +60,4 @@ preludio_si_bemol_menor_bach (música)
   Licença: CC0
   Link: https://commons.wikimedia.org/wiki/File:Kimiko_Ishizaka_-_Bach_-_Well-Tempered_Clavier,_Book_1_-_43_Prelude_No._22_in_B-flat_minor,_BWV_867.ogg
 
-Voz: sintética (Kokoro)
+Voz: sintética (ElevenLabs)

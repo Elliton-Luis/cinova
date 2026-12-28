@@ -28,7 +28,7 @@
 
 ## Comportamentos
 1. O perfil aceita `mixagem`, opcional: `musica_abaixo_da_voz_db`, `musica_reducao_razao`, `musica_reducao_limite`, `efeito_pico_max_dbfs`. Sem o bloco, o som sai igual ao de hoje.
-2. Com o bloco e sem `volume` no roteiro, a engine mede a faixa e calcula o volume. No ensaio, a música fica 15 dB abaixo da voz durante a fala, com tolerância de 2 dB.
+2. Com o bloco e sem `volume` no roteiro, a engine mede a faixa e calcula o volume. No ensaio, a música fica 18 dB abaixo da voz (era 15 até 2026-12-28; o usuário pediu menos) durante a fala, com tolerância de 2 dB.
 3. Com `volume` no roteiro, vale o valor do roteiro.
 4. Na pausa da fala, a música sobe no máximo 6 dB em relação ao trecho com fala.
 5. A música toca do começo ao fim. Faixa mais curta que o vídeo repete com cruzamento de 4 s, sem emenda seca. Em faixa menor que 12 s, o cruzamento é um terço da faixa.

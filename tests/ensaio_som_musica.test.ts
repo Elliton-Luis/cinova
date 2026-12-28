@@ -21,21 +21,21 @@ async function medir(m: Mixagem) {
 const perto = (valor: number, alvo: number, folga: number, oQue: string) =>
   assert.ok(Math.abs(valor - alvo) <= folga, `${oQue}: ${valor.toFixed(1)}, esperado ${alvo} ± ${folga}`);
 
-test('T24 comp. 1 e 2: o perfil do ensaio traz o bloco mixagem com 15 dB abaixo da voz', () => {
+test('T24 comp. 1 e 2: o perfil do ensaio traz o bloco mixagem com 18 dB abaixo da voz', () => {
   const bloco = (ensaio() as unknown as { mixagem?: Record<string, number> }).mixagem;
 
-  assert.equal(bloco?.musica_abaixo_da_voz_db, 15);
+  assert.equal(bloco?.musica_abaixo_da_voz_db, 18);
   assert.equal(bloco?.efeito_pico_max_dbfs, -9);
   assert.equal(typeof bloco?.musica_reducao_razao, 'number');
   assert.equal(typeof bloco?.musica_reducao_limite, 'number');
 });
 
-test('T24 comp. 2 e 4: faixa alta ou baixa fica 15 dB abaixo da voz e sobe no maximo 6 dB na pausa', async (t) => {
+test('T24 comp. 2 e 4: faixa alta ou baixa fica 18 dB abaixo da voz e sobe no maximo 6 dB na pausa', async (t) => {
   for (const faixa of [alta, baixa]) {
     await t.test(faixa, async () => {
       const r = await medir({ musica: linha(faixa), voz: FALAS });
 
-      perto(r.abaixo, 15, 2, 'dB abaixo da voz');
+      perto(r.abaixo, 18, 2, 'dB abaixo da voz');
       assert.ok(r.subida <= 6.3, `a música sobe ${r.subida.toFixed(1)} dB na pausa`);
       assert.ok(r.subida >= -1, `a música cai ${r.subida.toFixed(1)} dB na pausa`);
     });
@@ -45,7 +45,7 @@ test('T24 comp. 2 e 4: faixa alta ou baixa fica 15 dB abaixo da voz e sobe no ma
 test('T24 comp. 2 e 4, Cuidados: com fala por clipes valem as mesmas medidas', async () => {
   const r = await medir({ musica: linha(alta), clipes: FALAS });
 
-  perto(r.abaixo, 15, 2, 'dB abaixo da voz');
+  perto(r.abaixo, 18, 2, 'dB abaixo da voz');
   assert.ok(r.subida <= 6.3, `a música sobe ${r.subida.toFixed(1)} dB na pausa`);
 });
 

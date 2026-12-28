@@ -1,11 +1,11 @@
-import { normalizarPalavra } from '../../../engine/roteiro/tempo_dos_elementos.ts';
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
-import { Cena, Surge, useEntrada, useEntradas, useTela } from './comum.tsx';
+import { Cena, Surge, useEntrada, useTela, useTempoDaCena } from './comum.tsx';
 import { comEntrada } from './entrada.tsx';
 import { TextoQueSobe } from './mascara.tsx';
 import { LARGURA_DA_LETRA, tamanhoQueCabe } from './medidas.ts';
-import { estaNoAlerta, lerEventos, lerQuandoDaLista } from './parametros.ts';
+import { estaNoAlerta, lerEventos } from './parametros.ts';
 import { EventoDeitado, EventoEmPe } from './linha_eventos.tsx';
+import { entradasDaLinhaDoTempo } from './tempos_das_cenas.ts';
 
 const EnsaioLinhaTempo: React.FC<PropsCena> = ({ params, duracao, palavras = [] }) => {
   const entrada = useEntrada();
@@ -14,18 +14,8 @@ const EnsaioLinhaTempo: React.FC<PropsCena> = ({ params, duracao, palavras = [] 
   const titulo = txt(params, 'titulo');
   const subtitulo = txt(params, 'subtitulo');
   const eventos = lerEventos(txt(params, 'eventos'));
-  const quando = lerQuandoDaLista(txt(params, 'quando_eventos'));
-  const foiDita = (data: string) => palavras.some((p) => normalizarPalavra(p.texto) === normalizarPalavra(data));
-  const [emTitulo, emSubtitulo, ...emEventos] = useEntradas(
-    [
-      { texto: titulo, quando: txt(params, 'quando_titulo'), noComeco: true },
-      { texto: subtitulo, quando: txt(params, 'quando_subtitulo') },
-      // A data é a âncora do evento; sem ela na fala, vale o texto.
-      ...eventos.map((e, i) => ({ texto: foiDita(e.data) || !e.texto ? e.data : e.texto, quando: quando[i] })),
-    ],
-    palavras,
-    duracao,
-  );
+  const tempo = useTempoDaCena(duracao);
+  const [emTitulo, emSubtitulo, ...emEventos] = entradasDaLinhaDoTempo(params, palavras, tempo);
   const Evento = deitado ? EventoDeitado : EventoEmPe;
   const tamanhoTitulo = tamanhoQueCabe(titulo, { largura: area.width, altura: (deitado ? 90 : 210) * u, maxima: (deitado ? 72 : 76) * u, minimo, entrelinha: 1.14, larguraDaLetra: LARGURA_DA_LETRA.titulo });
   const tamanhoSubtitulo = tamanhoQueCabe(subtitulo, { largura: area.width, altura: 100 * u, maxima: (deitado ? 34 : 40) * u, minimo, entrelinha: 1.3, larguraDaLetra: LARGURA_DA_LETRA.corpo });

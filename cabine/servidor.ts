@@ -54,6 +54,15 @@ function lerTextoDoProjeto(arquivo: string): string {
   return lstatSync(arquivo, { throwIfNoEntry: false })?.isFile() ? readFileSync(arquivo, 'utf-8') : '';
 }
 
+// Índice ilegível não derruba a tela: os projetos aparecem, e o aviso diz o que corrigir.
+function lerAcervoParaATela() {
+  try {
+    return { acervo: carregarIndiceAcervo() };
+  } catch (erro) {
+    return { acervo: { versao: 1, itens: [] }, aviso_do_acervo: (erro as Error).message };
+  }
+}
+
 export function criarServidorCabine(): http.Server {
   return http.createServer(async (req, res) => {
     // Antes de tudo, para valer também em erro e recusa: nenhum site põe a Cabine numa moldura.
@@ -100,7 +109,7 @@ export function criarServidorCabine(): http.Server {
           projetos,
           projetos_invalidos: invalidos,
           config: carregarConfigCabine(),
-          acervo: carregarIndiceAcervo(),
+          ...lerAcervoParaATela(),
           musicas: listarMusicasDisponiveis(),
           adaptadores: {
             texto: listarAdaptadoresTexto(),

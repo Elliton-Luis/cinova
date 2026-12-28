@@ -10,5 +10,6 @@ testarQuando([
     'ensaio_dueto', 'esq_imagem="vermelho.png" dir_imagem="azul.png" esq_texto="Prece" dir_texto="Bomba"',
     ['esq_texto', 'dir_texto'], [],
   ],
-  ['ensaio_encerramento', 'titulo="Crivo Racional"', ['titulo'], []],
+  // T31 comp. 10c: sem obra o título não espera a fala; com a marca, o quando_ continua a mandar.
+  ['ensaio_encerramento', 'titulo="Crivo Racional" imagem="marca.png"', ['titulo'], []],
 ]);

@@ -6,6 +6,7 @@
   "fps_padrao": 24,
   "grao_1080p": 0,
   "vinheta": 0,
+  "filme_antigo": 1,
   "transicao_padrao": "dissolve",
   "exige_fala_por_padrao": true,
   "exige_musica_por_padrao": true,
@@ -54,6 +55,16 @@
     "ensaio_encerramento",
     "ensaio_definicao"
   ],
+  "selos": { "logo_automatico": true },
+  "ritmo": { "min_s": 5, "max_s": 14 },
+  "avisa_comeco": true,
+  "thumb": {
+    "estilos": ["risco", "carimbo", "desmorona", "cruza", "objeto"],
+    "cor_forte": "#F5BD3A",
+    "cor_do_carimbo": "#D9322A",
+    "fonte_forte": "\"BebasEnsaio\", sans-serif",
+    "fonte_papel": "\"DMSerifDoc\", serif"
+  },
   "foley_padrao": {
     "ensaio_frase": [
       { "som": "impacto", "com": "resposta", "volume": 0.37, "duracao_s": 2.5, "prioridade": 5 },
@@ -107,7 +118,7 @@
     ]
   },
   "mixagem": {
-    "musica_abaixo_da_voz_db": 15,
+    "musica_abaixo_da_voz_db": 18,
     "musica_reducao_razao": 1.5,
     "musica_reducao_limite": 0.03,
     "efeito_pico_max_dbfs": -9,

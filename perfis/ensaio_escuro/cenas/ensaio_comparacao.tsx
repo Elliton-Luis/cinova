@@ -1,7 +1,6 @@
-import { useVideoConfig } from 'remotion';
 import { txt, useTemaPerfil, type PropsCena } from '../../_base/params.ts';
 import { Carimbo } from './carimbo.tsx';
-import { Cena, useAindaSozinho, useEntrada, useTela } from './comum.tsx';
+import { Cena, useAindaSozinho, useEntrada, useTela, useTempoDaCena } from './comum.tsx';
 import { comEntrada } from './entrada.tsx';
 import { TextoQueSobe } from './mascara.tsx';
 import { alturaDoTexto, LARGURA_DA_LETRA, tamanhoQueCabe } from './medidas.ts';
@@ -70,8 +69,8 @@ const Quadro: React.FC<Lado> = (lado) => {
 const EnsaioComparacao: React.FC<PropsCena> = ({ params, duracao, palavras = [] }) => {
   const entrada = useEntrada();
   const { u, deitado, area } = useTela();
-  const { fps } = useVideoConfig();
-  const { entradas, emFoco } = temposDaComparacao(params, palavras, { duracao, fps });
+  const tempo = useTempoDaCena(duracao);
+  const { entradas, emFoco } = temposDaComparacao(params, palavras, tempo);
   const carimbo = txt(params, 'carimbo');
   const foco = txt(params, 'foco');
   const luz = entrada(emFoco, 12);

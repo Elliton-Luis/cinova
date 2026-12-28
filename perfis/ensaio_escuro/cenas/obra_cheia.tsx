@@ -3,7 +3,7 @@ import { AbsoluteFill } from 'remotion';
 import { txt, type PropsCena } from '../../_base/params.ts';
 import { ImgObrigatoria } from '../../_base/midia.ts';
 import { useEntrada, useTela } from './comum.tsx';
-import { enquadrar, lerFoco, lerZoom } from './enquadramento.ts';
+import { enquadrar, lerFoco, lerZoom } from '../../_base/enquadramento.ts';
 import type { ImagemCarregada } from './imagem.ts';
 import { useMovimento } from './movimento_da_obra.ts';
 import { filtroDaTelaCheia } from './tom.ts';

@@ -44,7 +44,7 @@ async function atualizar() {
   porId('abrir-modelos').hidden = !projeto;
   mostrarModelos(estado.perfis ?? []);
   mostrarProjetosInvalidos(estado.projetos_invalidos ?? []);
-  mostrarAcervo(estado.acervo, chave);
+  mostrarAcervo(estado.acervo, chave, estado.aviso_do_acervo);
   if (!projeto) return;
   idEscolhido = chave;
   mostrarProjetos(estado.projetos, estado.tarefas, chave, escolher);

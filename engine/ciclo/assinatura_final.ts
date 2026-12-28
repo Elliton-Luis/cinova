@@ -56,7 +56,7 @@ export function calcularAssinaturaFinal(manifesto: ManifestoProjeto): string {
       .sort(([a], [b]) => a.localeCompare(b))
       .map(([cena, v]) => [cena, v.caminho, v.busca ?? null, assinarImagem(v.caminho)]),
     imagens_escritas: (roteiro?.cenas ?? [])
-      .flatMap(listarImagensDaCena)
+      .flatMap((c) => [...listarImagensDaCena(c), ...(c.selos ?? []).flatMap((s) => s.imagem ?? [])])
       .map((imagem) => [imagem, assinarImagem(imagem)]),
     perfil: readFileSync(path.join(DIR_PERFIS, manifesto.perfil, 'perfil.json'), 'utf-8'),
   });

@@ -1,3 +1,5 @@
+import type { LugarDoSelo } from '../engine/contratos.ts';
+import { temObra } from './_base/leitura_de_params.ts';
 import type { ExemploCena } from './_base/params.ts';
 import {
   instantesDaComparacao,
@@ -9,6 +11,52 @@ import {
   instantesDoDueto,
   type InstantesDosElementos,
 } from './ensaio_escuro/instantes_dos_elementos.ts';
+import {
+  quadroDaFrase,
+  quadroDaComparacao,
+  quadroDaImagemTexto,
+  quadroDaImagem,
+  quadroDaDefinicao,
+  quadroDoMapa,
+  quadroDaLinhaDoTempo,
+  quadroDoDueto,
+  quadroDoEncerramento,
+  type QuadroCompleto,
+} from './ensaio_escuro/quadro_completo.ts';
+import {
+  leituraDaFrase,
+  quandosDaFrase,
+  leituraDaComparacao,
+  quandosDaComparacao,
+  leituraDaImagemTexto,
+  quandosDaImagemTexto,
+  leituraDaImagem,
+  quandosDaImagem,
+  leituraDaDefinicao,
+  quandosDaDefinicao,
+  leituraDoMapa,
+  quandosDoMapa,
+  leituraDaLinhaDoTempo,
+  quandosDaLinhaDoTempo,
+  leituraDoDueto,
+  quandosDoDueto,
+  leituraDoEncerramento,
+  quandosDoEncerramento,
+  type Leitura,
+  type QuandosLidos,
+} from './ensaio_escuro/leitura_das_cenas.ts';
+
+type LugarPadraoDoSelo = (params: Record<string, unknown>, deitado: boolean) => LugarDoSelo;
+
+// Sem obra, o selo vai ao lado do texto em 16:9 e acima dele em 9:16; a cena cede o espaço.
+const doSelo = (comObra: LugarPadraoDoSelo): LugarPadraoDoSelo => (p, deitado) => {
+  if (temObra(p)) return comObra(p, deitado);
+  return deitado ? 'direita' : 'alto_direita';
+};
+
+const noCanto = doSelo(() => 'alto_direita');
+// Com a obra ao lado do texto, o selo vai sobre a obra, no canto dela.
+const sobreAObra = doSelo((p, deitado) => (deitado && p.lado !== 'direita' ? 'alto_esquerda' : 'alto_direita'));
 
 export type EspecificacaoCatalogoCena = {
   tipo: string;
@@ -18,6 +66,8 @@ export type EspecificacaoCatalogoCena = {
   arquivos_comuns?: string[]; // outros arquivos de que a cena depende (relativos a perfis/): entram no hash
   usa_tempo_da_fala?: boolean; // mudar o tempo de uma palavra refaz a cena
   usa_legendas?: boolean; // ligar ou desligar a legenda refaz a cena
+  leitura?: Leitura; // o que há para ler na cena e quando: começo vazio e avisos de ritmo
+  quandos_lidos?: QuandosLidos; // os `quando_` que a cena usa; os outros ganham aviso
   aceita_foto?: boolean; // recebe foto solta de input/ quando não tem imagem
   campos_de_imagem?: string[]; // sem dizer, só `imagem`
   usa_movimento?: boolean; // o movimento da obra depende das cenas vizinhas
@@ -26,11 +76,14 @@ export type EspecificacaoCatalogoCena = {
   parametros_do_texto_grande?: string[]; // com citacao=true, não se repetem na legenda
   limites_de_caracteres?: Record<string, number>; // no lugar do limite do perfil
   instantes_dos_elementos?: InstantesDosElementos; // onde tocam os sons presos a um parâmetro
+  quadro_completo?: QuadroCompleto; // primeiro quadro com tudo na tela (folha rápida); sem a regra, o último
+  lugar_do_selo?: LugarPadraoDoSelo; // sem `lugar` no roteiro
 };
 
 const COMUNS_DO_ENSAIO = [
   '../engine/roteiro/tempo_dos_elementos.ts',
-  ...['comum.tsx', 'medidas.ts', 'medidas_do_carimbo.ts', 'texto.tsx', 'carimbo.tsx', 'imagem.ts', 'mascara.tsx', 'entrada.tsx', 'tom.ts', 'enquadramento.ts', 'camadas.tsx', 'obra_cheia.tsx', 'movimento_da_obra.ts', 'sombra.tsx', 'claridade.ts', 'destaque.ts', 'tempos_das_cenas.ts'].map((a) => `ensaio_escuro/cenas/${a}`),
+  '_base/tela.ts',
+  ...['comum.tsx', 'medidas.ts', 'medidas_do_carimbo.ts', 'texto.tsx', 'carimbo.tsx', 'imagem.ts', 'mascara.tsx', 'entrada.tsx', 'tom.ts', 'camadas.tsx', 'obra_cheia.tsx', 'movimento_da_obra.ts', 'sombra.tsx', 'claridade.ts', 'destaque.ts', 'tempos_das_cenas.ts', 'tempos_da_frase.ts', 'calculo_das_entradas.ts', 'obra_no_centro.ts'].map((a) => `ensaio_escuro/cenas/${a}`).concat('_base/enquadramento.ts', 'ensaio_escuro/leitura_das_cenas.ts'),
 ];
 
 export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
@@ -357,7 +410,11 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_frase: {
     tipo: 'ensaio_frase',
+    lugar_do_selo: noCanto,
     instantes_dos_elementos: instantesDaFrase,
+    quadro_completo: quadroDaFrase,
+    leitura: leituraDaFrase,
+    quandos_lidos: quandosDaFrase,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_frase.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat([]),
     usa_movimento: true,
@@ -394,7 +451,11 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_comparacao: {
     tipo: 'ensaio_comparacao',
+    lugar_do_selo: noCanto,
     instantes_dos_elementos: instantesDaComparacao,
+    quadro_completo: quadroDaComparacao,
+    leitura: leituraDaComparacao,
+    quandos_lidos: quandosDaComparacao,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_comparacao.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat([]),
     parametros_de_sintese: ['esq_titulo', 'esq_texto', 'dir_titulo', 'dir_texto'],
@@ -426,7 +487,11 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_imagem_texto: {
     tipo: 'ensaio_imagem_texto',
+    lugar_do_selo: sobreAObra,
     instantes_dos_elementos: instantesDaImagemTexto,
+    quadro_completo: quadroDaImagemTexto,
+    leitura: leituraDaImagemTexto,
+    quandos_lidos: quandosDaImagemTexto,
     aceita_foto: true,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_imagem_texto.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/medidas_da_coluna.ts', 'ensaio_escuro/cenas/marca_x.tsx']),
@@ -464,7 +529,11 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_imagem: {
     tipo: 'ensaio_imagem',
+    lugar_do_selo: doSelo((p, deitado) => (p.modo === 'cheia' ? 'alto_direita' : sobreAObra(p, deitado))),
     instantes_dos_elementos: instantesDaImagem,
+    quadro_completo: quadroDaImagem,
+    leitura: leituraDaImagem,
+    quandos_lidos: quandosDaImagem,
     aceita_foto: true,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_imagem.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/imagem_inteira.tsx', 'ensaio_escuro/cenas/imagem_cheia.tsx', 'ensaio_escuro/cenas/textos_da_imagem.ts']),
@@ -505,7 +574,11 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_definicao: {
     tipo: 'ensaio_definicao',
+    lugar_do_selo: sobreAObra,
     instantes_dos_elementos: instantesDaDefinicao,
+    quadro_completo: quadroDaDefinicao,
+    leitura: leituraDaDefinicao,
+    quandos_lidos: quandosDaDefinicao,
     aceita_foto: true,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_definicao.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/medidas_da_coluna.ts']),
@@ -542,7 +615,11 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_mapa: {
     tipo: 'ensaio_mapa',
+    lugar_do_selo: noCanto,
     instantes_dos_elementos: instantesDaEntrada,
+    quadro_completo: quadroDoMapa,
+    leitura: leituraDoMapa,
+    quandos_lidos: quandosDoMapa,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_mapa.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/mapa_posicoes.ts', 'ensaio_escuro/cenas/parametros.ts']),
     parametros_de_sintese: ['centro'],
@@ -568,7 +645,11 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_linha_tempo: {
     tipo: 'ensaio_linha_tempo',
+    lugar_do_selo: noCanto,
     instantes_dos_elementos: instantesDaEntrada,
+    quadro_completo: quadroDaLinhaDoTempo,
+    leitura: leituraDaLinhaDoTempo,
+    quandos_lidos: quandosDaLinhaDoTempo,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_linha_tempo.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat(['ensaio_escuro/cenas/linha_eventos.tsx', 'ensaio_escuro/cenas/parametros.ts']),
     parametros_de_sintese: ['titulo', 'subtitulo'],
@@ -596,7 +677,11 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_dueto: {
     tipo: 'ensaio_dueto',
+    lugar_do_selo: noCanto,
     instantes_dos_elementos: instantesDoDueto,
+    quadro_completo: quadroDoDueto,
+    leitura: leituraDoDueto,
+    quandos_lidos: quandosDoDueto,
     aceita_foto: true,
     campos_de_imagem: ['esq_imagem', 'dir_imagem'],
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_dueto.tsx',
@@ -631,7 +716,11 @@ export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
   },
   ensaio_encerramento: {
     tipo: 'ensaio_encerramento',
+    lugar_do_selo: noCanto,
     instantes_dos_elementos: instantesDaEntrada,
+    quadro_completo: quadroDoEncerramento,
+    leitura: leituraDoEncerramento,
+    quandos_lidos: quandosDoEncerramento,
     arquivo_fonte: 'ensaio_escuro/cenas/ensaio_encerramento.tsx',
     arquivos_comuns: COMUNS_DO_ENSAIO.concat([]),
     sem_nome_do_canal: true,
@@ -664,3 +753,11 @@ export function listarCenasDoPerfil(tiposPermitidos: string[]): EspecificacaoCat
 export function caminhoRelativoFonteCena(tipo: string): string {
   return METADADOS_CENAS[tipo]?.arquivo_fonte ?? '_base/cenas_documentario.tsx';
 }
+
+// Arquivos que decidem quando cada elemento das cenas do ensaio entra: mudar um refaz os sons.
+const TEMPOS_DO_ENSAIO = [
+  'cenas/tempos_das_cenas.ts', 'cenas/tempos_da_frase.ts', 'cenas/calculo_das_entradas.ts', 'cenas/parametros.ts',
+  'cenas/destaque.ts', 'cenas/textos_da_imagem.ts', 'leitura_das_cenas.ts', 'instantes_dos_elementos.ts',
+].map((a) => `ensaio_escuro/${a}`);
+
+export const arquivosDeTempoDaCena = (tipo: string): string[] => (METADADOS_CENAS[tipo]?.leitura ? TEMPOS_DO_ENSAIO : []);

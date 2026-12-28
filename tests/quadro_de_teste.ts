@@ -31,7 +31,7 @@ export const IMAGEM = 'ensaio_imagem | 3s | imagem="alta.png"';
 export function linhaDoTempo(
   cena: string, falas: FalaTimeline[] = [], perfil = 'ensaio_escuro', formato = '16:9',
 ): TimelineProjeto {
-  const roteiro = interpretarRoteiro(`titulo: Quadro\nperfil: ${perfil}\nformato: ${formato}\n== c1 ${cena}\n`);
+  const roteiro = interpretarRoteiro(`titulo: Quadro\nperfil: ${perfil}\nformato: ${formato}\nfilme_antigo: 0\n== c1 ${cena}\n`);
   const tl = montarTimelineProjeto(roteiro, carregarPerfil(perfil), { modo: 'sem_voz' }, (s) => s);
   return { ...tl, sons: [], falas };
 }

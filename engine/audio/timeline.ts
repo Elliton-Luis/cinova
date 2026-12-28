@@ -7,8 +7,12 @@ import type {
   RoteiroParsed,
   TimelineProjeto,
 } from '../contratos.ts';
+import { planejarSelosDoRoteiro } from '../midia/logos.ts';
+import { lerComeco, tempoDaCena } from '../roteiro/comeco_vazio.ts';
+import { escolherTransicao, lerForcaDoFilme } from '../roteiro/filme_antigo.ts';
+import { colocarSelos } from '../roteiro/selos.ts';
 import type { ResultadoAudioVoz } from './adaptadores_voz.ts';
-import { listarSonsDaTimeline, type CenaComSom } from './sons_da_timeline.ts';
+import { listarSonsDaTimeline, somDoSelo, type CenaComSom } from './sons_da_timeline.ts';
 
 export const RITMO_PADRAO = {
   pausaInicialS: 0.25,
@@ -19,7 +23,9 @@ export const RITMO_PADRAO = {
 
 export function listarNomesSonsRoteiro(roteiro: RoteiroParsed, perfil: PerfilVideo): string[] {
   const nomes = new Set<string>();
-  for (const c of roteiro.cenas) {
+  const selos = planejarSelosDoRoteiro(roteiro, perfil).porCena;
+  for (const [i, c] of roteiro.cenas.entries()) {
+    for (const selo of selos[i]) nomes.add(somDoSelo(selo.tipo));
     if (c.sons.length > 0) {
       for (const s of c.sons) nomes.add(s.som);
     } else {
@@ -36,16 +42,29 @@ export function montarTimelineProjeto(
   resolverSom: (nome: string) => string,
 ): TimelineProjeto {
   const fps = roteiro.formato.fps;
+  const forca = lerForcaDoFilme(roteiro, perfil);
+  const filme = forca ? { filme_antigo: forca } : {};
   const paraFrames = (s: number) => Math.round(s * fps);
 
   const cenasTl: CenaTimeline[] = [];
   const falasTl: FalaTimeline[] = [];
-  const montarSons = (duracoesDaFala: number[]) =>
-    listarSonsDaTimeline(
-      cenasTl.map((timeline, i): CenaComSom => ({ roteiro: roteiro.cenas[i], timeline, duracaoDaFala: duracoesDaFala[i] })),
+  // Os selos vêm antes dos sons: cada selo tem o seu.
+  const montarSons = (duracoesDaFala: number[]) => {
+    const selos = planejarSelosDoRoteiro(roteiro, perfil).porCena;
+    cenasTl.forEach((cena, i) => colocarSelos(cena, selos[i], falasTl, roteiro.formato));
+    const parcial = { formato: roteiro.formato, cenas: cenasTl, falas: falasTl } as TimelineProjeto;
+    return listarSonsDaTimeline(
+      cenasTl.map((timeline, i): CenaComSom => ({
+        roteiro: roteiro.cenas[i],
+        timeline,
+        duracaoDaFala: duracoesDaFala[i],
+        tempo: tempoDaCena(parcial, i),
+        atraso: lerComeco(parcial, i).atraso,
+      })),
       falasTl,
       { fps, perfil, resolverSom },
     );
+  };
 
   if (audio.modo === 'externo') {
     const mapa = new Map(audio.cenas.map((c) => [c.id, c]));
@@ -62,7 +81,7 @@ export function montarTimelineProjeto(
       cenasTl.push({
         id: c.id,
         tipo: c.tipo,
-        transicao: c.transicao ?? perfil.transicao_padrao,
+        transicao: escolherTransicao(c, perfil, forca),
         params: c.params,
         inicio: iniFrame,
         duracao: durFrames,
@@ -107,6 +126,7 @@ export function montarTimelineProjeto(
       ...(perfil.sobreposicao ? { sobreposicao: perfil.sobreposicao } : {}),
       grao_1080p: perfil.grao_1080p,
       vinheta: perfil.vinheta,
+      ...filme,
       audio_unico: audio.arquivoAbsoluto,
       metodo_alinhamento: audio.metodo,
       ...(roteiro.musica ? { musica: roteiro.musica } : {}),
@@ -155,7 +175,7 @@ export function montarTimelineProjeto(
     cenasTl.push({
       id: c.id,
       tipo: c.tipo,
-      transicao: c.transicao ?? perfil.transicao_padrao,
+      transicao: escolherTransicao(c, perfil, forca),
       params: c.params,
       inicio: inicioCena,
       duracao: duracaoCena,
@@ -174,6 +194,7 @@ export function montarTimelineProjeto(
     ...(perfil.sobreposicao ? { sobreposicao: perfil.sobreposicao } : {}),
     grao_1080p: perfil.grao_1080p,
     vinheta: perfil.vinheta,
+    ...filme,
     ...(roteiro.musica ? { musica: roteiro.musica } : {}),
     cenas: cenasTl,
     falas: falasTl,

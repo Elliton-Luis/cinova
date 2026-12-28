@@ -122,7 +122,7 @@ export function lerResumoEbur128(log: string): { lufs_integrado: number | null; 
 
 export async function medirAudioEbur128(
   caminhoWav: string,
-  timeline: TimelineProjeto,
+  timeline?: TimelineProjeto, // sem ela não há fala, e a margem fica nula
 ): Promise<{
   lufs_integrado: number | null;
   true_peak_dbtp: number | null;
@@ -130,7 +130,7 @@ export async function medirAudioEbur128(
 }> {
   const [resumo, margem] = await Promise.all([
     executarProcesso('ffmpeg', ['-hide_banner', '-nostats', '-i', caminhoWav, '-af', 'ebur128=peak=true', '-f', 'null', '-']),
-    medirMargemFalaFundo(caminhoWav, timeline),
+    timeline ? medirMargemFalaFundo(caminhoWav, timeline) : null,
   ]);
   return {
     ...lerResumoEbur128(`${resumo.erro}\n${resumo.saida}`),

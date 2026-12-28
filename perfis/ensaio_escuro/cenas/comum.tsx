@@ -1,10 +1,10 @@
 import { createContext, useContext, type CSSProperties, type ReactNode } from 'react';
 import { AbsoluteFill, Easing, interpolate, useCurrentFrame, useVideoConfig } from 'remotion';
-import type { ElementoDaCena, PalavraDaCena } from '../../../engine/roteiro/tempo_dos_elementos.ts';
+import type { TempoDaCena } from '../../../engine/roteiro/tempo_dos_elementos.ts';
 import { useFontesPerfis } from '../../_base/fontes.ts';
-import { CLAMP, useLegendas, useTemaPerfil } from '../../_base/params.ts';
+import { ContextoEspacoDoSelo, useTela } from '../../_base/tela.ts';
+import { CLAMP, ContextoComecoDaCena, useTemaPerfil } from '../../_base/params.ts';
 import { TextoQueSobe } from './mascara.tsx';
-import { calcularEntradas } from './tempos_das_cenas.ts';
 
 const SUAVE = Easing.bezier(0.22, 1, 0.36, 1);
 const PRAZO_DO_COMECO_S = 0.3;
@@ -24,28 +24,12 @@ export function useEntrada() {
   };
 }
 
-// Área útil. Com legenda, a parte de baixo fica livre; sem ela, o conteúdo fica no centro da tela.
-export function useTela() {
-  const { width, height } = useVideoConfig();
-  const legendas = useLegendas();
-  const deitado = width > height;
-  const u = Math.min(width, height) / 1080;
-  const [lado, topo, base] = deitado
-    ? [110, 100, legendas ? 200 : 60]
-    : [70, legendas ? 200 : 150, legendas ? 560 : 150];
-  const area = { left: lado * u, top: topo * u, width: width - 2 * lado * u, height: height - (topo + base) * u };
-  // Menor letra: `minimo` para o texto, `pequeno` para rótulo e crédito.
-  const [minimo, pequeno] = deitado ? [30 * u, 24 * u] : [36 * u, 28 * u];
-  return { u, deitado, legendas, largura: width, altura: height, area, minimo, pequeno };
-}
+export { useTela };
 
-export function useEntradas(
-  elementos: ElementoDaCena[],
-  palavras: PalavraDaCena[],
-  duracao: number,
-): number[] {
+// O mesmo tempo que o som, a folha rápida e o plano leem.
+export function useTempoDaCena(duracao: number): TempoDaCena {
   const { fps } = useVideoConfig();
-  return calcularEntradas(elementos, palavras, { duracao, fps });
+  return { duracao, fps, semSegurar: useContext(ContextoComecoDaCena).semSegurar };
 }
 
 // De 1 a 0 perto de `quadro`: quanto um elemento sozinho ainda ocupa o centro antes de o par chegar.
@@ -85,6 +69,7 @@ export const Cena: React.FC<{ children: ReactNode; atras?: ReactNode; style?: CS
   useFontesPerfis();
   const tema = useTemaPerfil();
   const { area } = useTela();
+  const espacoDoSelo = useContext(ContextoEspacoDoSelo);
   return (
     <AbsoluteFill style={{ color: tema.texto, overflow: 'hidden' }}>
       <Fundo />
@@ -100,6 +85,7 @@ export const Cena: React.FC<{ children: ReactNode; atras?: ReactNode; style?: CS
           textAlign: 'center',
           overflowWrap: 'anywhere',
           ...style,
+          ...espacoDoSelo,
         }}
       >
         {children}

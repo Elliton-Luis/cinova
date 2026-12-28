@@ -3,7 +3,7 @@ perfil: ensaio_escuro
 formato: 16:9
 legendas: true
 canal: Crivo Racional
-musica: arquivo="assets/musicas/preludio_si_bemol_menor_bach_eb688e4256d8.mp3" volume=0.22
+musica: arquivo="assets/musicas/preludio_si_bemol_menor_bach_eb688e4256d8.mp3"
 
 == abertura ensaio_imagem | corte | imagem="originais/imagens/hospital_1784.jpg" modo=cheia foco="0.5,0.4" zoom=1.2 chapeu="VIENA, 1847" titulo="Um hospital, duas alas" credito="Hospital Geral de Viena, gravura de 1784"
 Viena, 1847. No mesmo hospital, havia duas alas de parto.

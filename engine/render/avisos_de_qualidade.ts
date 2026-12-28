@@ -1,4 +1,5 @@
 import type { ItemVerificacaoQualidade, PerfilVideo, TimelineProjeto } from '../contratos.ts';
+import { listarAvisosDeRitmoDoTexto } from '../roteiro/avisos_de_ritmo.ts';
 
 type Medidas = {
   true_peak_dbtp: number | null;
@@ -16,8 +17,15 @@ export function listarAvisosDeQualidade(
   timeline: TimelineProjeto,
   medidas: Medidas,
   cenasSemImagem: string[],
+  timelineNaoEDoVideo = false,
 ): ItemVerificacaoQualidade[] {
   const itens = cenasSemImagem.map((id) => aviso('midia_imagem_ausente', 'video', `Cena "${id}" está sem imagem.`));
+  if (timelineNaoEDoVideo) {
+    const nao = 'margem fala×fundo, ritmo do texto, efeitos sonoros e música abaixo da voz';
+    itens.push(aviso('medidas_nao_feitas', 'audio', `Não medidos: ${nao}. O vídeo final é de antes das regras de tempo atuais.`));
+  } else {
+    itens.push(...listarAvisosDeRitmoDoTexto(timeline).map((m) => aviso('ritmo_do_texto', 'video', m)));
+  }
   if (timeline.metodo_alinhamento === 'proporcional') {
     itens.push(
       aviso(

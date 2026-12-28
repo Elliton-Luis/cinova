@@ -71,11 +71,13 @@ const falaEm = (inicio: number): FalaTimeline => ({
 });
 
 test('T10 comp. 2 e 9: a cena recebe o tempo da fala e o mesmo quadro sai igual', async () => {
-  const cedo = await quadro(linhaDoTempo(FRASE, [falaEm(0)]), 36);
-  const tarde = await quadro(linhaDoTempo(FRASE, [falaEm(60)]), 36);
+  // A citação dita segue a fala (T31 item 8); a frase comum começa cedo mesmo com a fala tarde.
+  const citacao = `${FRASE} citacao="true"`;
+  const cedo = await quadro(linhaDoTempo(citacao, [falaEm(0)]), 36);
+  const tarde = await quadro(linhaDoTempo(citacao, [falaEm(60)]), 36);
 
   assertDiferentes(cedo, tarde, 'fala cedo e fala tarde');
-  assertIguais(cedo, await quadro(linhaDoTempo(FRASE, [falaEm(0)]), 36), 'o mesmo quadro');
+  assertIguais(cedo, await quadro(linhaDoTempo(citacao, [falaEm(0)]), 36), 'o mesmo quadro');
 });
 
 test('T10 comp. 2: a cena antiga ignora as palavras', async () => {

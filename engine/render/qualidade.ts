@@ -23,6 +23,9 @@ export async function avaliarQualidadeProjeto(opts: {
   perfil: PerfilVideo;
   modoVoz: ModoVozProjeto;
   cenasSemImagem?: string[];
+  // O MP4 foi feito com outras regras de tempo: o que se mede pela timeline não vale para ele.
+  timelineNaoEDoVideo?: boolean;
+  itensDaFala?: ItemVerificacaoQualidade[];
   salvarEmJson?: string;
 }): Promise<RelatorioQualidade> {
   const { caminhoVideoMp4, caminhoAudioWav, alvo, escalaEsperada, roteiro, timeline, perfil, modoVoz } = opts;
@@ -49,12 +52,14 @@ export async function avaliarQualidadeProjeto(opts: {
     });
   }
 
+  itens.push(...(opts.itensDaFala ?? []));
+
   // 2. Metricas de Video
   const [vid, durAudio, brilho, aud] = await Promise.all([
     medirVideoFfprobe(caminhoVideoMp4),
     medirDuracaoAudio(caminhoAudioWav),
     medirBrilhoMedioYavg(caminhoVideoMp4),
-    medirAudioEbur128(caminhoAudioWav, timeline),
+    medirAudioEbur128(caminhoAudioWav, opts.timelineNaoEDoVideo ? undefined : timeline),
   ]);
   const largEsp = Math.round(timeline.formato.largura * escalaEsperada);
   const altEsp = Math.round(timeline.formato.altura * escalaEsperada);
@@ -149,9 +154,9 @@ export async function avaliarQualidadeProjeto(opts: {
     });
   }
 
-  itens.push(...listarAvisosDeQualidade(timeline, { ...aud, brilho_medio_yavg: brilho }, opts.cenasSemImagem ?? []));
-
-  itens.push(...listarItensDeSom(timeline, perfil));
+  const medidas = { ...aud, brilho_medio_yavg: brilho };
+  itens.push(...listarAvisosDeQualidade(timeline, medidas, opts.cenasSemImagem ?? [], opts.timelineNaoEDoVideo));
+  if (!opts.timelineNaoEDoVideo) itens.push(...listarItensDeSom(timeline, perfil));
 
   const temFalha = itens.some((i) => i.status === 'falha');
   const relatorio: RelatorioQualidade = {

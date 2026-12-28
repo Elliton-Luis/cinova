@@ -36,7 +36,7 @@ export const PROPORCOES = [['16:9', 1920, 1080], ['9:16', 1080, 1920]] as const;
 
 /** Linha do tempo de um roteiro do ensaio. `cenas` são as linhas depois do cabeçalho. */
 export function roteiroEmTela(cenas: string, formato = '16:9', falas: FalaTimeline[] = []): TimelineProjeto {
-  const roteiro = interpretarRoteiro(`titulo: Tela\nperfil: ensaio_escuro\nformato: ${formato}\n${cenas}\n`);
+  const roteiro = interpretarRoteiro(`titulo: Tela\nperfil: ensaio_escuro\nformato: ${formato}\nfilme_antigo: 0\n${cenas}\n`);
   const tl = montarTimelineProjeto(roteiro, carregarPerfil('ensaio_escuro'), { modo: 'sem_voz' }, (s) => s);
   return { ...tl, sons: [], falas };
 }

@@ -15,7 +15,25 @@
         "aristóteles",
         "homer"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.681Z"
+      "adicionado_em": "2026-12-27T17:38:37.681Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 2021,
+        "titulo": "Aristóteles com um busto de Homero",
+        "autor": "Rembrandt",
+        "ano": "1653",
+        "ideias": [
+          "sabedoria",
+          "riqueza",
+          "reflexão",
+          "conhecimento"
+        ],
+        "clima": [
+          "sombrio",
+          "contemplativo"
+        ],
+        "foco": "0.54,0.32"
+      }
     },
     {
       "id": "imagens_b83002a3805a",
@@ -32,7 +50,25 @@
         "scholar",
         "ciência"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.698Z"
+      "adicionado_em": "2026-12-27T17:38:37.698Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 2181,
+        "titulo": "O astrônomo",
+        "autor": "Johannes Vermeer",
+        "ano": "c. 1668",
+        "ideias": [
+          "ciência",
+          "conhecimento",
+          "estudo",
+          "descoberta"
+        ],
+        "clima": [
+          "contemplativo",
+          "sereno"
+        ],
+        "foco": "0.6,0.4"
+      }
     },
     {
       "id": "imagens_c1076734f501",
@@ -50,7 +86,25 @@
         "philosophy",
         "filosofia"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.711Z"
+      "adicionado_em": "2026-12-27T17:38:37.711Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1490,
+        "titulo": "A escola de Atenas",
+        "autor": "Rafael Sanzio",
+        "ano": "1511",
+        "ideias": [
+          "sabedoria",
+          "debate",
+          "conhecimento",
+          "razão"
+        ],
+        "clima": [
+          "grandioso",
+          "solene"
+        ],
+        "foco": "0.5,0.56"
+      }
     },
     {
       "id": "imagens_9d498c6f0c53",
@@ -69,7 +123,25 @@
         "science",
         "ciência"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.720Z"
+      "adicionado_em": "2026-12-27T17:38:37.720Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1439,
+        "titulo": "Experiência com um pássaro numa bomba de ar",
+        "autor": "Joseph Wright of Derby",
+        "ano": "1768",
+        "ideias": [
+          "ciência",
+          "morte",
+          "dúvida",
+          "descoberta"
+        ],
+        "clima": [
+          "dramático",
+          "tenso"
+        ],
+        "foco": "0.55,0.55"
+      }
     },
     {
       "id": "imagens_36dba3a15eea",
@@ -85,7 +157,24 @@
         "bust",
         "philosopher"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.735Z"
+      "adicionado_em": "2026-12-27T17:38:37.735Z",
+      "ficha": {
+        "largura": 1700,
+        "altura": 2275,
+        "titulo": "Busto de Aristóteles",
+        "autor": "Segundo Lísipo",
+        "ano": "após 330 a.C.",
+        "ideias": [
+          "razão",
+          "sabedoria",
+          "conhecimento"
+        ],
+        "clima": [
+          "sereno",
+          "austero"
+        ],
+        "foco": "0.53,0.38"
+      }
     },
     {
       "id": "imagens_273a5ad8b455",
@@ -103,7 +192,24 @@
         "trapaça",
         "jogo"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.747Z"
+      "adicionado_em": "2026-12-27T17:38:37.747Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1382,
+        "titulo": "Os trapaceiros",
+        "autor": "Caravaggio",
+        "ano": "c. 1595",
+        "ideias": [
+          "jogo",
+          "mentira",
+          "ganância",
+          "dinheiro"
+        ],
+        "clima": [
+          "tenso"
+        ],
+        "foco": "0.45,0.35"
+      }
     },
     {
       "id": "imagens_1dce51650dae",
@@ -120,7 +226,25 @@
         "allegory",
         "caverna"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.766Z"
+      "adicionado_em": "2026-12-27T17:38:37.766Z",
+      "ficha": {
+        "largura": 1600,
+        "altura": 1166,
+        "titulo": "A caverna de Platão",
+        "autor": "Jan Saenredam, segundo Cornelis van Haarlem",
+        "ano": "1604",
+        "ideias": [
+          "ilusão",
+          "conhecimento",
+          "verdade",
+          "multidão"
+        ],
+        "clima": [
+          "misterioso",
+          "austero"
+        ],
+        "foco": "0.45,0.45"
+      }
     },
     {
       "id": "imagens_8795ad734d9e",
@@ -138,7 +262,25 @@
         "livro",
         "book"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.777Z"
+      "adicionado_em": "2026-12-27T17:38:37.777Z",
+      "ficha": {
+        "largura": 600,
+        "altura": 464,
+        "titulo": "Retrato de Jean Miélot",
+        "autor": "Jean Le Tavernier",
+        "ano": "após 1456",
+        "ideias": [
+          "livro",
+          "trabalho",
+          "estudo",
+          "conhecimento"
+        ],
+        "clima": [
+          "sereno",
+          "contemplativo"
+        ],
+        "foco": "0.48,0.4"
+      }
     },
     {
       "id": "imagens_9a0c1d5c7d81",
@@ -155,7 +297,23 @@
         "mankes",
         "woodcut"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.787Z"
+      "adicionado_em": "2026-12-27T17:38:37.787Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 2489,
+        "titulo": "Corvo numa bétula",
+        "autor": "Jan Mankes",
+        "ideias": [
+          "morte",
+          "solidão",
+          "natureza"
+        ],
+        "clima": [
+          "sombrio",
+          "misterioso"
+        ],
+        "foco": "0.48,0.28"
+      }
     },
     {
       "id": "imagens_98084380d3b7",
@@ -172,7 +330,24 @@
         "wolf",
         "engraving"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.803Z"
+      "adicionado_em": "2026-12-27T17:38:37.803Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1545,
+        "titulo": "Corvo",
+        "autor": "Joseph Wolf e Joseph Swain",
+        "ano": "1860",
+        "ideias": [
+          "natureza",
+          "morte",
+          "solidão"
+        ],
+        "clima": [
+          "sombrio",
+          "austero"
+        ],
+        "foco": "0.5,0.35"
+      }
     },
     {
       "id": "imagens_c8a7773580ee",
@@ -190,7 +365,25 @@
         "cosmos",
         "engraving"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.813Z"
+      "adicionado_em": "2026-12-27T17:38:37.813Z",
+      "ficha": {
+        "largura": 638,
+        "altura": 656,
+        "titulo": "Esquema das esferas celestes",
+        "autor": "Petrus Apianus e Gemma Frisius",
+        "ano": "1539",
+        "ideias": [
+          "ciência",
+          "religião",
+          "conhecimento",
+          "ilusão"
+        ],
+        "clima": [
+          "solene",
+          "austero"
+        ],
+        "foco": "0.49,0.54"
+      }
     },
     {
       "id": "imagens_6d142f9c4a5f",
@@ -207,7 +400,24 @@
         "cosmos",
         "curiosity"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.827Z"
+      "adicionado_em": "2026-12-27T17:38:37.827Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1608,
+        "titulo": "Gravura de Flammarion",
+        "ano": "1888",
+        "ideias": [
+          "descoberta",
+          "conhecimento",
+          "dúvida",
+          "viagem"
+        ],
+        "clima": [
+          "misterioso",
+          "grandioso"
+        ],
+        "foco": "0.25,0.78"
+      }
     },
     {
       "id": "imagens_5a5eebe5b19d",
@@ -224,7 +434,25 @@
         "dúvida",
         "certeza"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.837Z"
+      "adicionado_em": "2026-12-27T17:38:37.837Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1425,
+        "titulo": "A incredulidade de São Tomé",
+        "autor": "Caravaggio",
+        "ano": "1601-1602",
+        "ideias": [
+          "dúvida",
+          "fé",
+          "verdade",
+          "sofrimento"
+        ],
+        "clima": [
+          "dramático",
+          "tenso"
+        ],
+        "foco": "0.45,0.55"
+      }
     },
     {
       "id": "imagens_a6bba23774b2",
@@ -242,7 +470,24 @@
         "fé",
         "faith"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.854Z"
+      "adicionado_em": "2026-12-27T17:38:37.854Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 2794,
+        "titulo": "Mãos que oram",
+        "autor": "Albrecht Dürer",
+        "ano": "1508",
+        "ideias": [
+          "fé",
+          "esperança",
+          "espera"
+        ],
+        "clima": [
+          "sereno",
+          "solene"
+        ],
+        "foco": "0.4,0.45"
+      }
     },
     {
       "id": "imagens_88030edd9a10",
@@ -259,7 +504,25 @@
         "pensar",
         "engraving"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.871Z"
+      "adicionado_em": "2026-12-27T17:38:37.871Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 2441,
+        "titulo": "Melancolia I",
+        "autor": "Albrecht Dürer",
+        "ano": "1514",
+        "ideias": [
+          "angústia",
+          "reflexão",
+          "tempo",
+          "conhecimento"
+        ],
+        "clima": [
+          "melancólico",
+          "misterioso"
+        ],
+        "foco": "0.7,0.45"
+      }
     },
     {
       "id": "imagens_0376e646e786",
@@ -277,7 +540,25 @@
         "science",
         "ciência"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.881Z"
+      "adicionado_em": "2026-12-27T17:38:37.881Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1348,
+        "titulo": "Um filósofo explica o planetário",
+        "autor": "Joseph Wright of Derby",
+        "ano": "c. 1766",
+        "ideias": [
+          "ciência",
+          "ensino",
+          "descoberta",
+          "infância"
+        ],
+        "clima": [
+          "contemplativo",
+          "misterioso"
+        ],
+        "foco": "0.45,0.55"
+      }
     },
     {
       "id": "imagens_59f5ff1dafa8",
@@ -293,7 +574,25 @@
         "meditation",
         "filósofo"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.889Z"
+      "adicionado_em": "2026-12-27T17:38:37.889Z",
+      "ficha": {
+        "largura": 1013,
+        "altura": 841,
+        "titulo": "Velho num interior com escada em caracol",
+        "autor": "Rembrandt",
+        "ano": "1632",
+        "ideias": [
+          "reflexão",
+          "solidão",
+          "sabedoria",
+          "tempo"
+        ],
+        "clima": [
+          "contemplativo",
+          "misterioso"
+        ],
+        "foco": "0.32,0.52"
+      }
     },
     {
       "id": "imagens_e2814b7b7d13",
@@ -310,7 +609,25 @@
         "platão",
         "aristóteles"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.900Z"
+      "adicionado_em": "2026-12-27T17:38:37.900Z",
+      "ficha": {
+        "largura": 804,
+        "altura": 1052,
+        "titulo": "Platão e Aristóteles",
+        "autor": "Rafael Sanzio",
+        "ano": "1509",
+        "ideias": [
+          "debate",
+          "sabedoria",
+          "razão",
+          "verdade"
+        ],
+        "clima": [
+          "solene",
+          "sereno"
+        ],
+        "foco": "0.48,0.22"
+      }
     },
     {
       "id": "imagens_646ea7e746e0",
@@ -328,7 +645,25 @@
         "fé",
         "faith"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.912Z"
+      "adicionado_em": "2026-12-27T17:38:37.912Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1596,
+        "titulo": "O Ângelus",
+        "autor": "Jean-François Millet",
+        "ano": "1857-1859",
+        "ideias": [
+          "fé",
+          "trabalho",
+          "pobreza",
+          "esperança"
+        ],
+        "clima": [
+          "sereno",
+          "contemplativo"
+        ],
+        "foco": "0.48,0.45"
+      }
     },
     {
       "id": "imagens_123655f981b1",
@@ -345,7 +680,25 @@
         "sócrates",
         "philosophy"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.921Z"
+      "adicionado_em": "2026-12-27T17:38:37.921Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1261,
+        "titulo": "A morte de Sócrates",
+        "autor": "Jacques-Louis David",
+        "ano": "1787",
+        "ideias": [
+          "morte",
+          "verdade",
+          "justiça",
+          "sabedoria"
+        ],
+        "clima": [
+          "solene",
+          "dramático"
+        ],
+        "foco": "0.63,0.47"
+      }
     },
     {
       "id": "musicas_3b4de0c90a1a",
@@ -359,7 +712,18 @@
         "ambient",
         "suave"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.936Z"
+      "adicionado_em": "2026-12-27T17:38:37.936Z",
+      "ficha": {
+        "lufs": -33.9,
+        "duracao_s": 113.5,
+        "titulo": "Decline (Loop)",
+        "autor": "Andrewkn",
+        "clima": [
+          "sereno",
+          "contemplativo",
+          "misterioso"
+        ]
+      }
     },
     {
       "id": "musicas_74367b9a905d",
@@ -373,7 +737,17 @@
         "suave",
         "sleepy"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.954Z"
+      "adicionado_em": "2026-12-27T17:38:37.954Z",
+      "ficha": {
+        "lufs": -28.9,
+        "duracao_s": 115.8,
+        "titulo": "Sleepy Upright Piano Seamless Loop",
+        "autor": "blankie.rest",
+        "clima": [
+          "melancólico",
+          "sereno"
+        ]
+      }
     },
     {
       "id": "musicas_4bf26f8ba53e",
@@ -387,7 +761,17 @@
         "drone",
         "meditativo"
       ],
-      "adicionado_em": "2026-12-27T17:38:37.968Z"
+      "adicionado_em": "2026-12-27T17:38:37.968Z",
+      "ficha": {
+        "lufs": -15.1,
+        "duracao_s": 64.6,
+        "titulo": "Meditative Un-tuned Piano Flowers with Background Drone",
+        "autor": "bassimat",
+        "clima": [
+          "contemplativo",
+          "sereno"
+        ]
+      }
     },
     {
       "id": "imagens_46389413fc4d",
@@ -412,7 +796,23 @@
         "descanso",
         "lembrança"
       ],
-      "adicionado_em": "2026-12-27T21:00:40.933Z"
+      "adicionado_em": "2026-12-27T21:00:40.933Z",
+      "ficha": {
+        "largura": 2380,
+        "altura": 1339,
+        "titulo": "A ponte em Poissy",
+        "autor": "Ernest Meissonier",
+        "ano": "1881",
+        "ideias": [
+          "natureza",
+          "lazer",
+          "espera"
+        ],
+        "clima": [
+          "sereno"
+        ],
+        "foco": "0.4,0.55"
+      }
     },
     {
       "id": "imagens_193923c4ab42",
@@ -438,7 +838,23 @@
         "pedras",
         "perda"
       ],
-      "adicionado_em": "2026-12-27T21:00:40.961Z"
+      "adicionado_em": "2026-12-27T21:00:40.961Z",
+      "ficha": {
+        "largura": 2560,
+        "altura": 2042,
+        "titulo": "Os grandes plátanos (Calceteiros em Saint-Rémy)",
+        "autor": "Vincent van Gogh",
+        "ano": "1889",
+        "ideias": [
+          "trabalho",
+          "cidade",
+          "natureza"
+        ],
+        "clima": [
+          "alegre"
+        ],
+        "foco": "0.45,0.4"
+      }
     },
     {
       "id": "musicas_881dce2bc515",
@@ -456,7 +872,17 @@
         "kimiko ishizaka",
         "suave"
       ],
-      "adicionado_em": "2026-12-28T00:24:48.152Z"
+      "adicionado_em": "2026-12-28T00:24:48.152Z",
+      "ficha": {
+        "lufs": -27,
+        "duracao_s": 299.5,
+        "titulo": "Variações Goldberg: Ária",
+        "autor": "Johann Sebastian Bach; piano de Kimiko Ishizaka",
+        "clima": [
+          "contemplativo",
+          "sereno"
+        ]
+      }
     },
     {
       "id": "musicas_6e35f2889bce",
@@ -473,7 +899,17 @@
         "john bartmann",
         "broken suspense"
       ],
-      "adicionado_em": "2026-12-28T00:25:05.476Z"
+      "adicionado_em": "2026-12-28T00:25:05.476Z",
+      "ficha": {
+        "lufs": -14.3,
+        "duracao_s": 244,
+        "titulo": "Broken Suspense",
+        "autor": "John Bartmann",
+        "clima": [
+          "tenso",
+          "misterioso"
+        ]
+      }
     },
     {
       "id": "musicas_eb688e4256d8",
@@ -491,7 +927,17 @@
         "kimiko ishizaka",
         "luto"
       ],
-      "adicionado_em": "2026-12-28T00:25:21.909Z"
+      "adicionado_em": "2026-12-28T00:25:21.909Z",
+      "ficha": {
+        "lufs": -24.9,
+        "duracao_s": 147.6,
+        "titulo": "Prelúdio n. 22 em si bemol menor, BWV 867",
+        "autor": "Johann Sebastian Bach; piano de Kimiko Ishizaka",
+        "clima": [
+          "melancólico",
+          "solene"
+        ]
+      }
     },
     {
       "id": "musicas_d9199146f56c",
@@ -509,7 +955,17 @@
         "peer gynt",
         "musopen"
       ],
-      "adicionado_em": "2026-12-28T00:25:45.674Z"
+      "adicionado_em": "2026-12-28T00:25:45.674Z",
+      "ficha": {
+        "lufs": -32.2,
+        "duracao_s": 239.7,
+        "titulo": "Peer Gynt: Dança de Anitra",
+        "autor": "Edvard Grieg; Musopen Symphony",
+        "clima": [
+          "alegre",
+          "misterioso"
+        ]
+      }
     },
     {
       "id": "imagens_aa382729535e",
@@ -526,7 +982,25 @@
         "harnett",
         "memento mori to this favour"
       ],
-      "adicionado_em": "2026-12-28T00:36:40.997Z"
+      "adicionado_em": "2026-12-28T00:36:40.997Z",
+      "ficha": {
+        "largura": 2200,
+        "altura": 1636,
+        "titulo": "Memento mori",
+        "autor": "William Michael Harnett",
+        "ano": "1879",
+        "ideias": [
+          "morte",
+          "tempo",
+          "vaidade",
+          "livro"
+        ],
+        "clima": [
+          "sombrio",
+          "austero"
+        ],
+        "foco": "0.64,0.4"
+      }
     },
     {
       "id": "imagens_ea62e9241dde",
@@ -542,7 +1016,24 @@
         "odilon redon",
         "and his name that sat on him was death"
       ],
-      "adicionado_em": "2026-12-28T00:36:44.051Z"
+      "adicionado_em": "2026-12-28T00:36:44.051Z",
+      "ficha": {
+        "largura": 1570,
+        "altura": 2200,
+        "titulo": "E o nome de quem o montava era Morte",
+        "autor": "Odilon Redon",
+        "ano": "1899",
+        "ideias": [
+          "morte",
+          "queda",
+          "angústia"
+        ],
+        "clima": [
+          "sombrio",
+          "misterioso"
+        ],
+        "foco": "0.62,0.22"
+      }
     },
     {
       "id": "imagens_8e0670eca251",
@@ -559,7 +1050,25 @@
         "holbein",
         "dança da morte o avarento"
       ],
-      "adicionado_em": "2026-12-28T00:36:46.964Z"
+      "adicionado_em": "2026-12-28T00:36:46.964Z",
+      "ficha": {
+        "largura": 1554,
+        "altura": 2200,
+        "titulo": "Dança da Morte: o avarento",
+        "autor": "Hans Holbein, o Jovem",
+        "ano": "c. 1526",
+        "ideias": [
+          "ganância",
+          "morte",
+          "dinheiro",
+          "castigo"
+        ],
+        "clima": [
+          "sombrio",
+          "dramático"
+        ],
+        "foco": "0.52,0.5"
+      }
     },
     {
       "id": "imagens_39246aa50bd6",
@@ -576,7 +1085,25 @@
         "desastres da guerra",
         "ravages of war"
       ],
-      "adicionado_em": "2026-12-28T00:36:50.096Z"
+      "adicionado_em": "2026-12-28T00:36:50.096Z",
+      "ficha": {
+        "largura": 1900,
+        "altura": 1310,
+        "titulo": "Os desastres da guerra: estragos da guerra",
+        "autor": "Francisco de Goya",
+        "ano": "1810-1820",
+        "ideias": [
+          "guerra",
+          "violência",
+          "sofrimento",
+          "morte"
+        ],
+        "clima": [
+          "sombrio",
+          "dramático"
+        ],
+        "foco": "0.5,0.5"
+      }
     },
     {
       "id": "imagens_2905106fc982",
@@ -593,7 +1120,24 @@
         "ingres",
         "napoleão no trono imperial"
       ],
-      "adicionado_em": "2026-12-28T00:37:08.464Z"
+      "adicionado_em": "2026-12-28T00:37:08.464Z",
+      "ficha": {
+        "largura": 1339,
+        "altura": 2200,
+        "titulo": "Napoleão no trono imperial",
+        "autor": "Jean-Auguste Dominique Ingres",
+        "ano": "1806",
+        "ideias": [
+          "poder",
+          "império",
+          "vaidade"
+        ],
+        "clima": [
+          "grandioso",
+          "solene"
+        ],
+        "foco": "0.5,0.23"
+      }
     },
     {
       "id": "imagens_c8e47fbbbbd3",
@@ -609,7 +1153,25 @@
         "leighton",
         "david oh that i had wings like a dove"
       ],
-      "adicionado_em": "2026-12-28T00:37:11.382Z"
+      "adicionado_em": "2026-12-28T00:37:11.382Z",
+      "ficha": {
+        "largura": 2200,
+        "altura": 1719,
+        "titulo": "Davi: quem me dera ter asas como a pomba",
+        "autor": "Frederic Leighton",
+        "ano": "1865",
+        "ideias": [
+          "solidão",
+          "reflexão",
+          "espera",
+          "angústia"
+        ],
+        "clima": [
+          "melancólico",
+          "contemplativo"
+        ],
+        "foco": "0.28,0.35"
+      }
     },
     {
       "id": "imagens_8ec575bc238e",
@@ -626,7 +1188,23 @@
         "hayez",
         "il bacio"
       ],
-      "adicionado_em": "2026-12-28T00:37:46.585Z"
+      "adicionado_em": "2026-12-28T00:37:46.585Z",
+      "ficha": {
+        "largura": 1763,
+        "altura": 2200,
+        "titulo": "O beijo",
+        "autor": "Francesco Hayez",
+        "ano": "1859",
+        "ideias": [
+          "amor",
+          "desejo"
+        ],
+        "clima": [
+          "dramático",
+          "sereno"
+        ],
+        "foco": "0.5,0.34"
+      }
     },
     {
       "id": "imagens_5d9e8435b6b3",
@@ -643,7 +1221,25 @@
         "o semeador",
         "the sower"
       ],
-      "adicionado_em": "2026-12-28T00:38:05.137Z"
+      "adicionado_em": "2026-12-28T00:38:05.137Z",
+      "ficha": {
+        "largura": 1787,
+        "altura": 2200,
+        "titulo": "O semeador",
+        "autor": "Jean-François Millet",
+        "ano": "1850",
+        "ideias": [
+          "trabalho",
+          "pobreza",
+          "esperança",
+          "esforço"
+        ],
+        "clima": [
+          "austero",
+          "esperançoso"
+        ],
+        "foco": "0.45,0.3"
+      }
     },
     {
       "id": "imagens_398520fd6bbd",
@@ -659,7 +1255,23 @@
         "jan van goyen",
         "view of emmerich"
       ],
-      "adicionado_em": "2026-12-28T00:38:08.015Z"
+      "adicionado_em": "2026-12-28T00:38:08.015Z",
+      "ficha": {
+        "largura": 2200,
+        "altura": 1484,
+        "titulo": "Vista de Emmerich",
+        "autor": "Jan van Goyen",
+        "ano": "1645",
+        "ideias": [
+          "cidade",
+          "comércio",
+          "viagem"
+        ],
+        "clima": [
+          "sereno"
+        ],
+        "foco": "0.45,0.6"
+      }
     },
     {
       "id": "imagens_93ac45a82390",
@@ -676,7 +1288,25 @@
         "aivazovsky",
         "a nona onda"
       ],
-      "adicionado_em": "2026-12-28T00:38:25.045Z"
+      "adicionado_em": "2026-12-28T00:38:25.045Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1290,
+        "titulo": "A nona onda",
+        "autor": "Ivan Aivazovsky",
+        "ano": "1850",
+        "ideias": [
+          "natureza",
+          "sofrimento",
+          "esperança",
+          "viagem"
+        ],
+        "clima": [
+          "dramático",
+          "esperançoso"
+        ],
+        "foco": "0.37,0.82"
+      }
     },
     {
       "id": "imagens_5a089869bb32",
@@ -693,7 +1323,24 @@
         "church",
         "twilight in the wilderness"
       ],
-      "adicionado_em": "2026-12-28T00:38:27.867Z"
+      "adicionado_em": "2026-12-28T00:38:27.867Z",
+      "ficha": {
+        "largura": 2200,
+        "altura": 1374,
+        "titulo": "Crepúsculo no ermo",
+        "autor": "Frederic Edwin Church",
+        "ano": "1860",
+        "ideias": [
+          "natureza",
+          "tempo",
+          "solidão"
+        ],
+        "clima": [
+          "grandioso",
+          "contemplativo"
+        ],
+        "foco": "0.5,0.6"
+      }
     },
     {
       "id": "imagens_1d7abc190cc5",
@@ -709,7 +1356,24 @@
         "morisot",
         "reading"
       ],
-      "adicionado_em": "2026-12-28T00:38:30.817Z"
+      "adicionado_em": "2026-12-28T00:38:30.817Z",
+      "ficha": {
+        "largura": 2200,
+        "altura": 1407,
+        "titulo": "A leitura",
+        "autor": "Berthe Morisot",
+        "ano": "1873",
+        "ideias": [
+          "livro",
+          "lazer",
+          "solidão"
+        ],
+        "clima": [
+          "sereno",
+          "alegre"
+        ],
+        "foco": "0.43,0.4"
+      }
     },
     {
       "id": "imagens_4b2c9aff6808",
@@ -726,7 +1390,24 @@
         "gerrit dou",
         "o velho mestre-escola"
       ],
-      "adicionado_em": "2026-12-28T00:38:34.179Z"
+      "adicionado_em": "2026-12-28T00:38:34.179Z",
+      "ficha": {
+        "largura": 1749,
+        "altura": 2200,
+        "titulo": "O mestre-escola",
+        "autor": "Franz Seraph Hanfstaengl",
+        "ano": "1836",
+        "ideias": [
+          "ensino",
+          "escrita",
+          "estudo",
+          "infância"
+        ],
+        "clima": [
+          "austero"
+        ],
+        "foco": "0.53,0.48"
+      }
     },
     {
       "id": "imagens_7f3e337b936b",
@@ -743,7 +1424,25 @@
         "turner",
         "chuva vapor e velocidade"
       ],
-      "adicionado_em": "2026-12-28T00:38:51.320Z"
+      "adicionado_em": "2026-12-28T00:38:51.320Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1433,
+        "titulo": "Chuva, vapor e velocidade",
+        "autor": "William Turner",
+        "ano": "1844",
+        "ideias": [
+          "progresso",
+          "indústria",
+          "viagem",
+          "tempo"
+        ],
+        "clima": [
+          "grandioso",
+          "misterioso"
+        ],
+        "foco": "0.66,0.62"
+      }
     },
     {
       "id": "imagens_d2553010e4c1",
@@ -760,7 +1459,25 @@
         "rembrandt",
         "a lição de anatomia do dr. tulp"
       ],
-      "adicionado_em": "2026-12-28T00:39:08.255Z"
+      "adicionado_em": "2026-12-28T00:39:08.255Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1446,
+        "titulo": "A lição de anatomia do Dr. Tulp",
+        "autor": "Rembrandt",
+        "ano": "1632",
+        "ideias": [
+          "ciência",
+          "morte",
+          "ensino",
+          "estudo"
+        ],
+        "clima": [
+          "solene",
+          "austero"
+        ],
+        "foco": "0.52,0.52"
+      }
     },
     {
       "id": "imagens_0e118fd12784",
@@ -777,7 +1494,24 @@
         "mestre dos tarocchi",
         "iustitia"
       ],
-      "adicionado_em": "2026-12-28T00:39:13.229Z"
+      "adicionado_em": "2026-12-28T00:39:13.229Z",
+      "ficha": {
+        "largura": 1608,
+        "altura": 2200,
+        "titulo": "Justiça (Tarocchi de Mantegna)",
+        "autor": "Mestre da série E dos Tarocchi",
+        "ano": "antes de 1467",
+        "ideias": [
+          "justiça",
+          "lei",
+          "poder"
+        ],
+        "clima": [
+          "solene",
+          "austero"
+        ],
+        "foco": "0.45,0.2"
+      }
     },
     {
       "id": "imagens_1fa73d2396e2",
@@ -794,7 +1528,25 @@
         "friedrich",
         "abadia no carvalhal"
       ],
-      "adicionado_em": "2026-12-28T00:39:30.336Z"
+      "adicionado_em": "2026-12-28T00:39:30.336Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1230,
+        "titulo": "A abadia no carvalhal",
+        "autor": "Caspar David Friedrich",
+        "ano": "1809-1810",
+        "ideias": [
+          "morte",
+          "religião",
+          "tempo",
+          "solidão"
+        ],
+        "clima": [
+          "sombrio",
+          "melancólico"
+        ],
+        "foco": "0.5,0.6"
+      }
     },
     {
       "id": "imagens_849538a11a4e",
@@ -811,7 +1563,24 @@
         "le nain",
         "peasant children dancing"
       ],
-      "adicionado_em": "2026-12-28T00:39:33.465Z"
+      "adicionado_em": "2026-12-28T00:39:33.465Z",
+      "ficha": {
+        "largura": 2200,
+        "altura": 1673,
+        "titulo": "Crianças camponesas dançando",
+        "autor": "Irmãos Le Nain",
+        "ano": "década de 1650",
+        "ideias": [
+          "infância",
+          "festa",
+          "pobreza",
+          "família"
+        ],
+        "clima": [
+          "alegre"
+        ],
+        "foco": "0.55,0.5"
+      }
     },
     {
       "id": "imagens_a0e5dfa896c3",
@@ -828,7 +1597,25 @@
         "goya",
         "o sono da razão produz monstros"
       ],
-      "adicionado_em": "2026-12-28T00:39:37.936Z"
+      "adicionado_em": "2026-12-28T00:39:37.936Z",
+      "ficha": {
+        "largura": 1479,
+        "altura": 2200,
+        "titulo": "O sono da razão produz monstros",
+        "autor": "Francisco de Goya",
+        "ano": "1799",
+        "ideias": [
+          "razão",
+          "loucura",
+          "sonho",
+          "angústia"
+        ],
+        "clima": [
+          "sombrio",
+          "misterioso"
+        ],
+        "foco": "0.45,0.52"
+      }
     },
     {
       "id": "imagens_f6af80c33d91",
@@ -844,7 +1631,24 @@
         "rembrandt",
         "davi e jônatas"
       ],
-      "adicionado_em": "2026-12-28T00:41:49.445Z"
+      "adicionado_em": "2026-12-28T00:41:49.445Z",
+      "ficha": {
+        "largura": 1837,
+        "altura": 2200,
+        "titulo": "A despedida de Davi e Jônatas",
+        "autor": "Rembrandt",
+        "ano": "1642",
+        "ideias": [
+          "amor",
+          "perdão",
+          "sofrimento"
+        ],
+        "clima": [
+          "melancólico",
+          "solene"
+        ],
+        "foco": "0.47,0.45"
+      }
     },
     {
       "id": "musicas_a8e4c0e110b6",
@@ -863,7 +1667,17 @@
         "the space is conforting",
         "little cat in the big wide space"
       ],
-      "adicionado_em": "2026-12-28T00:48:46.808Z"
+      "adicionado_em": "2026-12-28T00:48:46.808Z",
+      "ficha": {
+        "lufs": -19.7,
+        "duracao_s": 192,
+        "titulo": "The Space Is Conforting",
+        "autor": "Komiku",
+        "clima": [
+          "esperançoso",
+          "misterioso"
+        ]
+      }
     },
     {
       "id": "imagens_0453ebb6c6d0",
@@ -880,7 +1694,24 @@
         "grupo",
         "amigos"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1740,
+        "altura": 1294,
+        "titulo": "O baile no Moulin de la Galette",
+        "autor": "Pierre-Auguste Renoir",
+        "ano": "1876",
+        "ideias": [
+          "festa",
+          "multidão",
+          "lazer",
+          "cidade"
+        ],
+        "clima": [
+          "alegre"
+        ],
+        "foco": "0.48,0.45"
+      }
     },
     {
       "id": "imagens_20b8d9e72274",
@@ -897,7 +1728,24 @@
         "desejo",
         "fomo"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 2796,
+        "titulo": "Mulher à janela",
+        "autor": "Caspar David Friedrich",
+        "ano": "1818-1822",
+        "ideias": [
+          "espera",
+          "solidão",
+          "esperança"
+        ],
+        "clima": [
+          "contemplativo",
+          "esperançoso"
+        ],
+        "foco": "0.49,0.48"
+      }
     },
     {
       "id": "imagens_217cf7fdc117",
@@ -913,7 +1761,25 @@
         "ganância",
         "morte"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1339,
+        "altura": 4000,
+        "titulo": "A morte e o avarento",
+        "autor": "Hieronymus Bosch",
+        "ano": "c. 1485-1490",
+        "ideias": [
+          "ganância",
+          "morte",
+          "pecado",
+          "dinheiro"
+        ],
+        "clima": [
+          "sombrio",
+          "tenso"
+        ],
+        "foco": "0.55,0.52"
+      }
     },
     {
       "id": "imagens_98820293ac5b",
@@ -930,7 +1796,25 @@
         "espetáculo",
         "público"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 2118,
+        "titulo": "Melodrama",
+        "autor": "Honoré Daumier",
+        "ano": "1856-1860",
+        "ideias": [
+          "multidão",
+          "arte",
+          "violência",
+          "ilusão"
+        ],
+        "clima": [
+          "dramático",
+          "tenso"
+        ],
+        "foco": "0.56,0.47"
+      }
     },
     {
       "id": "imagens_16ab44c6f260",
@@ -946,7 +1830,24 @@
         "festa",
         "casa"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1496,
+        "titulo": "A família alegre",
+        "autor": "Jan Steen",
+        "ano": "1668",
+        "ideias": [
+          "família",
+          "festa",
+          "vício",
+          "infância"
+        ],
+        "clima": [
+          "alegre"
+        ],
+        "foco": "0.54,0.4"
+      }
     },
     {
       "id": "imagens_4aba28daf511",
@@ -962,7 +1863,23 @@
         "rua",
         "endereço"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 2378,
+        "titulo": "A ruela",
+        "autor": "Johannes Vermeer",
+        "ano": "c. 1658",
+        "ideias": [
+          "cidade",
+          "trabalho",
+          "tempo"
+        ],
+        "clima": [
+          "sereno"
+        ],
+        "foco": "0.55,0.55"
+      }
     },
     {
       "id": "imagens_a3842fe5deca",
@@ -978,7 +1895,24 @@
         "dupla",
         "amizade"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1576,
+        "titulo": "Os jogadores de cartas",
+        "autor": "Paul Cézanne",
+        "ano": "1890",
+        "ideias": [
+          "jogo",
+          "espera",
+          "reflexão"
+        ],
+        "clima": [
+          "austero",
+          "contemplativo"
+        ],
+        "foco": "0.52,0.5"
+      }
     },
     {
       "id": "imagens_def50f42e34e",
@@ -994,7 +1928,25 @@
         "imposto",
         "cobiça"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1622,
+        "titulo": "O cambista e sua mulher",
+        "autor": "Marinus van Reymerswaele",
+        "ano": "1539",
+        "ideias": [
+          "dinheiro",
+          "ganância",
+          "comércio",
+          "riqueza"
+        ],
+        "clima": [
+          "austero",
+          "tenso"
+        ],
+        "foco": "0.45,0.4"
+      }
     },
     {
       "id": "imagens_4f6a6af2a96e",
@@ -1010,7 +1962,24 @@
         "árvores",
         "abertura"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1422,
+        "titulo": "A alameda de Middelharnis",
+        "autor": "Meindert Hobbema",
+        "ano": "1689",
+        "ideias": [
+          "viagem",
+          "natureza",
+          "tempo"
+        ],
+        "clima": [
+          "sereno",
+          "contemplativo"
+        ],
+        "foco": "0.45,0.62"
+      }
     },
     {
       "id": "imagens_1628b0db34d0",
@@ -1026,7 +1995,25 @@
         "ganância",
         "mito"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1120,
+        "altura": 1666,
+        "titulo": "A filha de Midas transformada em ouro",
+        "autor": "Walter Crane",
+        "ano": "1893",
+        "ideias": [
+          "ganância",
+          "riqueza",
+          "castigo",
+          "família"
+        ],
+        "clima": [
+          "dramático",
+          "melancólico"
+        ],
+        "foco": "0.52,0.28"
+      }
     },
     {
       "id": "imagens_acf2a540e627",
@@ -1042,7 +2029,24 @@
         "anúncio",
         "rua"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1500,
+        "altura": 1036,
+        "titulo": "Cena de rua com cartazes em Londres",
+        "autor": "John Orlando Parry",
+        "ano": "1835",
+        "ideias": [
+          "cidade",
+          "comércio",
+          "progresso",
+          "multidão"
+        ],
+        "clima": [
+          "alegre"
+        ],
+        "foco": "0.55,0.4"
+      }
     },
     {
       "id": "imagens_c0bfbd67f532",
@@ -1058,7 +2062,25 @@
         "mesa",
         "alegria"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1422,
+        "titulo": "O almoço dos barqueiros",
+        "autor": "Pierre-Auguste Renoir",
+        "ano": "1880-1881",
+        "ideias": [
+          "festa",
+          "lazer",
+          "debate",
+          "amor"
+        ],
+        "clima": [
+          "alegre",
+          "sereno"
+        ],
+        "foco": "0.45,0.38"
+      }
     },
     {
       "id": "imagens_332250fda6af",
@@ -1074,7 +2096,23 @@
         "brincadeira",
         "multidão"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1396,
+        "titulo": "Jogos infantis",
+        "autor": "Pieter Bruegel, o Velho",
+        "ano": "1560",
+        "ideias": [
+          "infância",
+          "jogo",
+          "multidão"
+        ],
+        "clima": [
+          "alegre"
+        ],
+        "foco": "0.5,0.55"
+      }
     },
     {
       "id": "imagens_b4b2549f3bed",
@@ -1090,7 +2128,25 @@
         "avareza",
         "moeda"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1428,
+        "titulo": "A parábola do rico insensato",
+        "autor": "Rembrandt",
+        "ano": "1627",
+        "ideias": [
+          "ganância",
+          "riqueza",
+          "dinheiro",
+          "tempo"
+        ],
+        "clima": [
+          "sombrio",
+          "contemplativo"
+        ],
+        "foco": "0.45,0.43"
+      }
     },
     {
       "id": "imagens_955ef3fa7f58",
@@ -1106,7 +2162,24 @@
         "mesa",
         "partilha"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1354,
+        "titulo": "Os comedores de batata",
+        "autor": "Vincent van Gogh",
+        "ano": "1885",
+        "ideias": [
+          "pobreza",
+          "trabalho",
+          "família"
+        ],
+        "clima": [
+          "sombrio",
+          "austero"
+        ],
+        "foco": "0.47,0.45"
+      }
     },
     {
       "id": "imagens_2cdce7fa6f37",
@@ -1122,7 +2195,25 @@
         "moedas",
         "comércio"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 1680,
+        "altura": 1582,
+        "titulo": "O cambista e sua mulher",
+        "autor": "Quentin Matsys",
+        "ano": "1514",
+        "ideias": [
+          "dinheiro",
+          "comércio",
+          "ganância",
+          "riqueza"
+        ],
+        "clima": [
+          "sereno",
+          "austero"
+        ],
+        "foco": "0.52,0.4"
+      }
     },
     {
       "id": "imagens_f9a94331f04e",
@@ -1138,7 +2229,22 @@
         "ataque",
         "pirataria"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 2400,
+        "altura": 1774,
+        "titulo": "Piratas gregos atacam um navio turco",
+        "ideias": [
+          "violência",
+          "guerra",
+          "viagem"
+        ],
+        "clima": [
+          "dramático",
+          "tenso"
+        ],
+        "foco": "0.4,0.6"
+      }
     },
     {
       "id": "imagens_fcd6ff1f9847",
@@ -1154,7 +2260,24 @@
         "silêncio",
         "restrição"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 2400,
+        "altura": 2124,
+        "titulo": "Strandgade, luz do sol",
+        "autor": "Vilhelm Hammershøi",
+        "ano": "c. 1906",
+        "ideias": [
+          "solidão",
+          "espera",
+          "tempo"
+        ],
+        "clima": [
+          "sereno",
+          "melancólico"
+        ],
+        "foco": "0.6,0.35"
+      }
     },
     {
       "id": "imagens_067c24044eef",
@@ -1170,7 +2293,2663 @@
         "mesa",
         "partilha"
       ],
-      "adicionado_em": "2026-12-28T13:26:05.000Z"
+      "adicionado_em": "2026-12-28T13:26:05.000Z",
+      "ficha": {
+        "largura": 2400,
+        "altura": 1820,
+        "titulo": "Refeição em família",
+        "autor": "Família Le Nain e Mestre dos Jogos",
+        "ano": "c. 1645-1655",
+        "ideias": [
+          "família",
+          "pobreza",
+          "infância"
+        ],
+        "clima": [
+          "austero",
+          "sereno"
+        ],
+        "foco": "0.5,0.4"
+      }
+    },
+    {
+      "id": "imagens_3c63ca3eb549",
+      "hash_sha1": "3c63ca3eb549",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/adam_smith_3c63ca3eb549.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:AdamSmith.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "adam_smith",
+        "adam",
+        "smith",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:11.000Z",
+      "ficha": {
+        "largura": 1340,
+        "altura": 2000,
+        "titulo": "Retrato de Adam Smith",
+        "ideias": [
+          "comércio",
+          "riqueza",
+          "razão"
+        ],
+        "clima": [
+          "austero",
+          "sereno"
+        ],
+        "foco": "0.68,0.28"
+      }
+    },
+    {
+      "id": "imagens_94a664295125",
+      "hash_sha1": "94a664295125",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/agostinho_94a664295125.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Saint_Augustine_by_Philippe_de_Champaigne.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "agostinho",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:12.000Z",
+      "ficha": {
+        "largura": 1567,
+        "altura": 2000,
+        "titulo": "Santo Agostinho",
+        "autor": "Philippe de Champaigne",
+        "ano": "c. 1645-1650",
+        "ideias": [
+          "fé",
+          "verdade",
+          "sabedoria",
+          "escrita"
+        ],
+        "clima": [
+          "solene",
+          "contemplativo"
+        ],
+        "foco": "0.55,0.3"
+      }
+    },
+    {
+      "id": "imagens_aaea5763a082",
+      "hash_sha1": "aaea5763a082",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/anatomia_vesalio_aaea5763a082.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Vesalius_Fabrica_fronticepiece.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "anatomia_vesalio",
+        "anatomia",
+        "vesalio",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:12.000Z",
+      "ficha": {
+        "largura": 1410,
+        "altura": 2000,
+        "titulo": "Frontispício da Fabrica de Vesálio",
+        "ano": "1543",
+        "ideias": [
+          "ciência",
+          "ensino",
+          "multidão",
+          "conhecimento"
+        ],
+        "clima": [
+          "austero",
+          "solene"
+        ],
+        "foco": "0.5,0.62"
+      }
+    },
+    {
+      "id": "imagens_5f0651297797",
+      "hash_sha1": "5f0651297797",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/artes_liberais_5f0651297797.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Hortus_Deliciarum,_Die_Philosophie_mit_den_sieben_freien_K%C3%BCnsten.JPG",
+      "licenca": "Public domain",
+      "tags": [
+        "artes_liberais",
+        "artes",
+        "liberais",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:13.000Z",
+      "ficha": {
+        "largura": 1608,
+        "altura": 2000,
+        "titulo": "A filosofia e as sete artes liberais",
+        "autor": "Herrad de Landsberg",
+        "ano": "c. 1180",
+        "ideias": [
+          "conhecimento",
+          "sabedoria",
+          "ensino"
+        ],
+        "clima": [
+          "solene",
+          "sereno"
+        ],
+        "foco": "0.5,0.4"
+      }
+    },
+    {
+      "id": "imagens_006e85bf64e8",
+      "hash_sha1": "006e85bf64e8",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/atlas_celeste_006e85bf64e8.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Cellarius_Harmonia_macrocosica_1708_title.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "atlas_celeste",
+        "atlas",
+        "celeste",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:13.000Z",
+      "ficha": {
+        "largura": 747,
+        "altura": 1200,
+        "titulo": "Frontispício da Harmonia Macrocosmica",
+        "autor": "Andreas Cellarius",
+        "ano": "1708",
+        "ideias": [
+          "ciência",
+          "conhecimento",
+          "descoberta"
+        ],
+        "clima": [
+          "grandioso",
+          "solene"
+        ],
+        "foco": "0.48,0.62"
+      }
+    },
+    {
+      "id": "imagens_84606130cbe3",
+      "hash_sha1": "84606130cbe3",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/balsa_da_medusa_84606130cbe3.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:JEAN_LOUIS_TH%C3%89ODORE_G%C3%89RICAULT_-_La_Balsa_de_la_Medusa_(Museo_del_Louvre,_1818-19).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "balsa_da_medusa",
+        "balsa",
+        "medusa",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:13.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1311,
+        "titulo": "A balsa da Medusa",
+        "autor": "Théodore Géricault",
+        "ano": "1819",
+        "ideias": [
+          "sofrimento",
+          "morte",
+          "esperança",
+          "desigualdade"
+        ],
+        "clima": [
+          "dramático",
+          "grandioso"
+        ],
+        "foco": "0.6,0.35"
+      }
+    },
+    {
+      "id": "imagens_81db45fb1893",
+      "hash_sha1": "81db45fb1893",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/calunia_de_apeles_81db45fb1893.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Sandro_Botticelli_La_calumnia_de_Apeles.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "calunia_de_apeles",
+        "calunia",
+        "apeles",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:13.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1286,
+        "titulo": "A calúnia de Apeles",
+        "autor": "Sandro Botticelli",
+        "ano": "c. 1496-1497",
+        "ideias": [
+          "mentira",
+          "injustiça",
+          "verdade",
+          "justiça"
+        ],
+        "clima": [
+          "dramático",
+          "solene"
+        ],
+        "foco": "0.45,0.6"
+      }
+    },
+    {
+      "id": "imagens_981da2dc1345",
+      "hash_sha1": "981da2dc1345",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/caminhante_981da2dc1345.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Friedrich,_Caspar_David_-_Wanderer_%C3%BCber_dem_Nebelmeer.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "caminhante",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:14.000Z",
+      "ficha": {
+        "largura": 1570,
+        "altura": 2000,
+        "titulo": "Caminhante sobre o mar de névoa",
+        "autor": "Caspar David Friedrich",
+        "ano": "1817",
+        "ideias": [
+          "solidão",
+          "dúvida",
+          "reflexão",
+          "descoberta"
+        ],
+        "clima": [
+          "contemplativo",
+          "grandioso"
+        ],
+        "foco": "0.5,0.4"
+      }
+    },
+    {
+      "id": "imagens_431048a0b5f1",
+      "hash_sha1": "431048a0b5f1",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/cegos_guiando_cegos_431048a0b5f1.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Bruegel,_Pieter_(I)_-_Blind_leading_the_blind_Google_Art_Project.jpeg",
+      "licenca": "Public domain",
+      "tags": [
+        "cegos_guiando_cegos",
+        "cegos",
+        "guiando",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:14.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1079,
+        "titulo": "A parábola dos cegos",
+        "autor": "Pieter Bruegel, o Velho",
+        "ano": "1568",
+        "ideias": [
+          "ilusão",
+          "queda",
+          "multidão",
+          "fé"
+        ],
+        "clima": [
+          "sombrio",
+          "austero"
+        ],
+        "foco": "0.6,0.5"
+      }
+    },
+    {
+      "id": "imagens_134e10154653",
+      "hash_sha1": "134e10154653",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/clemente_de_alexandria_134e10154653.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Clement_alexandrin.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "clemente_de_alexandria",
+        "clemente",
+        "alexandria",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:14.000Z",
+      "ficha": {
+        "largura": 1638,
+        "altura": 2000,
+        "titulo": "Retrato de Clemente de Alexandria",
+        "autor": "André Thevet",
+        "ano": "1584",
+        "ideias": [
+          "fé",
+          "sabedoria",
+          "ensino"
+        ],
+        "clima": [
+          "austero",
+          "solene"
+        ],
+        "foco": "0.48,0.22"
+      }
+    },
+    {
+      "id": "imagens_40fff2ca474b",
+      "hash_sha1": "40fff2ca474b",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/coalbrookdale_40fff2ca474b.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Philipp_Jakob_Loutherbourg_d._J._002.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "coalbrookdale",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:14.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1227,
+        "titulo": "Coalbrookdale à noite",
+        "autor": "Philippe-Jacques de Loutherbourg",
+        "ano": "1801",
+        "ideias": [
+          "indústria",
+          "progresso",
+          "trabalho"
+        ],
+        "clima": [
+          "dramático",
+          "sombrio"
+        ],
+        "foco": "0.53,0.48"
+      }
+    },
+    {
+      "id": "imagens_15c7d55e4ed7",
+      "hash_sha1": "15c7d55e4ed7",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/copernico_15c7d55e4ed7.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Nikolaus_Kopernikus_MOT.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "copernico",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:15.000Z",
+      "ficha": {
+        "largura": 1601,
+        "altura": 2000,
+        "titulo": "Retrato de Nicolau Copérnico",
+        "ano": "c. 1580",
+        "ideias": [
+          "ciência",
+          "descoberta",
+          "dúvida"
+        ],
+        "clima": [
+          "sereno",
+          "austero"
+        ],
+        "foco": "0.45,0.38"
+      }
+    },
+    {
+      "id": "imagens_a6a081c9bf5e",
+      "hash_sha1": "a6a081c9bf5e",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/coroacao_de_napoleao_a6a081c9bf5e.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Le_Sacre_de_Napol%C3%A9on_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3699_;_MR_1437.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "coroacao_de_napoleao",
+        "coroacao",
+        "napoleao",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:15.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1194,
+        "titulo": "A coroação de Napoleão",
+        "autor": "Jacques-Louis David",
+        "ano": "1807",
+        "ideias": [
+          "poder",
+          "império",
+          "vaidade",
+          "multidão"
+        ],
+        "clima": [
+          "grandioso",
+          "solene"
+        ],
+        "foco": "0.52,0.72"
+      }
+    },
+    {
+      "id": "imagens_6f178c334026",
+      "hash_sha1": "6f178c334026",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/criacao_de_adao_6f178c334026.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:The_Creation_of_Adam_perspective_fix.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "criacao_de_adao",
+        "criacao",
+        "adao",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:15.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 894,
+        "titulo": "A criação de Adão",
+        "autor": "Michelangelo",
+        "ano": "c. 1511",
+        "ideias": [
+          "criação",
+          "religião",
+          "fé"
+        ],
+        "clima": [
+          "grandioso",
+          "solene"
+        ],
+        "foco": "0.47,0.42"
+      }
+    },
+    {
+      "id": "imagens_7ce41ccba720",
+      "hash_sha1": "7ce41ccba720",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/darwin_7ce41ccba720.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_portrait.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "darwin",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:15.000Z",
+      "ficha": {
+        "largura": 630,
+        "altura": 885,
+        "titulo": "Retrato de Charles Darwin",
+        "autor": "Herbert Rose Barraud",
+        "ano": "1881",
+        "ideias": [
+          "ciência",
+          "descoberta",
+          "natureza",
+          "tempo"
+        ],
+        "clima": [
+          "austero",
+          "contemplativo"
+        ],
+        "foco": "0.5,0.32"
+      }
+    },
+    {
+      "id": "imagens_5d242b320024",
+      "hash_sha1": "5d242b320024",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/deodoro_5d242b320024.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Deodoro_da_Fonseca_sak.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "deodoro",
+        "retrato",
+        "brasil"
+      ],
+      "adicionado_em": "2026-12-28T15:24:15.000Z",
+      "ficha": {
+        "largura": 300,
+        "altura": 400,
+        "titulo": "Retrato de Deodoro da Fonseca",
+        "autor": "Bror Kronstrand",
+        "ano": "c. 1889",
+        "ideias": [
+          "poder",
+          "política"
+        ],
+        "clima": [
+          "solene",
+          "austero"
+        ],
+        "foco": "0.38,0.3"
+      }
+    },
+    {
+      "id": "imagens_00e99cab00b8",
+      "hash_sha1": "00e99cab00b8",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/descartes_00e99cab00b8.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "descartes",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:15.000Z",
+      "ficha": {
+        "largura": 817,
+        "altura": 1000,
+        "titulo": "Retrato de René Descartes",
+        "autor": "Segundo Frans Hals",
+        "ano": "1649",
+        "ideias": [
+          "dúvida",
+          "razão",
+          "verdade"
+        ],
+        "clima": [
+          "austero",
+          "sereno"
+        ],
+        "foco": "0.5,0.3"
+      }
+    },
+    {
+      "id": "imagens_af3a6e159cbf",
+      "hash_sha1": "af3a6e159cbf",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/dom_pedro_ii_af3a6e159cbf.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Pedro_II_circa_1887b_transparent.png",
+      "licenca": "Public domain",
+      "tags": [
+        "dom_pedro_ii",
+        "dom",
+        "pedro",
+        "retrato",
+        "brasil"
+      ],
+      "adicionado_em": "2026-12-28T15:24:15.000Z",
+      "ficha": {
+        "largura": 578,
+        "altura": 769,
+        "titulo": "Retrato de Dom Pedro II",
+        "autor": "Alphonse Liébert",
+        "ano": "c. 1885",
+        "ideias": [
+          "poder",
+          "império",
+          "tempo"
+        ],
+        "clima": [
+          "solene",
+          "melancólico"
+        ],
+        "foco": "0.56,0.34"
+      }
+    },
+    {
+      "id": "imagens_eec60e7da977",
+      "hash_sha1": "eec60e7da977",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/dostoievski_eec60e7da977.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Vasily_Perov_-_%D0%9F%D0%BE%D1%80%D1%82%D1%80%D0%B5%D1%82_%D0%A4.%D0%9C.%D0%94%D0%BE%D1%81%D1%82%D0%BE%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "dostoievski",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:16.000Z",
+      "ficha": {
+        "largura": 1600,
+        "altura": 2000,
+        "titulo": "Retrato de Fiódor Dostoiévski",
+        "autor": "Vasily Perov",
+        "ano": "1872",
+        "ideias": [
+          "angústia",
+          "reflexão",
+          "escrita",
+          "sofrimento"
+        ],
+        "clima": [
+          "sombrio",
+          "contemplativo"
+        ],
+        "foco": "0.51,0.35"
+      }
+    },
+    {
+      "id": "imagens_e290a7dc77bc",
+      "hash_sha1": "e290a7dc77bc",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/encyclopedie_e290a7dc77bc.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Encyclopedie_de_D%27Alembert_et_Diderot_-_Premiere_Page_-_ENC_1-NA5.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "encyclopedie",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:16.000Z",
+      "ficha": {
+        "largura": 1224,
+        "altura": 2000,
+        "titulo": "Página de rosto da Enciclopédia",
+        "ano": "1751",
+        "ideias": [
+          "conhecimento",
+          "razão",
+          "livro",
+          "progresso"
+        ],
+        "clima": [
+          "austero",
+          "solene"
+        ],
+        "foco": "0.5,0.3"
+      }
+    },
+    {
+      "id": "imagens_935d9991210b",
+      "hash_sha1": "935d9991210b",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/epicuro_935d9991210b.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Epicurus_Massimo_Inv197306.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "epicuro",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:16.000Z",
+      "ficha": {
+        "largura": 1411,
+        "altura": 2000,
+        "titulo": "Busto de Epicuro",
+        "ano": "século I",
+        "ideias": [
+          "desejo",
+          "sabedoria",
+          "razão"
+        ],
+        "clima": [
+          "sereno",
+          "austero"
+        ],
+        "foco": "0.52,0.4"
+      }
+    },
+    {
+      "id": "imagens_d60c59e2aaff",
+      "hash_sha1": "d60c59e2aaff",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/erasmo_d60c59e2aaff.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Holbein-erasmus.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "erasmo",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:17.000Z",
+      "ficha": {
+        "largura": 1413,
+        "altura": 2000,
+        "titulo": "Retrato de Erasmo de Roterdã",
+        "autor": "Hans Holbein, o Jovem",
+        "ano": "1523",
+        "ideias": [
+          "sabedoria",
+          "livro",
+          "estudo",
+          "razão"
+        ],
+        "clima": [
+          "sereno",
+          "austero"
+        ],
+        "foco": "0.46,0.28"
+      }
+    },
+    {
+      "id": "imagens_08db608d8918",
+      "hash_sha1": "08db608d8918",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/filho_prodigo_08db608d8918.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Rembrandt_Harmensz_van_Rijn_-_Return_of_the_Prodigal_Son_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "filho_prodigo",
+        "filho",
+        "prodigo",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:17.000Z",
+      "ficha": {
+        "largura": 1533,
+        "altura": 2000,
+        "titulo": "O retorno do filho pródigo",
+        "autor": "Rembrandt",
+        "ano": "c. 1668",
+        "ideias": [
+          "perdão",
+          "família",
+          "amor"
+        ],
+        "clima": [
+          "solene",
+          "contemplativo"
+        ],
+        "foco": "0.3,0.5"
+      }
+    },
+    {
+      "id": "imagens_c5961945ee14",
+      "hash_sha1": "c5961945ee14",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/filosofo_em_meditacao_c5961945ee14.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_The_Philosopher_in_Meditation_(cleaned).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "filosofo_em_meditacao",
+        "filosofo",
+        "meditacao",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:17.000Z",
+      "ficha": {
+        "largura": 1013,
+        "altura": 841,
+        "titulo": "Filósofo em meditação",
+        "autor": "Rembrandt",
+        "ano": "1632",
+        "ideias": [
+          "reflexão",
+          "solidão",
+          "tempo",
+          "sabedoria"
+        ],
+        "clima": [
+          "contemplativo",
+          "sereno"
+        ],
+        "foco": "0.33,0.52"
+      }
+    },
+    {
+      "id": "imagens_348e86fa05bb",
+      "hash_sha1": "348e86fa05bb",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/freud_348e86fa05bb.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "freud",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:18.000Z",
+      "ficha": {
+        "largura": 1471,
+        "altura": 2000,
+        "titulo": "Retrato de Sigmund Freud",
+        "autor": "Max Halberstadt",
+        "ano": "c. 1921",
+        "ideias": [
+          "desejo",
+          "sonho",
+          "loucura",
+          "angústia"
+        ],
+        "clima": [
+          "austero",
+          "contemplativo"
+        ],
+        "foco": "0.48,0.18"
+      }
+    },
+    {
+      "id": "imagens_17635d3fb7a9",
+      "hash_sha1": "17635d3fb7a9",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/galileu_17635d3fb7a9.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Galileo.arp.300pix.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "galileu",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:18.000Z",
+      "ficha": {
+        "largura": 1180,
+        "altura": 1448,
+        "titulo": "Retrato de Galileu Galilei",
+        "autor": "Justus Sustermans",
+        "ano": "c. 1640",
+        "ideias": [
+          "ciência",
+          "dúvida",
+          "verdade",
+          "descoberta"
+        ],
+        "clima": [
+          "austero",
+          "contemplativo"
+        ],
+        "foco": "0.47,0.35"
+      }
+    },
+    {
+      "id": "imagens_730849cc661c",
+      "hash_sha1": "730849cc661c",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/geografo_730849cc661c.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Geographer_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "geografo",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:18.000Z",
+      "ficha": {
+        "largura": 1784,
+        "altura": 2000,
+        "titulo": "O geógrafo",
+        "autor": "Johannes Vermeer",
+        "ano": "1668",
+        "ideias": [
+          "descoberta",
+          "estudo",
+          "viagem",
+          "conhecimento"
+        ],
+        "clima": [
+          "contemplativo",
+          "sereno"
+        ],
+        "foco": "0.48,0.4"
+      }
+    },
+    {
+      "id": "imagens_071108837458",
+      "hash_sha1": "071108837458",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/getulio_vargas_071108837458.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Getulio_Vargas_(1930).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "getulio_vargas",
+        "getulio",
+        "vargas",
+        "retrato",
+        "brasil"
+      ],
+      "adicionado_em": "2026-12-28T15:24:18.000Z",
+      "ficha": {
+        "largura": 1046,
+        "altura": 1574,
+        "titulo": "Retrato de Getúlio Vargas",
+        "ano": "c. 1930",
+        "ideias": [
+          "poder",
+          "política"
+        ],
+        "clima": [
+          "austero",
+          "solene"
+        ],
+        "foco": "0.48,0.28"
+      }
+    },
+    {
+      "id": "imagens_8ef0e5b3bd3a",
+      "hash_sha1": "8ef0e5b3bd3a",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/gin_lane_8ef0e5b3bd3a.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Beer-street-and-Gin-lane.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "gin_lane",
+        "gin",
+        "lane",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:19.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1145,
+        "titulo": "Rua da Cerveja e Beco do Gim",
+        "autor": "William Hogarth",
+        "ano": "1751",
+        "ideias": [
+          "vício",
+          "pobreza",
+          "cidade",
+          "desigualdade"
+        ],
+        "clima": [
+          "sombrio",
+          "tenso"
+        ],
+        "foco": "0.75,0.55"
+      }
+    },
+    {
+      "id": "imagens_b9a8515ea739",
+      "hash_sha1": "b9a8515ea739",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/grande_onda_b9a8515ea739.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Katsushika_Hokusai_-_The_Great_Wave_off_the_Coast_of_Kanagawa_LCCN2008660568.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "grande_onda",
+        "grande",
+        "onda",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:19.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1354,
+        "titulo": "A grande onda de Kanagawa",
+        "autor": "Katsushika Hokusai",
+        "ano": "1826",
+        "ideias": [
+          "natureza",
+          "viagem",
+          "esforço"
+        ],
+        "clima": [
+          "dramático",
+          "grandioso"
+        ],
+        "foco": "0.28,0.33"
+      }
+    },
+    {
+      "id": "imagens_e9fd4e7c44bb",
+      "hash_sha1": "e9fd4e7c44bb",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/grito_e9fd4e7c44bb.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Edvard_Munch,_1893,_The_Scream,_oil,_tempera_and_pastel_on_cardboard,_91_x_73_cm,_National_Gallery_of_Norway.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "grito",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:19.000Z",
+      "ficha": {
+        "largura": 1611,
+        "altura": 2000,
+        "titulo": "O grito",
+        "autor": "Edvard Munch",
+        "ano": "1893",
+        "ideias": [
+          "angústia",
+          "loucura",
+          "solidão"
+        ],
+        "clima": [
+          "tenso",
+          "sombrio"
+        ],
+        "foco": "0.5,0.65"
+      }
+    },
+    {
+      "id": "imagens_bbecefb79dca",
+      "hash_sha1": "bbecefb79dca",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/hegel_bbecefb79dca.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Jakob_Schlesinger_-_Hegel_1831.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "hegel",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:20.000Z",
+      "ficha": {
+        "largura": 1587,
+        "altura": 2000,
+        "titulo": "Retrato de Hegel",
+        "autor": "Jakob Schlesinger",
+        "ano": "1831",
+        "ideias": [
+          "razão",
+          "reflexão",
+          "conhecimento"
+        ],
+        "clima": [
+          "austero",
+          "contemplativo"
+        ],
+        "foco": "0.46,0.44"
+      }
+    },
+    {
+      "id": "imagens_12dc82eeadcc",
+      "hash_sha1": "12dc82eeadcc",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/hobbes_12dc82eeadcc.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Thomas_Hobbes_(portrait).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "hobbes",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:20.000Z",
+      "ficha": {
+        "largura": 1109,
+        "altura": 1169,
+        "titulo": "Retrato de Thomas Hobbes",
+        "autor": "Segundo John Michael Wright",
+        "ideias": [
+          "poder",
+          "lei",
+          "política"
+        ],
+        "clima": [
+          "austero",
+          "sombrio"
+        ],
+        "foco": "0.52,0.4"
+      }
+    },
+    {
+      "id": "imagens_af34ab2eba2d",
+      "hash_sha1": "af34ab2eba2d",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/homem_vitruviano_af34ab2eba2d.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Da_Vinci_Vitruve_Luc_Viatour.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "homem_vitruviano",
+        "homem",
+        "vitruviano",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:20.000Z",
+      "ficha": {
+        "largura": 1471,
+        "altura": 2000,
+        "titulo": "Homem vitruviano",
+        "autor": "Leonardo da Vinci",
+        "ano": "c. 1492",
+        "ideias": [
+          "razão",
+          "ciência",
+          "arte",
+          "identidade"
+        ],
+        "clima": [
+          "sereno",
+          "contemplativo"
+        ],
+        "foco": "0.48,0.36"
+      }
+    },
+    {
+      "id": "imagens_94e13d3c6339",
+      "hash_sha1": "94e13d3c6339",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/horacios_94e13d3c6339.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Le_Serment_des_Horaces_-_Jacques-Louis_David_-_Mus%C3%A9e_du_Louvre_Peintures_INV_3692_;_MR_1432.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "horacios",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:20.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1489,
+        "titulo": "O juramento dos Horácios",
+        "autor": "Jacques-Louis David",
+        "ano": "1784-1785",
+        "ideias": [
+          "guerra",
+          "política",
+          "família",
+          "lei"
+        ],
+        "clima": [
+          "solene",
+          "dramático"
+        ],
+        "foco": "0.45,0.4"
+      }
+    },
+    {
+      "id": "imagens_30e7a4bf68b4",
+      "hash_sha1": "30e7a4bf68b4",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/hume_30e7a4bf68b4.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:David_Hume_Ramsay.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "hume",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:21.000Z",
+      "ficha": {
+        "largura": 1652,
+        "altura": 2000,
+        "titulo": "Retrato de David Hume",
+        "autor": "Allan Ramsay",
+        "ano": "1766",
+        "ideias": [
+          "dúvida",
+          "razão"
+        ],
+        "clima": [
+          "sereno",
+          "austero"
+        ],
+        "foco": "0.5,0.28"
+      }
+    },
+    {
+      "id": "imagens_9e2e5584eea5",
+      "hash_sha1": "9e2e5584eea5",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/icaro_9e2e5584eea5.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Landscape_with_the_Fall_of_Icarus_-_Brussels,_Royal_Museums_of_Fine_Arts_of_Belgium_-_Google_Arts_%26_Culture.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "icaro",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:21.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1252,
+        "titulo": "Paisagem com a queda de Ícaro",
+        "autor": "Segundo Pieter Bruegel, o Velho",
+        "ano": "1582-1625",
+        "ideias": [
+          "queda",
+          "trabalho",
+          "vaidade",
+          "natureza"
+        ],
+        "clima": [
+          "sereno",
+          "contemplativo"
+        ],
+        "foco": "0.4,0.68"
+      }
+    },
+    {
+      "id": "imagens_5b462744ca31",
+      "hash_sha1": "5b462744ca31",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/ilha_dos_mortos_5b462744ca31.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Die_Toteninsel_III_(Alte_Nationalgalerie,_Berlin).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "ilha_dos_mortos",
+        "ilha",
+        "dos",
+        "mortos",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:21.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1023,
+        "titulo": "A ilha dos mortos",
+        "autor": "Arnold Böcklin",
+        "ano": "1883",
+        "ideias": [
+          "morte",
+          "viagem",
+          "solidão",
+          "espera"
+        ],
+        "clima": [
+          "sombrio",
+          "misterioso"
+        ],
+        "foco": "0.45,0.6"
+      }
+    },
+    {
+      "id": "imagens_5fd2a91fa2a0",
+      "hash_sha1": "5fd2a91fa2a0",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/ilusionista_bosch_5fd2a91fa2a0.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch_051.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "ilusionista_bosch",
+        "ilusionista",
+        "bosch",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:21.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1596,
+        "titulo": "O ilusionista",
+        "autor": "Hieronymus Bosch e oficina",
+        "ano": "1496-1520",
+        "ideias": [
+          "ilusão",
+          "mentira",
+          "jogo",
+          "multidão"
+        ],
+        "clima": [
+          "misterioso",
+          "tenso"
+        ],
+        "foco": "0.45,0.48"
+      }
+    },
+    {
+      "id": "imagens_731d51ae6756",
+      "hash_sha1": "731d51ae6756",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/independencia_ou_morte_731d51ae6756.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Pedro_Am%C3%A9rico_-_Independ%C3%AAncia_ou_Morte_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "independencia_ou_morte",
+        "independencia",
+        "morte",
+        "obra",
+        "brasil"
+      ],
+      "adicionado_em": "2026-12-28T15:24:22.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1027,
+        "titulo": "Independência ou morte",
+        "autor": "Pedro Américo",
+        "ano": "1888",
+        "ideias": [
+          "liberdade",
+          "política",
+          "poder",
+          "revolução"
+        ],
+        "clima": [
+          "grandioso",
+          "solene"
+        ],
+        "foco": "0.5,0.52"
+      }
+    },
+    {
+      "id": "imagens_a2c48ea37134",
+      "hash_sha1": "a2c48ea37134",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/isidoro_de_sevilha_a2c48ea37134.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Isidore_de_S%C3%A9ville.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "isidoro_de_sevilha",
+        "isidoro",
+        "sevilha",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:22.000Z",
+      "ficha": {
+        "largura": 942,
+        "altura": 1606,
+        "titulo": "Santo Isidoro de Sevilha",
+        "autor": "Mestre do Códice 167",
+        "ano": "2ª metade do século X",
+        "ideias": [
+          "conhecimento",
+          "escrita",
+          "religião"
+        ],
+        "clima": [
+          "solene",
+          "austero"
+        ],
+        "foco": "0.55,0.23"
+      }
+    },
+    {
+      "id": "imagens_2ea368b621f4",
+      "hash_sha1": "2ea368b621f4",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/jardim_das_delicias_2ea368b621f4.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:The_Garden_of_Earthly_Delights_by_Bosch_High_Resolution_2.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "jardim_das_delicias",
+        "jardim",
+        "das",
+        "delicias",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:22.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1083,
+        "titulo": "O jardim das delícias terrenas",
+        "autor": "Hieronymus Bosch",
+        "ano": "1490-1500",
+        "ideias": [
+          "desejo",
+          "pecado",
+          "castigo",
+          "ilusão"
+        ],
+        "clima": [
+          "misterioso",
+          "grandioso"
+        ],
+        "foco": "0.5,0.55"
+      }
+    },
+    {
+      "id": "imagens_40ba94fbb0c5",
+      "hash_sha1": "40ba94fbb0c5",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/jeronimo_40ba94fbb0c5.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Saint_Jerome_in_His_Study,_1514,_NGA_6642.jpg",
+      "licenca": "CC0",
+      "tags": [
+        "jeronimo",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:22.000Z",
+      "ficha": {
+        "largura": 1531,
+        "altura": 2000,
+        "titulo": "São Jerônimo no seu estúdio",
+        "autor": "Albrecht Dürer",
+        "ano": "1514",
+        "ideias": [
+          "estudo",
+          "solidão",
+          "escrita",
+          "tempo"
+        ],
+        "clima": [
+          "sereno",
+          "contemplativo"
+        ],
+        "foco": "0.64,0.55"
+      }
+    },
+    {
+      "id": "imagens_a1fe2488f971",
+      "hash_sha1": "a1fe2488f971",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/kant_a1fe2488f971.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_2.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "kant",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:23.000Z",
+      "ficha": {
+        "largura": 940,
+        "altura": 1640,
+        "titulo": "Retrato de Immanuel Kant",
+        "autor": "Becker",
+        "ano": "1768",
+        "ideias": [
+          "razão",
+          "dúvida",
+          "conhecimento",
+          "lei"
+        ],
+        "clima": [
+          "austero",
+          "sereno"
+        ],
+        "foco": "0.46,0.25"
+      }
+    },
+    {
+      "id": "imagens_12c8bc95a25f",
+      "hash_sha1": "12c8bc95a25f",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/kierkegaard_12c8bc95a25f.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:S%C3%B8ren_Kierkegaard_(1813-1855)_-_(cropped).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "kierkegaard",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:23.000Z",
+      "ficha": {
+        "largura": 564,
+        "altura": 796,
+        "titulo": "Retrato de Søren Kierkegaard",
+        "autor": "Niels Christian Kierkegaard",
+        "ano": "c. 1840",
+        "ideias": [
+          "angústia",
+          "fé",
+          "dúvida",
+          "identidade"
+        ],
+        "clima": [
+          "melancólico",
+          "contemplativo"
+        ],
+        "foco": "0.5,0.4"
+      }
+    },
+    {
+      "id": "imagens_09a7bfdb94ba",
+      "hash_sha1": "09a7bfdb94ba",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/leviata_09a7bfdb94ba.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Leviathan_frontispiece_cropped_British_Library.jpg",
+      "licenca": "CC0",
+      "tags": [
+        "leviata",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:23.000Z",
+      "ficha": {
+        "largura": 1254,
+        "altura": 2000,
+        "titulo": "Frontispício do Leviatã",
+        "autor": "Abraham Bosse",
+        "ano": "1651",
+        "ideias": [
+          "poder",
+          "política",
+          "lei",
+          "multidão"
+        ],
+        "clima": [
+          "grandioso",
+          "austero"
+        ],
+        "foco": "0.5,0.14"
+      }
+    },
+    {
+      "id": "imagens_9750abfcc30e",
+      "hash_sha1": "9750abfcc30e",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/liberdade_guiando_9750abfcc30e.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:La_Libert%C3%A9_guidant_le_peuple_-_Eug%C3%A8ne_Delacroix_-_Mus%C3%A9e_du_Louvre_Peintures_RF_129_-_apr%C3%A8s_restauration_2024.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "liberdade_guiando",
+        "liberdade",
+        "guiando",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:23.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1536,
+        "titulo": "A liberdade guiando o povo",
+        "autor": "Eugène Delacroix",
+        "ano": "1830",
+        "ideias": [
+          "revolução",
+          "liberdade",
+          "violência",
+          "multidão"
+        ],
+        "clima": [
+          "dramático",
+          "grandioso"
+        ],
+        "foco": "0.52,0.28"
+      }
+    },
+    {
+      "id": "imagens_2ba411a43c85",
+      "hash_sha1": "2ba411a43c85",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/locke_2ba411a43c85.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:JohnLocke.png",
+      "licenca": "Public domain",
+      "tags": [
+        "locke",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:23.000Z",
+      "ficha": {
+        "largura": 984,
+        "altura": 1138,
+        "titulo": "Retrato de John Locke",
+        "autor": "Godfrey Kneller",
+        "ano": "1697",
+        "ideias": [
+          "liberdade",
+          "razão",
+          "lei"
+        ],
+        "clima": [
+          "austero",
+          "sereno"
+        ],
+        "foco": "0.5,0.3"
+      }
+    },
+    {
+      "id": "imagens_842bf52e5320",
+      "hash_sha1": "842bf52e5320",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/machado_de_assis_842bf52e5320.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Machado_de_Assis_aos_57_anos.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "machado_de_assis",
+        "machado",
+        "assis",
+        "retrato",
+        "brasil"
+      ],
+      "adicionado_em": "2026-12-28T15:24:24.000Z",
+      "ficha": {
+        "largura": 1263,
+        "altura": 1852,
+        "titulo": "Retrato de Machado de Assis",
+        "ano": "c. 1896",
+        "ideias": [
+          "escrita",
+          "livro",
+          "identidade"
+        ],
+        "clima": [
+          "austero",
+          "sereno"
+        ],
+        "foco": "0.5,0.3"
+      }
+    },
+    {
+      "id": "imagens_d7fa286d64e7",
+      "hash_sha1": "d7fa286d64e7",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/mapa_cantino_d7fa286d64e7.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:CantinoPlanisphere.png",
+      "licenca": "Public domain",
+      "tags": [
+        "mapa_cantino",
+        "mapa",
+        "cantino",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:24.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 901,
+        "titulo": "Planisfério de Cantino",
+        "ano": "1502",
+        "ideias": [
+          "viagem",
+          "descoberta",
+          "império",
+          "comércio"
+        ],
+        "clima": [
+          "austero"
+        ],
+        "foco": "0.48,0.4"
+      }
+    },
+    {
+      "id": "imagens_f34e0edf36db",
+      "hash_sha1": "f34e0edf36db",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/mapa_waldseemuller_f34e0edf36db.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Waldseemuller_map_2.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "mapa_waldseemuller",
+        "mapa",
+        "waldseemuller",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:24.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1063,
+        "titulo": "Mapa de Waldseemüller",
+        "autor": "Martin Waldseemüller",
+        "ano": "1507",
+        "ideias": [
+          "viagem",
+          "descoberta",
+          "conhecimento"
+        ],
+        "clima": [
+          "austero"
+        ],
+        "foco": "0.4,0.5"
+      }
+    },
+    {
+      "id": "imagens_978923c93aad",
+      "hash_sha1": "978923c93aad",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/maquiavel_978923c93aad.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Portrait_of_Niccol%C3%B2_Machiavelli_by_Santi_di_Tito.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "maquiavel",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:24.000Z",
+      "ficha": {
+        "largura": 1244,
+        "altura": 1600,
+        "titulo": "Retrato de Nicolau Maquiavel",
+        "autor": "Santi di Tito",
+        "ano": "1550-1600",
+        "ideias": [
+          "poder",
+          "política",
+          "mentira"
+        ],
+        "clima": [
+          "misterioso",
+          "austero"
+        ],
+        "foco": "0.49,0.19"
+      }
+    },
+    {
+      "id": "imagens_6880e46b3c4f",
+      "hash_sha1": "6880e46b3c4f",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/marx_6880e46b3c4f.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Karl_Marx_001_restored.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "marx",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:24.000Z",
+      "ficha": {
+        "largura": 1395,
+        "altura": 2000,
+        "titulo": "Retrato de Karl Marx",
+        "autor": "John Jabez Edwin Mayall",
+        "ano": "antes de 1875",
+        "ideias": [
+          "desigualdade",
+          "trabalho",
+          "revolução"
+        ],
+        "clima": [
+          "austero",
+          "solene"
+        ],
+        "foco": "0.5,0.29"
+      }
+    },
+    {
+      "id": "imagens_1fb1227c819b",
+      "hash_sha1": "1fb1227c819b",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/moises_tabuas_1fb1227c819b.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Rembrandt_-_Moses_with_the_Ten_Commandments_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "moises_tabuas",
+        "moises",
+        "tabuas",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:25.000Z",
+      "ficha": {
+        "largura": 1603,
+        "altura": 2000,
+        "titulo": "Moisés quebrando as tábuas da lei",
+        "autor": "Rembrandt",
+        "ano": "1659",
+        "ideias": [
+          "lei",
+          "religião",
+          "fé",
+          "castigo"
+        ],
+        "clima": [
+          "solene",
+          "dramático"
+        ],
+        "foco": "0.45,0.45"
+      }
+    },
+    {
+      "id": "imagens_160372f9a1ae",
+      "hash_sha1": "160372f9a1ae",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/monge_a_beira_mar_160372f9a1ae.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Friedrich,_Caspar_David_-_M%C3%B6nch_am_Meer_-_Alte_Nationalgalerie_in_Berlin.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "monge_a_beira_mar",
+        "monge",
+        "beira",
+        "mar",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:25.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1234,
+        "titulo": "O monge à beira-mar",
+        "autor": "Caspar David Friedrich",
+        "ano": "1808-1810",
+        "ideias": [
+          "solidão",
+          "dúvida",
+          "angústia",
+          "natureza"
+        ],
+        "clima": [
+          "melancólico",
+          "contemplativo"
+        ],
+        "foco": "0.35,0.85"
+      }
+    },
+    {
+      "id": "imagens_d1f4ce3229e9",
+      "hash_sha1": "d1f4ce3229e9",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/montaigne_d1f4ce3229e9.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Montaigne-Dumonstier.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "montaigne",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:25.000Z",
+      "ficha": {
+        "largura": 698,
+        "altura": 900,
+        "titulo": "Retrato de Michel de Montaigne",
+        "ano": "1578",
+        "ideias": [
+          "dúvida",
+          "reflexão",
+          "escrita",
+          "identidade"
+        ],
+        "clima": [
+          "austero",
+          "sereno"
+        ],
+        "foco": "0.48,0.32"
+      }
+    },
+    {
+      "id": "imagens_02071070dc25",
+      "hash_sha1": "02071070dc25",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/napoleao_02071070dc25.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "napoleao",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:26.000Z",
+      "ficha": {
+        "largura": 1199,
+        "altura": 2000,
+        "titulo": "Napoleão no seu gabinete nas Tulherias",
+        "autor": "Jacques-Louis David",
+        "ano": "1812",
+        "ideias": [
+          "poder",
+          "império",
+          "política"
+        ],
+        "clima": [
+          "solene",
+          "austero"
+        ],
+        "foco": "0.5,0.17"
+      }
+    },
+    {
+      "id": "imagens_6ceea33e549f",
+      "hash_sha1": "6ceea33e549f",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/narciso_6ceea33e549f.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_Narciso_(1597-1599).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "narciso",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:26.000Z",
+      "ficha": {
+        "largura": 1706,
+        "altura": 2000,
+        "titulo": "Narciso",
+        "autor": "Caravaggio",
+        "ano": "1600",
+        "ideias": [
+          "vaidade",
+          "desejo",
+          "ilusão",
+          "identidade"
+        ],
+        "clima": [
+          "contemplativo",
+          "melancólico"
+        ],
+        "foco": "0.38,0.2"
+      }
+    },
+    {
+      "id": "imagens_a642c53e7701",
+      "hash_sha1": "a642c53e7701",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/newton_a642c53e7701.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "newton",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:26.000Z",
+      "ficha": {
+        "largura": 1364,
+        "altura": 1916,
+        "titulo": "Retrato de Isaac Newton",
+        "autor": "Godfrey Kneller",
+        "ano": "1689",
+        "ideias": [
+          "ciência",
+          "razão",
+          "descoberta"
+        ],
+        "clima": [
+          "austero",
+          "contemplativo"
+        ],
+        "foco": "0.52,0.32"
+      }
+    },
+    {
+      "id": "imagens_05cf31d231e4",
+      "hash_sha1": "05cf31d231e4",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/nietzsche_05cf31d231e4.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "nietzsche",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:26.000Z",
+      "ficha": {
+        "largura": 1464,
+        "altura": 1986,
+        "titulo": "Retrato de Friedrich Nietzsche",
+        "autor": "Friedrich Hermann Hartmann",
+        "ano": "c. 1875",
+        "ideias": [
+          "dúvida",
+          "verdade",
+          "sofrimento",
+          "identidade"
+        ],
+        "clima": [
+          "sombrio",
+          "austero"
+        ],
+        "foco": "0.52,0.33"
+      }
+    },
+    {
+      "id": "imagens_1ea737bb4c97",
+      "hash_sha1": "1ea737bb4c97",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/princesa_isabel_1ea737bb4c97.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Isabel_Princess_Imperial_of_Brazil_c_1887.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "princesa_isabel",
+        "princesa",
+        "isabel",
+        "retrato",
+        "brasil"
+      ],
+      "adicionado_em": "2026-12-28T15:24:27.000Z",
+      "ficha": {
+        "largura": 672,
+        "altura": 1008,
+        "titulo": "Retrato da Princesa Isabel",
+        "autor": "Joaquim José Insley Pacheco",
+        "ano": "c. 1887",
+        "ideias": [
+          "poder",
+          "império",
+          "liberdade"
+        ],
+        "clima": [
+          "solene",
+          "sereno"
+        ],
+        "foco": "0.54,0.45"
+      }
+    },
+    {
+      "id": "imagens_9efe78a680c1",
+      "hash_sha1": "9efe78a680c1",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/queda_dos_anjos_9efe78a680c1.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Fall_of_the_Rebel_Angels_-_Google_Art_Project.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "queda_dos_anjos",
+        "queda",
+        "dos",
+        "anjos",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:27.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1386,
+        "titulo": "A queda dos anjos rebeldes",
+        "autor": "Pieter Bruegel, o Velho",
+        "ano": "1562",
+        "ideias": [
+          "queda",
+          "castigo",
+          "violência",
+          "religião"
+        ],
+        "clima": [
+          "dramático",
+          "grandioso"
+        ],
+        "foco": "0.5,0.4"
+      }
+    },
+    {
+      "id": "imagens_8a490312c43f",
+      "hash_sha1": "8a490312c43f",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/rato_de_biblioteca_8a490312c43f.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Carl_Spitzweg_-_%22The_Bookworm%22.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "rato_de_biblioteca",
+        "rato",
+        "biblioteca",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:27.000Z",
+      "ficha": {
+        "largura": 1074,
+        "altura": 2000,
+        "titulo": "O rato de biblioteca",
+        "autor": "Carl Spitzweg",
+        "ano": "c. 1850",
+        "ideias": [
+          "livro",
+          "conhecimento",
+          "estudo",
+          "solidão"
+        ],
+        "clima": [
+          "sereno",
+          "contemplativo"
+        ],
+        "foco": "0.5,0.34"
+      }
+    },
+    {
+      "id": "imagens_f87001a40c0c",
+      "hash_sha1": "f87001a40c0c",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/redencao_de_cam_f87001a40c0c.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Reden%C3%A7%C3%A3o.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "redencao_de_cam",
+        "redencao",
+        "cam",
+        "obra",
+        "brasil"
+      ],
+      "adicionado_em": "2026-12-28T15:24:28.000Z",
+      "ficha": {
+        "largura": 1687,
+        "altura": 2000,
+        "titulo": "A redenção de Cam",
+        "autor": "Modesto Brocos",
+        "ano": "1895",
+        "ideias": [
+          "desigualdade",
+          "identidade",
+          "família",
+          "escravidão"
+        ],
+        "clima": [
+          "sereno",
+          "solene"
+        ],
+        "foco": "0.5,0.5"
+      }
+    },
+    {
+      "id": "imagens_341bb27a8a95",
+      "hash_sha1": "341bb27a8a95",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/respigadoras_341bb27a8a95.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Jean-Fran%C3%A7ois_Millet_-_Des_glaneuses.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "respigadoras",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:28.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1437,
+        "titulo": "As respigadoras",
+        "autor": "Jean-François Millet",
+        "ano": "1857",
+        "ideias": [
+          "trabalho",
+          "pobreza",
+          "desigualdade",
+          "esforço"
+        ],
+        "clima": [
+          "austero",
+          "sereno"
+        ],
+        "foco": "0.45,0.52"
+      }
+    },
+    {
+      "id": "imagens_f89cad638969",
+      "hash_sha1": "f89cad638969",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/rousseau_f89cad638969.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Jean-Jacques_Rousseau_(painted_portrait).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "rousseau",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:28.000Z",
+      "ficha": {
+        "largura": 1437,
+        "altura": 2000,
+        "titulo": "Retrato de Jean-Jacques Rousseau",
+        "autor": "Maurice Quentin de La Tour",
+        "ano": "século XVIII",
+        "ideias": [
+          "liberdade",
+          "desigualdade",
+          "natureza"
+        ],
+        "clima": [
+          "sereno"
+        ],
+        "foco": "0.53,0.32"
+      }
+    },
+    {
+      "id": "imagens_dbccd32528ad",
+      "hash_sha1": "dbccd32528ad",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/saturno_dbccd32528ad.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Francisco_de_Goya,_Saturno_devorando_a_su_hijo_(1819-1823).jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "saturno",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:29.000Z",
+      "ficha": {
+        "largura": 1089,
+        "altura": 2000,
+        "titulo": "Saturno devorando um filho",
+        "autor": "Francisco de Goya",
+        "ano": "1820-1823",
+        "ideias": [
+          "violência",
+          "loucura",
+          "tempo",
+          "poder"
+        ],
+        "clima": [
+          "sombrio",
+          "dramático"
+        ],
+        "foco": "0.45,0.3"
+      }
+    },
+    {
+      "id": "imagens_c2246863dd4f",
+      "hash_sha1": "c2246863dd4f",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/schopenhauer_c2246863dd4f.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Arthur_Schopenhauer_by_J_Sch%C3%A4fer,_1859b.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "schopenhauer",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:29.000Z",
+      "ficha": {
+        "largura": 1565,
+        "altura": 2000,
+        "titulo": "Retrato de Arthur Schopenhauer",
+        "autor": "Johann Schäfer",
+        "ano": "1859",
+        "ideias": [
+          "sofrimento",
+          "desejo",
+          "angústia"
+        ],
+        "clima": [
+          "sombrio",
+          "austero"
+        ],
+        "foco": "0.5,0.29"
+      }
+    },
+    {
+      "id": "imagens_d17f20bb68b3",
+      "hash_sha1": "d17f20bb68b3",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/sete_pecados_d17f20bb68b3.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Hieronymus_Bosch-_The_Seven_Deadly_Sins_and_the_Four_Last_Things.JPG",
+      "licenca": "Public domain",
+      "tags": [
+        "sete_pecados",
+        "sete",
+        "pecados",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:29.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1637,
+        "titulo": "Os sete pecados capitais",
+        "autor": "Hieronymus Bosch ou seguidor",
+        "ano": "1505-1510",
+        "ideias": [
+          "pecado",
+          "vício",
+          "castigo",
+          "religião"
+        ],
+        "clima": [
+          "austero",
+          "solene"
+        ],
+        "foco": "0.49,0.5"
+      }
+    },
+    {
+      "id": "imagens_f0bf51bf8793",
+      "hash_sha1": "f0bf51bf8793",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/shakespeare_f0bf51bf8793.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "shakespeare",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:30.000Z",
+      "ficha": {
+        "largura": 1569,
+        "altura": 2000,
+        "titulo": "Retrato de William Shakespeare",
+        "autor": "Atribuído a John Taylor",
+        "ano": "1610",
+        "ideias": [
+          "arte",
+          "escrita",
+          "identidade"
+        ],
+        "clima": [
+          "sombrio",
+          "sereno"
+        ],
+        "foco": "0.48,0.32"
+      }
+    },
+    {
+      "id": "imagens_e3feba3406b4",
+      "hash_sha1": "e3feba3406b4",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/sisifo_e3feba3406b4.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Punishment_sisyph.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "sisifo",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:30.000Z",
+      "ficha": {
+        "largura": 1762,
+        "altura": 2000,
+        "titulo": "Sísifo",
+        "autor": "Ticiano",
+        "ano": "1548-1549",
+        "ideias": [
+          "esforço",
+          "castigo",
+          "sofrimento",
+          "trabalho"
+        ],
+        "clima": [
+          "dramático",
+          "sombrio"
+        ],
+        "foco": "0.45,0.38"
+      }
+    },
+    {
+      "id": "imagens_716d945d70f1",
+      "hash_sha1": "716d945d70f1",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/spinoza_716d945d70f1.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Spinoza.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "spinoza",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:30.000Z",
+      "ficha": {
+        "largura": 1377,
+        "altura": 1600,
+        "titulo": "Retrato de Baruch Spinoza",
+        "ano": "1665",
+        "ideias": [
+          "razão",
+          "liberdade",
+          "dúvida"
+        ],
+        "clima": [
+          "sereno",
+          "austero"
+        ],
+        "foco": "0.47,0.24"
+      }
+    },
+    {
+      "id": "imagens_97c8bf4de245",
+      "hash_sha1": "97c8bf4de245",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/tales_97c8bf4de245.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Illustrerad_Verldshistoria_band_I_Ill_107.svg",
+      "licenca": "Public domain",
+      "tags": [
+        "tales",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:31.000Z",
+      "ficha": {
+        "largura": 1314,
+        "altura": 2000,
+        "titulo": "Tales de Mileto",
+        "autor": "Wilhelm Meyer",
+        "ano": "1875",
+        "ideias": [
+          "razão",
+          "conhecimento",
+          "sabedoria"
+        ],
+        "clima": [
+          "austero",
+          "sereno"
+        ],
+        "foco": "0.5,0.3"
+      }
+    },
+    {
+      "id": "imagens_fee47c628ed2",
+      "hash_sha1": "fee47c628ed2",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/tiradentes_fee47c628ed2.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Tiradentes.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "tiradentes",
+        "retrato",
+        "brasil"
+      ],
+      "adicionado_em": "2026-12-28T15:24:31.000Z",
+      "ficha": {
+        "largura": 326,
+        "altura": 400,
+        "titulo": "Retrato de Tiradentes",
+        "autor": "Alberto Delpino",
+        "ideias": [
+          "revolução",
+          "liberdade",
+          "morte",
+          "injustiça"
+        ],
+        "clima": [
+          "solene",
+          "austero"
+        ],
+        "foco": "0.45,0.28"
+      }
+    },
+    {
+      "id": "imagens_d135aff626e7",
+      "hash_sha1": "d135aff626e7",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/tolstoi_d135aff626e7.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:L.N.Tolstoy_Prokudin-Gorsky.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "tolstoi",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:32.000Z",
+      "ficha": {
+        "largura": 1445,
+        "altura": 2000,
+        "titulo": "Retrato de Liev Tolstói",
+        "autor": "Serguei Prokudin-Gorski",
+        "ano": "1908",
+        "ideias": [
+          "escrita",
+          "sabedoria",
+          "tempo",
+          "reflexão"
+        ],
+        "clima": [
+          "sereno",
+          "contemplativo"
+        ],
+        "foco": "0.55,0.35"
+      }
+    },
+    {
+      "id": "imagens_fc03e9b1d110",
+      "hash_sha1": "fc03e9b1d110",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/tomas_de_aquino_fc03e9b1d110.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:St-thomas-aquinasFXD.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "tomas_de_aquino",
+        "tomas",
+        "aquino",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:32.000Z",
+      "ficha": {
+        "largura": 1335,
+        "altura": 2000,
+        "titulo": "São Tomás de Aquino",
+        "autor": "Carlo Crivelli",
+        "ano": "1476",
+        "ideias": [
+          "fé",
+          "razão",
+          "religião",
+          "conhecimento"
+        ],
+        "clima": [
+          "solene",
+          "sereno"
+        ],
+        "foco": "0.48,0.23"
+      }
+    },
+    {
+      "id": "imagens_c6aa6acc443a",
+      "hash_sha1": "c6aa6acc443a",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/torre_de_babel_c6aa6acc443a.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_The_Tower_of_Babel_(Vienna)_-_Google_Art_Project_-_edited.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "torre_de_babel",
+        "torre",
+        "babel",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:32.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1405,
+        "titulo": "A torre de Babel",
+        "autor": "Pieter Bruegel, o Velho",
+        "ano": "1563",
+        "ideias": [
+          "vaidade",
+          "progresso",
+          "queda",
+          "trabalho"
+        ],
+        "clima": [
+          "grandioso"
+        ],
+        "foco": "0.53,0.42"
+      }
+    },
+    {
+      "id": "imagens_d902f183d459",
+      "hash_sha1": "d902f183d459",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/trapaceiros_d902f183d459.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Caravaggio_-_The_Cardsharps_(1596-97)_Kimbell_Art_Museum.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "trapaceiros",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:32.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1380,
+        "titulo": "Os trapaceiros (Kimbell)",
+        "autor": "Caravaggio",
+        "ano": "c. 1596-1597",
+        "ideias": [
+          "jogo",
+          "mentira",
+          "ganância",
+          "ilusão"
+        ],
+        "clima": [
+          "tenso"
+        ],
+        "foco": "0.45,0.35"
+      }
+    },
+    {
+      "id": "imagens_6ed3705e1054",
+      "hash_sha1": "6ed3705e1054",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/tres_de_maio_6ed3705e1054.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:El_Tres_de_Mayo,_by_Francisco_de_Goya,_from_Prado_in_Google_Earth.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "tres_de_maio",
+        "tres",
+        "maio",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:33.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1480,
+        "titulo": "O três de maio de 1808",
+        "autor": "Francisco de Goya",
+        "ano": "1814",
+        "ideias": [
+          "guerra",
+          "violência",
+          "morte",
+          "opressão"
+        ],
+        "clima": [
+          "dramático",
+          "sombrio"
+        ],
+        "foco": "0.37,0.52"
+      }
+    },
+    {
+      "id": "imagens_97bc6dd7218f",
+      "hash_sha1": "97bc6dd7218f",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/triunfo_da_morte_97bc6dd7218f.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:The_Triumph_of_Death_by_Pieter_Bruegel_the_Elder.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "triunfo_da_morte",
+        "triunfo",
+        "morte",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:33.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1370,
+        "titulo": "O triunfo da morte",
+        "autor": "Pieter Bruegel, o Velho",
+        "ano": "c. 1562",
+        "ideias": [
+          "morte",
+          "guerra",
+          "multidão"
+        ],
+        "clima": [
+          "sombrio",
+          "grandioso"
+        ],
+        "foco": "0.5,0.55"
+      }
+    },
+    {
+      "id": "imagens_0e59294902c3",
+      "hash_sha1": "0e59294902c3",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/vanitas_0e59294902c3.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:StillLifeWithASkull.jpg",
+      "licenca": "Public domain",
+      "tags": [
+        "vanitas",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:33.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1472,
+        "titulo": "Natureza-morta com caveira (vanitas)",
+        "autor": "Philippe de Champaigne",
+        "ano": "c. 1671",
+        "ideias": [
+          "morte",
+          "tempo",
+          "vaidade"
+        ],
+        "clima": [
+          "austero",
+          "contemplativo"
+        ],
+        "foco": "0.5,0.5"
+      }
+    },
+    {
+      "id": "imagens_90f3c53758ec",
+      "hash_sha1": "90f3c53758ec",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/verdade_saindo_do_poco_90f3c53758ec.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Jean_L%C3%A9on_Gerome_1896_La_V%C3%A9rit%C3%A9_sortant_du_puits.JPG",
+      "licenca": "Public domain",
+      "tags": [
+        "verdade_saindo_do_poco",
+        "verdade",
+        "saindo",
+        "poco",
+        "obra",
+        "nudez"
+      ],
+      "adicionado_em": "2026-12-28T15:24:33.000Z",
+      "ficha": {
+        "largura": 1567,
+        "altura": 2000,
+        "titulo": "A Verdade saindo do poço",
+        "autor": "Jean-Léon Gérôme",
+        "ano": "1896",
+        "ideias": [
+          "verdade",
+          "mentira",
+          "opressão"
+        ],
+        "clima": [
+          "tenso",
+          "dramático"
+        ],
+        "foco": "0.37,0.51"
+      }
+    },
+    {
+      "id": "imagens_5c1d8b12ba97",
+      "hash_sha1": "5c1d8b12ba97",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/vocacao_de_mateus_5c1d8b12ba97.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Caravaggio_%E2%80%94_The_Calling_of_Saint_Matthew.jpg",
+      "licenca": "CC0",
+      "tags": [
+        "vocacao_de_mateus",
+        "vocacao",
+        "mateus",
+        "obra"
+      ],
+      "adicionado_em": "2026-12-28T15:24:34.000Z",
+      "ficha": {
+        "largura": 1920,
+        "altura": 1813,
+        "titulo": "A vocação de São Mateus",
+        "autor": "Caravaggio",
+        "ano": "1599-1600",
+        "ideias": [
+          "fé",
+          "dinheiro",
+          "dúvida",
+          "religião"
+        ],
+        "clima": [
+          "solene",
+          "misterioso"
+        ],
+        "foco": "0.45,0.55"
+      }
+    },
+    {
+      "id": "imagens_cb7e6636b8c5",
+      "hash_sha1": "cb7e6636b8c5",
+      "tipo": "imagem",
+      "caminho_relativo": "assets/imagens/voltaire_cb7e6636b8c5.jpg",
+      "origem": "https://commons.wikimedia.org/wiki/File:Nicolas_de_Largilli%C3%A8re_-_Portrait_de_Voltaire_(1694-1778)_en_1718_-_P208_-_mus%C3%A9e_Carnavalet_-_5_(cropped).jpg",
+      "licenca": "CC0",
+      "tags": [
+        "voltaire",
+        "retrato"
+      ],
+      "adicionado_em": "2026-12-28T15:24:34.000Z",
+      "ficha": {
+        "largura": 1501,
+        "altura": 2000,
+        "titulo": "Retrato de Voltaire",
+        "autor": "Nicolas de Largillierre",
+        "ano": "1718-1724",
+        "ideias": [
+          "razão",
+          "liberdade",
+          "debate"
+        ],
+        "clima": [
+          "sereno",
+          "alegre"
+        ],
+        "foco": "0.51,0.25"
+      }
     }
   ]
 }

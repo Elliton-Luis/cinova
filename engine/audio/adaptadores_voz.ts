@@ -63,6 +63,51 @@ export async function resolverArquivoSom(nomeSom: string, pastaProjeto?: string)
   return emAssets;
 }
 
+// O nome do arquivo muda com o áudio, o texto das cenas e a divisão em palavras.
+function localizarAlinhamento(roteiro: RoteiroParsed, arqAudio: string, pastaIntermediarios: string, idioma: string) {
+  const payloadCenas = roteiro.cenas.map((c) => ({
+    id: c.id,
+    texto: c.falas.map((f) => f.texto).join(' ').trim(),
+    duracao_min: c.duracao_min ?? 2.5,
+  }));
+  const comPalavras = payloadCenas.map((c) => ({ ...c, palavras: dividirPalavras(c.texto, idioma) }));
+  // A lista só entra no hash quando muda a divisão, para manter o cache dos textos com espaços.
+  const assinaturaCenas = payloadCenas.map((c) => ({ ...c, palavras: dividirTextoSemEspacos(c.texto, idioma) }));
+  const hashAudio = createHash('sha1')
+    .update(readFileSync(arqAudio))
+    .update(JSON.stringify(assinaturaCenas))
+    .update(marcaDoAlinhamento(payloadCenas.map((c) => c.texto)))
+    .digest('hex')
+    .slice(0, 12);
+  return { arqCache: path.join(pastaIntermediarios, `alinhamento_${hashAudio}.json`), comPalavras };
+}
+
+function lerAlinhamento(arqCache: string, arqAudio: string): ResultadoAudioUnico {
+  const lido = JSON.parse(readFileSync(arqCache, 'utf-8')) as {
+    duracao_s: number;
+    metodo: string;
+    cenas: AlinhamentoCenaUnico[];
+  };
+  return {
+    modo: 'externo',
+    arquivoAbsoluto: arqAudio,
+    duracao_s: lido.duracao_s,
+    metodo: lido.metodo,
+    cenas: lido.cenas,
+  };
+}
+
+// Só lê: null quando o áudio ainda não foi alinhado com este texto.
+export function lerAlinhamentoEmCache(
+  roteiro: RoteiroParsed,
+  arqAudio: string,
+  pastaIntermediarios: string,
+  idioma: string,
+): ResultadoAudioUnico | null {
+  const { arqCache } = localizarAlinhamento(roteiro, arqAudio, pastaIntermediarios, idioma);
+  return existsSync(arqCache) ? lerAlinhamento(arqCache, arqAudio) : null;
+}
+
 export async function prepararAudioVoz(
   roteiro: RoteiroParsed,
   modoVoz: ModoVozProjeto,
@@ -87,47 +132,22 @@ export async function prepararAudioVoz(
       throw new Error('Modo de voz externo selecionado, mas nenhum arquivo de áudio foi encontrado no projeto.');
     }
 
-    const payloadCenas = roteiro.cenas.map((c) => ({
-      id: c.id,
-      texto: c.falas.map((f) => f.texto).join(' ').trim(),
-      duracao_min: c.duracao_min ?? 2.5,
-    }));
-    const comPalavras = payloadCenas.map((c) => ({ ...c, palavras: dividirPalavras(c.texto, idioma) }));
-    // A lista só entra no hash quando muda a divisão, para manter o cache dos textos com espaços.
-    const assinaturaCenas = payloadCenas.map((c) => ({ ...c, palavras: dividirTextoSemEspacos(c.texto, idioma) }));
-    const hashAudio = createHash('sha1')
-      .update(readFileSync(arqAudio))
-      .update(JSON.stringify(assinaturaCenas))
-      .update(marcaDoAlinhamento(payloadCenas.map((c) => c.texto)))
-      .digest('hex')
-      .slice(0, 12);
-
-    const arqCache = path.join(pastaIntermediarios, `alinhamento_${hashAudio}.json`);
+    const { arqCache, comPalavras } = localizarAlinhamento(roteiro, arqAudio, pastaIntermediarios, idioma);
     if (!existsSync(arqCache)) {
       const arqCenasIn = path.join(pastaIntermediarios, 'cenas_alinhar.json');
       writeFileSync(arqCenasIn, JSON.stringify(comPalavras, null, 2), 'utf-8');
       const r = await executarProcesso(
         exigirPython('ia'),
         [path.join(DIR_ENGINE, 'audio/alinhar.py'), '--unico', arqAudio, arqCenasIn, arqCache],
-        { env: ambienteDoPython() },
+        // stderr: o progresso aparece na hora e nao suja a saida dos comandos
+        { env: ambienteDoPython(), aoReceberSaida: (parte) => process.stderr.write(parte) },
       );
       if (r.codigo !== 0 || !existsSync(arqCache)) {
         throw new Error(`Falha ao alinhar áudio externo com o roteiro: ${r.erro || r.saida}`);
       }
     }
 
-    const lido = JSON.parse(readFileSync(arqCache, 'utf-8')) as {
-      duracao_s: number;
-      metodo: string;
-      cenas: AlinhamentoCenaUnico[];
-    };
-    return {
-      modo: 'externo',
-      arquivoAbsoluto: arqAudio,
-      duracao_s: lido.duracao_s,
-      metodo: lido.metodo,
-      cenas: lido.cenas,
-    };
+    return lerAlinhamento(arqCache, arqAudio);
   }
 
   // Fallback TTS (Kokoro local ou NVIDIA Magpie)

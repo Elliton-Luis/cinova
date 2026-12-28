@@ -7,11 +7,13 @@ import { listarNomesSonsRoteiro, montarTimelineProjeto } from '../audio/timeline
 import type { ManifestoProjeto, PerfilVideo, RoteiroParsed, TimelineProjeto } from '../contratos.ts';
 import { localizarArquivoDoRoteiro } from '../midia/arquivo_do_roteiro.ts';
 import { camposDeImagem, lerImagemDaCena } from '../midia/imagens_das_cenas.ts';
+import { lerLogos, usaLogoAutomatico } from '../midia/logos.ts';
 import { normalizarIdioma } from '../roteiro/idiomas.ts';
 import { localizarMusicaDoRoteiro } from '../midia/musica_do_roteiro.ts';
 import { dividirTextoSemEspacos, marcaDoAlinhamento } from '../roteiro/palavras.ts';
 import { interpretarRoteiro } from '../roteiro/parser.ts';
 import { validarRoteiroContraPerfil } from '../roteiro/validar.ts';
+import { assinarRegrasDeTempo } from './versao_dos_tempos.ts';
 
 export const hashTexto = (s: string): string => createHash('sha1').update(s).digest('hex').slice(0, 12);
 
@@ -27,7 +29,7 @@ export function lerRoteiroDoProjeto(
   });
   // O idioma editado direto no roteiro.txt vale; sem a linha, o do manifesto fica.
   if (roteiro.idioma) manifesto.idioma = roteiro.idioma;
-  const val = validarRoteiroContraPerfil(roteiro, perfil, manifesto.modo_voz);
+  const val = validarRoteiroContraPerfil(roteiro, perfil, manifesto.modo_voz, undefined, pastaAbs);
   if (!val.valido) {
     throw new Error(`Validação do roteiro falhou:\n${val.erros.join('\n')}`);
   }
@@ -38,7 +40,7 @@ export function faltaAudioExterno(manifesto: ManifestoProjeto, roteiro: RoteiroP
   return manifesto.modo_voz === 'externo' && !manifesto.caminhos.audio_original && !roteiro.audio_externo;
 }
 
-function localizarAudioOriginal(
+export function localizarAudioOriginal(
   manifesto: ManifestoProjeto,
   roteiro: RoteiroParsed,
   pastaAbs: string,
@@ -56,6 +58,11 @@ function assinarImagensComSom(roteiro: RoteiroParsed, perfil: PerfilVideo): stri
   return `|imagens:${presentes.join(';')}`;
 }
 
+// Mudar o acervo de logos muda quais selos entram.
+function assinarLogos(roteiro: RoteiroParsed, perfil: PerfilVideo): string {
+  return usaLogoAutomatico(roteiro, perfil) ? `|logos:${JSON.stringify(lerLogos())}` : '';
+}
+
 export function calcularHashAudio(
   textoRoteiro: string,
   roteiro: RoteiroParsed,
@@ -67,7 +74,8 @@ export function calcularHashAudio(
   const assinaturaAudio =
     audio && existsSync(audio) ? `${statSync(audio).size}:${Math.round(statSync(audio).mtimeMs)}` : 'sem_arq';
   const marca = marcaDoAlinhamento(roteiro.cenas.flatMap((c) => c.falas.map((f) => f.texto)));
-  return hashTexto(`${textoRoteiro}|${manifesto.modo_voz}|${assinaturaAudio}|${JSON.stringify(perfil)}${marca}${assinarImagensComSom(roteiro, perfil)}`);
+  const tempos = assinarRegrasDeTempo(roteiro, perfil);
+  return hashTexto(`${textoRoteiro}|${manifesto.modo_voz}|${assinaturaAudio}|${JSON.stringify(perfil)}${marca}${assinarImagensComSom(roteiro, perfil)}${assinarLogos(roteiro, perfil)}${tempos ? `|tempos:${tempos}` : ''}`);
 }
 
 export function lerTimelineEmCache(

@@ -1,4 +1,4 @@
-# T25: transições, selos e sons
+# T25: transições e sons
 
 O código espera a ordem do usuário.
 
@@ -26,13 +26,10 @@ As duas aprovadas ficam: o zoom que entra na pintura e a foto puxada (`entrada=d
 5. A engine recebe as transições sem conhecer o perfil. Hoje cada cena é um arquivo separado e não vê a anterior: o desenho técnico precisa resolver isso sem perder o cache por cena.
 
 ## Selos por cima da cena
-- `selo` de print: imagem do usuário com borda clara, sombra e leve inclinação. Referência aprovada: `out/bastidores/ganancia/selos.py`.
-- `selo` de carta: só o ícone da empresa, papel creme, borda picotada e carimbo de correio. Referência aprovada: `out/ferramentas/selo_de_carta.py`. Os ícones estão em `assets/logos/`.
-- O roteiro diz o arquivo, a palavra em que entra e o lado. O selo não cobre texto, legenda nem rosto.
-- Um print com dado pessoal não entra no Git.
+Foram para a `t26_selos_e_logos.md`.
 
 ## Sons
-- Vazio máximo de 10 s sem efeito, e o teto de 11 por minuto continua.
+- Mire em 5 a 8 por minuto. Dez por minuto é exceção: "é a exceção, não a regra" (2026-12-28). O teto de 11 continua.
 - O sistema preenche o vazio só com um elemento que aparece na tela: quadro que chega, título que se escreve, cartão que desliza. Sem elemento, fica o silêncio.
 - A pausa que o usuário fez de propósito não recebe efeito.
 - O som de papel hoje se repete demais: 6 de 13 no vídeo da ganância. Varie entre os sons equivalentes.
@@ -40,5 +37,5 @@ As duas aprovadas ficam: o zoom que entra na pintura e a foto puxada (`entrada=d
 
 ## Pronto quando
 1. Uma amostra de 30 s mostra as cinco transições, e o usuário escolhe as que ficam. Isso vem antes do código da engine.
-2. O roteiro pede transição e selo, e o `validar` explica o erro de nome.
-3. Os testes cobrem o cache por cena, a posição do selo e o vazio máximo.
+2. O roteiro pede transição, e o `validar` explica o erro de nome.
+3. Os testes cobrem o cache por cena.

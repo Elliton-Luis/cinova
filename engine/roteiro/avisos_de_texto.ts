@@ -2,6 +2,7 @@
 import { METADADOS_CENAS } from '../../perfis/catalogo_cenas.ts';
 import type { CenaRoteiro } from '../contratos.ts';
 import { copiaAFala } from './copia_da_fala.ts';
+import { dividirPalavras } from './palavras.ts';
 
 const escrito = (cena: CenaRoteiro, chave: string): string => String(cena.params[chave] ?? '').trim();
 
@@ -20,4 +21,20 @@ function avisarSignificadoIncompleto(cena: CenaRoteiro): string[] {
   return [`Cena "${cena.id}": há "${ha}" sem "${falta}".`];
 }
 
-export const listarAvisosDeTexto = (cena: CenaRoteiro): string[] => [...avisarCopias(cena), ...avisarSignificadoIncompleto(cena)];
+function avisarQuandoIgnorado(cena: CenaRoteiro): string[] {
+  // Sem o tempo da voz: só importa quais palavras a fala tem.
+  const ditas = cena.falas.flatMap((f) => dividirPalavras(f.texto)).map((texto) => ({ texto, inicio: 0, fim: 0 }));
+  const lidos = METADADOS_CENAS[cena.tipo]?.quandos_lidos?.(cena.params, ditas);
+  if (!lidos) return [];
+  return Object.keys(cena.params)
+    .filter((chave) => chave.startsWith('quando_') && escrito(cena, chave) && !lidos.includes(chave.slice('quando_'.length)))
+    .map((chave) => chave === 'quando_texto' && escrito(cena, 'citacao') === 'true'
+      ? `Cena "${cena.id}": "quando_texto" é ignorado, porque a citação dita segue a fala. Apague o parâmetro ou tire citacao=true.`
+      : `Cena "${cena.id}": "${chave}" não muda nada nesta cena. Apague o parâmetro.`);
+}
+
+export const listarAvisosDeTexto = (cena: CenaRoteiro): string[] => [
+  ...avisarCopias(cena),
+  ...avisarSignificadoIncompleto(cena),
+  ...avisarQuandoIgnorado(cena),
+];
