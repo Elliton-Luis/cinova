@@ -65,7 +65,7 @@ npm test && npm run -s typecheck
 ## Não fazer
 
 - Não versionar `projetos/`, `output/`, `input/*`, `out/`, `.mp4`, `.mkv`, `.venv`, `node_modules` ou modelos TTS.
-  - Única exceção: `perfis/<id>/exemplo.mp4`, para quem baixa o projeto ver os modelos.
+  - Exceções: `perfis/<id>/exemplo.mp4` e `exemplos/<assunto>/video.mp4`, para quem baixa o projeto ver os modelos. Nunca com a voz do usuário.
 - Não adicionar serviços pagos ou que exigem conta sem autorização.
 - Nada de música, imagem, fonte ou marca com direitos restritos: apenas fontes OFL, foley próprio e mídias livres (CC0 / Domínio Público / CC-BY com origem registrada).
 - Não declarar que um vídeo está aprovado apenas porque renderizou: confira e mostre os números de `qualidade` e informe explicitamente que o vídeo/áudio não foi assistido/ouvido por humano.

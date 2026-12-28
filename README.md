@@ -5,6 +5,8 @@ Você pede o vídeo a um agente de IA. O agente faz o trabalho. A Cabine mostra 
 
 O projeto é de código aberto, para uso local e pessoal. O idioma padrão é `pt-br`, e você pode usar qualquer outro.
 
+**Veja um exemplo:** [O médico que mandou lavar as mãos](exemplos/o_medico_que_mandou_lavar_as_maos/video.mp4), feito no modelo `ensaio_escuro`, com voz sintética.
+
 ## Instalar
 
 Antes, instale o Node.js 22.18+, o Python 3.11 a 3.14 e o FFmpeg. Funciona no Windows e no Linux.
@@ -49,6 +51,7 @@ A Cabine não tem login e atende só o seu computador.
 | `projetos/` | Um projeto por vídeo: `projetos/<perfil>/<id>/`. |
 | `output/` | Os vídeos prontos: `output/<perfil>/<id>.mp4`. |
 | `perfis/` | Os modelos de vídeo. |
+| `exemplos/` | Um vídeo completo e roteiros de exemplo. |
 | `assets/` | Fontes, sons, músicas e fotos para usar de novo. |
 
 ## Documentação

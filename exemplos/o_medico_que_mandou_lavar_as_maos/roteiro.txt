@@ -1,0 +1,32 @@
+titulo: O médico que mandou lavar as mãos
+perfil: ensaio_escuro
+formato: 16:9
+legendas: true
+canal: Crivo Racional
+musica: arquivo="assets/musicas/preludio_si_bemol_menor_bach_eb688e4256d8.mp3" volume=0.22
+
+== abertura ensaio_imagem | corte | imagem="originais/imagens/hospital_1784.jpg" modo=cheia foco="0.5,0.4" zoom=1.2 chapeu="VIENA, 1847" titulo="Um hospital, duas alas" credito="Hospital Geral de Viena, gravura de 1784"
+Viena, 1847. No mesmo hospital, havia duas alas de parto.
+
+== duas_alas ensaio_comparacao | corte | esq_titulo="Ala 1" esq_texto="Médicos e estudantes" dir_titulo="Ala 2" dir_texto="Parteiras" carimbo="MAIS MORTES" carimbo_lado=esquerda foco=esquerda quando_esq_texto="médicos" quando_dir_texto="parteiras" quando_carimbo="morriam" quando_foco="morriam"
+Em uma, os partos eram feitos por médicos e estudantes. Na outra, por parteiras. E morriam muito mais mulheres na ala dos médicos.
+
+== comparou ensaio_frase | corte | chapeu="SEMMELWEIS COMPAROU" texto="Ar. Comida. Posição." risco="Ar. Comida. Posição." resposta="Nada explica." quando_texto="ar" quando_risco="Nada" quando_resposta="Nada"
+Ignaz Semmelweis queria saber por quê. Ele comparou tudo: o ar, a comida, a posição do parto. Nada explicava.
+
+== autopsia ensaio_imagem | corte | imagem="originais/imagens/anatomia.jpg" credito="Rembrandt, A Lição de Anatomia, 1632" titulo="A pista" termo="Autópsia" significado="Exame de um corpo para achar a causa da morte" quando_titulo="colega" quando_termo="autópsia"
+Até que um colega se feriu durante uma autópsia e morreu com os mesmos sinais daquelas mães.
+
+== nas_maos ensaio_imagem | corte | imagem="originais/imagens/anatomia.jpg" modo=cheia foco="0.46,0.68" zoom=2 luz=1.6 titulo="Eles carregavam a morte nas mãos." citacao=true quando_titulo="carregavam"
+Os médicos saíam da sala de autópsia e iam direto fazer partos. Eles carregavam a morte nas mãos.
+
+== cloro ensaio_imagem_texto | corte | imagem="originais/imagens/lavar_maos.jpg" credito="Gerard ter Borch, 1655" titulo="Lavar com cloro" destaque="cloro" texto="Em poucos meses, menos mortes." quando_texto="caíram"
+Semmelweis mandou todos lavarem as mãos com uma solução de cloro. As mortes caíram em poucos meses.
+
+== ignorado ensaio_definicao | corte | imagem="originais/imagens/retrato_1864.jpg" credito="Semmelweis, foto de L. Angerer, 1864" chapeu="POR QUE IGNORARAM" termo="Germe" significado="Micróbio que causa doença" texto="Sem essa ideia, faltava o motivo." quando_termo="germes" quando_texto="germes#1"
+E ele foi ignorado. Ele não sabia explicar o motivo, porque ninguém falava ainda em germes. E muitos médicos não aceitaram a ideia de que eles eram a causa.
+
+== fim_dele ensaio_imagem | corte | imagem="originais/imagens/corredor.jpg" credito="Van Gogh, 1889: corredor de outro asilo" modo=cheia foco="0.5,0.45" chapeu="1865" titulo="O orgulho falou mais alto." citacao=true quando_titulo="orgulho"
+Ele morreu em 1865, em um asilo. Os dados estavam certos. O orgulho falou mais alto.
+
+== fim ensaio_encerramento | corte 3s | titulo="Crivo Racional"
