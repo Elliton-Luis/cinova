@@ -1,5 +1,5 @@
 // T35 precisões: janelas próximas viram uma, o som curto repete e as gravações não têm buraco na emenda.
-import { AUDIVEL, DO_FILME, HZ, cena, db, mixar, pico, type Mixado, type SomDoFilme } from './som_do_filme_de_teste.ts';
+import { AUDIVEL, DO_FILME, HZ, TRECHO, cena, db, mixar, pico, type Mixado, type SomDoFilme } from './som_do_filme_de_teste.ts';
 import { PASTA_DADOS_TESTE, FPS, amostras, ffmpeg } from './ensaio_som_de_teste.ts';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -16,20 +16,22 @@ before(() => {
 const rodando = (m: Mixado) => (m.timeline.sons_do_filme ?? [])
   .filter((j) => j.arquivo.endsWith('projetor_rodando.wav')).map((j) => [j.inicio, j.duracao]);
 
+const chiado = (m: Mixado) => (m.timeline.sons_do_filme ?? [])
+  .filter((j) => j.arquivo.endsWith('chiado_de_filme.wav')).map((j) => [j.inicio, j.duracao]);
+
+// Pela T38, janelas próximas só acontecem em vídeo curto: o chiado do começo e o do fim, de 72 quadros cada.
 describe('T35 precisao: a distancia entre duas janelas do mesmo som', () => {
-  // Duas trocas, a primeira no quadro 144; cada janela tem 36 quadros. 0,6 s são 14,4 quadros.
+  // 0,6 s são 14,4 quadros.
   const CASOS: [string, number, [number, number][]][] = [
-    ['encostadas viram uma', 36, [[144, 72]]],
-    ['a 14 quadros (menos de 0,6 s) viram uma', 50, [[144, 86]]],
-    ['a 15 quadros (mais de 0,6 s) continuam duas', 51, [[144, 36], [195, 36]]],
+    ['encostadas viram uma', 144, [[0, 144]]],
+    ['a 14 quadros (menos de 0,6 s) viram uma', 158, [[0, 158]]],
+    ['a 15 quadros (mais de 0,6 s) continuam duas', 159, [[0, 72], [87, 72]]],
   ];
   for (const [nome, quadros, esperado] of CASOS) {
     test(`T35 precisao: janelas ${nome}`, async () => {
-      const m = await mixar([
-        cena('c0', 6), cena('c1', quadros / FPS, 'filme=troca'), cena('c2', 8, 'filme=troca'),
-      ]);
+      const m = await mixar([cena('c0', quadros / FPS)]);
 
-      assert.deepEqual(rodando(m).slice(0, -1), esperado);
+      assert.deepEqual(chiado(m), esperado);
     });
   }
 });
@@ -42,13 +44,13 @@ function semBuraco(m: Mixado, som: SomDoFilme, de: number, ate: number): void {
 }
 
 test('T35 precisao: um som mais curto que a janela repete ate o fim dela, sem buraco', async () => {
-  const m = await mixar([cena('c0', 8), cena('c1', 12, 'filme=troca')]);
+  const m = await mixar(TRECHO);
 
   semBuraco(m, 'chiado', 0.2, 2.2);
-  semBuraco(m, 'rodando', 8.2, 8.8);
-  semBuraco(m, 'rodando', 17.2, 19.2);
-  semBuraco(m, 'chiado', 17.2, 19.2);
-  assert.ok(pico(m, 'rodando', 9.55, 17) < -85, 'a repetição não passa da janela');
+  semBuraco(m, 'rodando', 60.2, 60.8);
+  semBuraco(m, 'rodando', 117.2, 119.2);
+  semBuraco(m, 'chiado', 117.2, 119.2);
+  assert.ok(pico(m, 'rodando', 61.55, 117) < -85, 'a repetição não passa da janela');
 });
 
 describe('T35 precisao: as gravacoes do repositorio repetem sem silencio na emenda', () => {

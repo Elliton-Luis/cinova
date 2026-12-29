@@ -1,5 +1,5 @@
 // T35 comp. 1, 5, 8 e 10: os três sons do repositório, a qualidade do trecho, o plano e as instruções.
-import { DO_FILME, TRECHO, mixar, roteiroDe, type Mixado } from './som_do_filme_de_teste.ts';
+import { CURTO, DO_FILME, TRECHO, mixar, roteiroDe, type Mixado } from './som_do_filme_de_teste.ts';
 import { PASTA_DADOS_TESTE, ensaio, ffmpeg, gravarVoz, pastaNova, FPS } from './ensaio_som_de_teste.ts';
 import { gravarRoteiro, lerTempos, rodarCli } from './plano_de_teste.ts';
 import assert from 'node:assert/strict';
@@ -41,7 +41,7 @@ async function relatorioDoTrecho(cabecalho: string[]) {
   const voz = path.join(pasta, 'originais', 'voz.wav');
   const FALAS: [number, number][] = [[1, 6], [10, 16]];
   gravarVoz(voz, FALAS, 20);
-  const roteiro = roteiroDe(TRECHO.map((c) => `${c}\nfala`), cabecalho);
+  const roteiro = roteiroDe(CURTO.map((c) => `${c}\nfala`), cabecalho);
   const cenas = FALAS.map(([de, ate], i) => ({
     id: `c${i}`, inicio_s: i * 8, fim_s: i ? 20 : 8, fala_inicio_s: de, fala_fim_s: ate, palavras: [[de, ate] as [number, number]],
   }));
@@ -93,7 +93,7 @@ describe('T35 comp. 10: o plano mostra em que segundos o som do filme toca', () 
     const linhas = await doPlano('t35_com', []);
 
     const tempos = lerTempos(linhas.join('\n'));
-    for (const esperado of [0, 8, 17]) {
+    for (const esperado of [0, 60, 117]) {
       assert.ok(tempos.some((t) => Math.abs(t - esperado) < 0.05), `sem o segundo ${esperado}:\n${linhas.join('\n')}`);
     }
   });

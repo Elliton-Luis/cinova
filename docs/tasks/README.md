@@ -69,6 +69,7 @@ Pedido do usuário, 2026-12-27: "separe as ideias"; "prepare todas, pense em tud
 | feita | `t35_som_do_projetor.md` | som do projetor e chiado de filme em alguns momentos | T33 | médio |
 | feita | `t36_testes_no_github.md` | testes do GitHub nos dois sistemas | T26 | pequeno |
 | feita | `t37_sem_sucesso_falso.md` | comando que para no meio avisa, e a thumb tenta de novo | T28 | pequeno |
+| feita | `t38_som_do_filme_raro.md` | som do projetor só no começo, no fim e em até 2 trocas | T35 | pequeno |
 | depois da T29 | `t25_transicoes_e_sons.md` | transições novas e ritmo dos sons | T24 | grande |
 | 1 | `t13_instrucoes_por_estilo.md` | instruções por estilo | nada | pequeno |
 | feita | `t14_catalogo_e_memoria.md` | catálogo e memória de uso | nada | médio |

@@ -27,25 +27,25 @@ describe('T35 comp. 2 e 3: os três momentos', () => {
     toca('ligando', 0.5, 1);
     toca('chiado', 0.5, 1);
     calado('rodando', 0, 3);
-    calado('ligando', 3.05, 8);
-    calado('chiado', 3.05, 8);
+    calado('ligando', 3.05, 60);
+    calado('chiado', 3.05, 60);
   });
 
   test('T35 comp. 2: a troca tem so projetor_rodando, por 1,5 s, e nunca antes da imagem', () => {
-    calado('rodando', 3, 8);
-    toca('rodando', 8.2, 8.7);
-    toca('rodando', 9.2, 9.35);
-    calado('rodando', 9.55, 17);
-    calado('ligando', 8, 9.5);
-    calado('chiado', 8, 9.5);
+    calado('rodando', 3, 60);
+    toca('rodando', 60.2, 60.7);
+    toca('rodando', 61.2, 61.35);
+    calado('rodando', 61.55, 117);
+    calado('ligando', 60, 61.5);
+    calado('chiado', 60, 61.5);
   });
 
   test('T35 comp. 2 e 3: o fim tem projetor_rodando e chiado nos ultimos 3 s', () => {
-    calado('rodando', 9.55, 17);
-    calado('chiado', 3.05, 17);
-    toca('rodando', 17.5, 18.5);
-    toca('chiado', 17.5, 18.5);
-    calado('ligando', 17, 20);
+    calado('rodando', 61.55, 117);
+    calado('chiado', 3.05, 117);
+    toca('rodando', 117.5, 118.5);
+    toca('chiado', 117.5, 118.5);
+    calado('ligando', 117, 120);
   });
 });
 
@@ -54,7 +54,7 @@ test('T35 precisao: timeline.sons_do_filme traz as janelas em quadros, fora de t
   const resumo = janelas.map((j) => `${path.basename(j.arquivo, '.wav')}@${j.inicio}`).sort();
 
   assert.deepEqual(resumo, [
-    'chiado_de_filme@0', 'chiado_de_filme@408', 'projetor_ligando@0', 'projetor_rodando@192', 'projetor_rodando@408',
+    'chiado_de_filme@0', 'chiado_de_filme@2808', 'projetor_ligando@0', 'projetor_rodando@1440', 'projetor_rodando@2808',
   ]);
   for (const j of janelas) {
     assert.ok(j.duracao > 0 && j.duracao <= 72, `duracao ${j.duracao}`);
@@ -62,7 +62,7 @@ test('T35 precisao: timeline.sons_do_filme traz as janelas em quadros, fora de t
     assert.ok(j.saida >= 14, `saida ${j.saida}`);
     assert.ok(j.volume > 0, `volume ${j.volume}`);
   }
-  assert.equal(janelas.find((j) => j.inicio === 192)!.duracao, 36);
+  assert.equal(janelas.find((j) => j.inicio === 1440)!.duracao, 36);
   assert.deepEqual(trecho.timeline.sons, []);
 });
 
@@ -74,7 +74,7 @@ function fimDoSom(som: SomDoFilme, de: number, limite: number): number {
 }
 
 describe('T35 comp. 4: entra e sai aos poucos', () => {
-  const ENTRADAS: [SomDoFilme, number][] = [['ligando', 0], ['chiado', 0], ['rodando', 8], ['rodando', 17], ['chiado', 17]];
+  const ENTRADAS: [SomDoFilme, number][] = [['ligando', 0], ['chiado', 0], ['rodando', 60], ['rodando', 117], ['chiado', 117]];
   for (const [som, t] of ENTRADAS) {
     test(`T35 comp. 4: ${som} entra aos poucos no segundo ${t}`, () => {
       const [comeco, depois] = [db(trecho, som, t, t + 0.03), db(trecho, som, t + 0.2, t + 0.23)];
@@ -85,7 +85,7 @@ describe('T35 comp. 4: entra e sai aos poucos', () => {
   }
 
   const SAIDAS: [SomDoFilme, number, number][] = [
-    ['ligando', 0, 3.2], ['chiado', 0, 3.2], ['rodando', 8, 9.7], ['rodando', 17, 20], ['chiado', 17, 20],
+    ['ligando', 0, 3.2], ['chiado', 0, 3.2], ['rodando', 60, 61.7], ['rodando', 117, 120], ['chiado', 117, 120],
   ];
   for (const [som, inicio, limite] of SAIDAS) {
     test(`T35 comp. 4: ${som} que comeca em ${inicio} s sai aos poucos`, () => {
@@ -101,13 +101,13 @@ describe('T35 comp. 4: entra e sai aos poucos', () => {
   }
 });
 
-test('T35 comp. 2: cada filme=troca tem o seu projetor_rodando', async () => {
-  const m = await mixar([cena('c0', 6), cena('c1', 6, 'filme=troca'), cena('c2', 8, 'filme=troca')]);
+test('T35 comp. 2 e T38 comp. 2: cada filme=troca com som tem o seu projetor_rodando', async () => {
+  const m = await mixar([cena('c0', 60), cena('c1', 60, 'filme=troca'), cena('c2', 60, 'filme=troca')]);
 
-  assert.ok(db(m, 'rodando', 6.2, 6.7) > AUDIVEL);
-  assert.ok(db(m, 'rodando', 12.2, 12.7) > AUDIVEL);
-  assert.ok(pico(m, 'rodando', 7.55, 12) < MUDO);
-  assert.ok(pico(m, 'rodando', 13.55, 17) < MUDO);
+  assert.ok(db(m, 'rodando', 60.2, 60.7) > AUDIVEL);
+  assert.ok(db(m, 'rodando', 120.2, 120.7) > AUDIVEL);
+  assert.ok(pico(m, 'rodando', 61.55, 120) < MUDO);
+  assert.ok(pico(m, 'rodando', 121.55, 177) < MUDO);
 });
 
 test('T35 comp. 3: sem filme=troca o meio do video nao tem som do filme', async () => {
@@ -121,24 +121,24 @@ test('T35 comp. 3: sem filme=troca o meio do video nao tem som do filme', async 
 test('T35 Nunca: com a cena anterior segurada na tela, o som da troca espera a imagem nova', async () => {
   const pasta = pastaNova();
   const voz = path.join(pasta, 'originais', 'voz.wav');
-  gravarVoz(voz, [[1, 3]], 20);
-  const roteiro = roteiroDe([`${cena('c0', 8)}\nIdeia`, `${cena('c1', 12, 'quando_texto="Ideia" filme=troca')}\nIdeia`]);
+  gravarVoz(voz, [[1, 3]], 130);
+  const roteiro = roteiroDe([`${cena('c0', 60)}\nIdeia`, `${cena('c1', 70, 'quando_texto="Ideia" filme=troca')}\nIdeia`]);
   const perfil = carregarPerfil('ensaio_escuro');
   const audio = {
-    modo: 'externo' as const, arquivoAbsoluto: voz, duracao_s: 20, metodo: 'teste',
+    modo: 'externo' as const, arquivoAbsoluto: voz, duracao_s: 130, metodo: 'teste',
     cenas: [
-      { id: 'c0', inicio_s: 0, fim_s: 8, fala_inicio_s: 1, fala_fim_s: 3, palavras: [[1, 1.2] as [number, number]] },
-      { id: 'c1', inicio_s: 8, fim_s: 20, fala_inicio_s: 8.75, fala_fim_s: 10, palavras: [[8.75, 9] as [number, number]] },
+      { id: 'c0', inicio_s: 0, fim_s: 60, fala_inicio_s: 1, fala_fim_s: 3, palavras: [[1, 1.2] as [number, number]] },
+      { id: 'c1', inicio_s: 60, fim_s: 130, fala_inicio_s: 60.75, fala_fim_s: 62, palavras: [[60.75, 61] as [number, number]] },
     ],
   };
   const timeline = montarTimelineProjeto(roteiro, perfil, audio, (n) => path.join(PASTA_DADOS_TESTE, 'assets', 'sons', `${n}.wav`));
   const troca = listarQuadrosDeTroca(timeline)[0] / FPS;
-  assert.ok(troca > 8.5, `o preparo não segurou a cena anterior: troca em ${troca} s`);
+  assert.ok(troca > 60.5, `o preparo não segurou a cena anterior: troca em ${troca} s`);
   const wav = path.join(pasta, 'audio_final.wav');
 
   await mixarTimelineDoProjeto(timeline, roteiro, perfil, pasta, wav);
 
   const m: Mixado = { wav, x: amostras(wav), timeline };
-  assert.ok(pico(m, 'rodando', 5, troca - 0.02) < MUDO, `antes da troca: ${pico(m, 'rodando', 5, troca - 0.02)} dB`);
+  assert.ok(pico(m, 'rodando', 55, troca - 0.02) < MUDO, `antes da troca: ${pico(m, 'rodando', 55, troca - 0.02)} dB`);
   assert.ok(db(m, 'rodando', troca + 0.2, troca + 0.7) > AUDIVEL);
 });

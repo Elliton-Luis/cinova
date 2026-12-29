@@ -82,3 +82,4 @@ Estrutura padrão dos vídeos, incluindo minidocumentários (2026-11-29):
 - **Prints do usuário (2026-12-28)**: "eu mandar prints e fotos já vai se tornar algo recorrente, isso transformou um video incrivel num video extremamente incrivel". Pergunte pelos prints em todo vídeo de tema atual. Recorte nome, e-mail e foto de outra pessoa.
 - **Logo na primeira menção (2026-12-28)**: "adicionar automaticamente a logo da empresa quando ela for mencionada a primeira vez no video". Só a primeira vez.
 - **Limpo, nunca poluído (2026-12-28)**: "não deixe poluido, complexo demais". Um recurso por vez na tela. Na dúvida, tire.
+- **Som do projetor raro (2026-12-29)**: "esse som deve ser raro, bem as vezes mesmo, só no inicio e na conclusão ou mudança real de tópico". O volume e o som estão aprovados ("o audio ficou bom").

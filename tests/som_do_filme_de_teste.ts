@@ -28,8 +28,11 @@ export function gravarSonsDeMentira(): void {
 export const cena = (id: string, segundos: number, extra = '', tipo = 'ensaio_frase'): string =>
   `== ${id} ${tipo} | corte ${segundos}s | texto="Ideia" ${extra}`;
 
-/** 20 s: começo, troca no segundo 8 e fim. */
-export const TRECHO = [cena('c0', 8), cena('c1', 12, 'filme=troca')];
+/** 120 s: começo, troca no segundo 60 (a 60 s das duas pontas, T38) e fim. */
+export const TRECHO = [cena('c0', 60), cena('c1', 60, 'filme=troca')];
+
+/** 20 s: começo, troca no segundo 8 (muda pela T38) e fim. */
+export const CURTO = [cena('c0', 8), cena('c1', 12, 'filme=troca')];
 
 export const roteiroDe = (cenas: string[], cabecalho: string[] = [], perfil = 'ensaio_escuro') =>
   interpretarRoteiro(['titulo: Som do filme', `perfil: ${perfil}`, `fps: ${FPS}`, 'musica: nenhuma',

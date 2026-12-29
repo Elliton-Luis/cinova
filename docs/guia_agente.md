@@ -185,11 +185,11 @@ Grave a transcrição da fala em `material/transcricao.txt`, ou passe `--transcr
 
 A linha `filme_antigo: 0` a `1` no cabeçalho dá a força do efeito. Ela vale mais que o campo `filme_antigo` do `perfil.json`. Sem os dois, o vídeo sai sem o efeito.
 
-O parâmetro `filme=troca` numa cena faz o filme escorregar no começo dela. Use de 1 a 4 trocas num vídeo de mais de 1 minuto, onde o assunto muda. A folha rápida e as thumbs saem sem o efeito.
+O parâmetro `filme=troca` numa cena faz o filme escorregar no começo dela. Use de 1 a 4 trocas num vídeo de mais de 1 minuto. Marque `filme=troca` só na mudança real de tópico. A folha rápida e as thumbs saem sem o efeito.
 
 Com o efeito ligado, a cena com `filme=troca` entra por corte seco quando o roteiro não escolhe a transição. Se ele escolhe outra, o `plano` avisa. O `validar` avisa o valor desconhecido de `filme` e a troca na primeira cena.
 
-Com o efeito ligado, o projetor e o chiado tocam no começo, em cada `filme=troca` e no fim. A força multiplica o volume, e o campo `mixagem.som_do_filme_abaixo_da_voz_db` do perfil dá a distância da voz (padrão 16). A linha `som_do_filme: nao` no cabeçalho tira só o som. O `plano` mostra os segundos.
+Com o efeito ligado, o projetor e o chiado tocam no começo e no fim. O sistema escolhe quais trocas têm som: no máximo 2, a 60 s ou mais do começo, do fim e da última troca com som. A troca sem som continua com o escorregão. A força multiplica o volume, e o campo `mixagem.som_do_filme_abaixo_da_voz_db` do perfil dá a distância da voz (padrão 16). A linha `som_do_filme: nao` no cabeçalho tira só o som. O `plano` mostra os segundos.
 
 Para pedir um desses sons num ponto, escreva `~ projetor_rodando d3` (ou `duracao=3`). Ele é um efeito comum e conta no limite por minuto.
 

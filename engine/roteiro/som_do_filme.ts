@@ -12,11 +12,26 @@ const DURACAO_DA_PONTA_S = 3;
 const DURACAO_DA_TROCA_S = 1.5;
 // Um silêncio mais curto que isto soa como um buraco.
 const MENOR_PAUSA_ENTRE_JANELAS_S = 0.6;
+// O som é raro: a troca só soa longe do começo, do fim e da última troca com som.
+const MENOR_DISTANCIA_DA_TROCA_COM_SOM_S = 60;
+const TROCAS_COM_SOM_MAXIMAS = 2;
 
 type Janela = { som: string; inicio: number; fim: number; saidaS: number };
 
 export const usaSomDoFilme = (roteiro: RoteiroParsed, perfil: PerfilVideo): boolean =>
   roteiro.som_do_filme !== false && lerForcaDoFilme(roteiro, perfil) > 0;
+
+function listarQuadrosDeTrocaComSom(timeline: TimelineProjeto): number[] {
+  const { duracao, formato: { fps } } = timeline;
+  const menorDistancia = MENOR_DISTANCIA_DA_TROCA_COM_SOM_S * fps;
+  const comSom: number[] = [];
+  for (const quadro of listarQuadrosDeTroca(timeline)) {
+    if (comSom.length === TROCAS_COM_SOM_MAXIMAS) break;
+    const anterior = comSom.at(-1) ?? 0;
+    if (quadro - anterior >= menorDistancia && duracao - quadro >= menorDistancia) comSom.push(quadro);
+  }
+  return comSom;
+}
 
 function listarJanelas(timeline: TimelineProjeto): Janela[] {
   const { duracao, formato: { fps } } = timeline;
@@ -24,7 +39,7 @@ function listarJanelas(timeline: TimelineProjeto): Janela[] {
   const ponta = Math.min(Math.round(DURACAO_DA_PONTA_S * fps), Math.floor(duracao / 2));
   const nasPontas = (som: string, inicio: number): Janela =>
     ({ som, inicio, fim: inicio + ponta, saidaS: SAIDA_NAS_PONTAS_S });
-  const nasTrocas = listarQuadrosDeTroca(timeline).map((quadro): Janela => ({
+  const nasTrocas = listarQuadrosDeTrocaComSom(timeline).map((quadro): Janela => ({
     som: 'projetor_rodando',
     inicio: quadro,
     fim: Math.min(duracao, quadro + Math.round(DURACAO_DA_TROCA_S * fps)),

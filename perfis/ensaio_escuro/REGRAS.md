@@ -121,11 +121,11 @@ O `canal: Nome` no cabeçalho do roteiro mostra o nome do canal no alto. Use um 
 ## Filme antigo
 O vídeo sai com o ar de filme antigo. A legenda e o nome do canal ficam firmes.
 
-1. Escreva `filme=troca` na cena em que o assunto muda, de 1 a 4 vezes num vídeo de mais de 1 minuto.
+1. Escreva `filme=troca` só na cena em que o tópico muda de verdade, de 1 a 4 vezes num vídeo de mais de 1 minuto.
 2. A cena com `filme=troca` entra por corte seco. Não escreva outra transição nela, porque o escorregão quase não aparece.
 3. `filme=troca` na primeira cena não faz nada.
 4. Para mudar a força, escreva `filme_antigo: 0` a `1` no cabeçalho. O padrão do perfil é 1.
-5. O projetor e o chiado tocam sozinhos no começo, em cada `filme=troca` e no fim. Não peça esses sons com `~` nesses momentos.
+5. O projetor e o chiado tocam sozinhos no começo e no fim. O sistema escolhe quais trocas têm som: no máximo 2, a 60 s ou mais do começo, do fim e uma da outra. Não peça esses sons com `~` nesses momentos.
 6. Para tirar o som e manter a imagem, escreva `som_do_filme: nao` no cabeçalho.
 
 ## Quando usar cada cena
