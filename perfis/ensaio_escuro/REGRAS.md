@@ -125,6 +125,8 @@ O vídeo sai com o ar de filme antigo. A legenda e o nome do canal ficam firmes.
 2. A cena com `filme=troca` entra por corte seco. Não escreva outra transição nela, porque o escorregão quase não aparece.
 3. `filme=troca` na primeira cena não faz nada.
 4. Para mudar a força, escreva `filme_antigo: 0` a `1` no cabeçalho. O padrão do perfil é 1.
+5. O projetor e o chiado tocam sozinhos no começo, em cada `filme=troca` e no fim. Não peça esses sons com `~` nesses momentos.
+6. Para tirar o som e manter a imagem, escreva `som_do_filme: nao` no cabeçalho.
 
 ## Quando usar cada cena
 | Cena | Use para |

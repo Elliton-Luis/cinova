@@ -3,6 +3,7 @@ import { avisoDeEfeitosDemais, listarAvisosDePalavraDoSom } from './avisos_de_so
 import { listarAvisosDeTexto } from './avisos_de_texto.ts';
 import { lerForcaDoFilme, listarAvisosDoFilmeNoRoteiro } from './filme_antigo.ts';
 import { validarSelos } from './validar_selos.ts';
+import { listarGravacoesComOrigem, localizarGravacaoDoRepositorio } from '../midia/gravacoes_do_acervo.ts';
 import { avisoDeMusicaAusente } from '../midia/musica_do_roteiro.ts';
 import { nomeDoCanalCabe } from '../render/camadas_ass.ts';
 import { camposDeImagem } from '../midia/imagens_das_cenas.ts';
@@ -33,6 +34,7 @@ export function listarSonsDisponiveis(): string[] {
       nomes.add(m[1]);
     }
   }
+  for (const som of listarGravacoesComOrigem()) if (localizarGravacaoDoRepositorio(som)) nomes.add(som);
   return [...nomes].sort();
 }
 

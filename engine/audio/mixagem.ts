@@ -17,6 +17,7 @@ import {
   filtroDasPontas,
   montarMusicaContinua,
 } from './musica_de_fundo.ts';
+import { adicionarSomDoFilme } from './som_do_filme.ts';
 import { filtroDoPicoDosEfeitos, limitarVolumeDoEfeito } from './teto_dos_efeitos.ts';
 
 const REDUCAO_PADRAO_DA_MUSICA = 'sidechaincompress=threshold=0.015:ratio=10:attack=20:release=500:makeup=1';
@@ -156,12 +157,16 @@ export async function mixarAudioProjeto(
   const efeitos = await adicionarEfeitos(grafo, pedido);
   const musica = await adicionarMusica(grafo, caminhoMusicaAbs, pedido);
 
-  if (!voz && !efeitos && !musica) {
+  const somDoFilme = await adicionarSomDoFilme(grafo, timeline, lufsVoz, ajustes);
+
+  if (!voz && !efeitos && !musica && !somDoFilme) {
     await rodarFfmpeg(['-f', 'lavfi', '-i', `anullsrc=r=${SR_FINAL}:cl=stereo`, '-t', totalSeg.toFixed(3), saidaWavAbs]);
     return {};
   }
 
   const finais = ligarNaVoz(grafo, { voz, efeitos, musica: musica?.no ?? null }, ajustes);
+  // O som do filme não abaixa na fala nem passa pelo teto dos efeitos.
+  if (somDoFilme) finais.push(somDoFilme);
   await gravarSaida(grafo, finais, pedido, saidaWavAbs);
   return { musica_abaixo_da_voz_db: musica?.musica_abaixo_da_voz_db };
 }

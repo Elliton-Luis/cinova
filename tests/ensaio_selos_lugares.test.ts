@@ -15,6 +15,8 @@ const FALAS = fala('veja agora');
 const selo = (imagem: string, extra = '') => `imagem="${imagem}" quando="veja" ${extra}`;
 const cena = (selos: string[], mais: CenaDeSelo = {}): CenaDeSelo => ({ selos, falas: FALAS, ...mais });
 const PARADO = 80;
+// O crédito tem letra miúda: em 0,25 o traço some no Linux. O texto é medido no tamanho do vídeo.
+const TAMANHO_DO_VIDEO = 1;
 const TUDO_NA_TELA = 200;
 
 gravarCor(noAcervo('originais', 'selos', 'escura.png'), '0x202020', '600x800');
@@ -66,15 +68,15 @@ test('T26 comp. 6: o lugar padrao nao cobre o titulo nem o credito', async (t) =
   for (const formato of ['16:9', '9:16']) {
     for (const [tipo, params] of TIPOS) {
       await t.test(`${formato} ${tipo}`, async () => {
-        const com = await desenhar(cena([selo(grande)], { tipo, params }), TUDO_NA_TELA, formato);
+        const com = await desenhar(cena([selo(grande)], { tipo, params }), TUDO_NA_TELA, formato, TAMANHO_DO_VIDEO);
         const area = caixaDe(com.pontos('magenta'));
         const ate = (folga: number) => (p: { x: number; y: number }) =>
           cruzam(area, { x0: p.x - folga, x1: p.x + folga, y0: p.y - folga, y1: p.y + folga });
-        // Até 8 pontos do print é o próprio papel; texto que entra por baixo dele aparece logo depois.
-        const texto = claros(com).filter((p) => !ate(8)(p));
+        // Até 32 pontos do print é o próprio papel; texto que entra por baixo dele aparece logo depois.
+        const texto = claros(com).filter((p) => !ate(32)(p));
 
         assert.ok(texto.length > 0, 'o texto da cena sumiu');
-        assert.equal(texto.filter(ate(16)).length, 0, 'o texto encosta no selo');
+        assert.equal(texto.filter(ate(64)).length, 0, 'o texto encosta no selo');
       });
     }
   }

@@ -93,5 +93,20 @@
     "origem": "https://opengameart.org/content/50-rpg-sound-effects",
     "autor": "Kenney Vleugels (kenney.nl)",
     "licenca": "CC0"
+  },
+  "projetor_ligando": {
+    "origem": "https://freesound.org/people/imagery2/sounds/458569",
+    "autor": "imagery2 (freesound.org)",
+    "licenca": "CC0"
+  },
+  "projetor_rodando": {
+    "origem": "https://freesound.org/people/videofueralle/sounds/613836",
+    "autor": "videofueralle (freesound.org)",
+    "licenca": "CC0"
+  },
+  "chiado_de_filme": {
+    "origem": "https://freesound.org/people/joedeshon/sounds/324404",
+    "autor": "joedeshon (freesound.org)",
+    "licenca": "CC0"
   }
 }

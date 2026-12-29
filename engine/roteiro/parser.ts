@@ -69,7 +69,9 @@ function parsearVoz(def: string, existentes: Record<string, ConfigVozRoteiro>): 
   return v;
 }
 
-// "nome [segundo] [quando="palavra"] [vVOLUME] [dSEGUNDOS|dcena]"
+const lerDuracaoDoSom = (v: string): number | 'cena' => (v === 'cena' ? 'cena' : Number(v));
+
+// "nome [segundo] [quando="palavra"] [vVOLUME] [dSEGUNDOS|dcena|duracao=SEGUNDOS]"
 function parsearSom(linha: string, erro: (msg: string) => Error): CenaRoteiro['sons'][number] {
   const [som, ...resto] = tokenizar(linha);
   if (!som) throw erro('informe o nome do som após "~"');
@@ -78,7 +80,8 @@ function parsearSom(linha: string, erro: (msg: string) => Error): CenaRoteiro['s
   for (const x of resto) {
     if (x.startsWith('quando=')) itemSom.quando = x.slice('quando='.length).replace(/^"|"$/g, '');
     else if (x.startsWith('v')) itemSom.volume = Number(x.slice(1));
-    else if (x.startsWith('d')) itemSom.duracao = x === 'dcena' ? 'cena' : Number(x.slice(1));
+    else if (x.startsWith('duracao=')) itemSom.duracao = lerDuracaoDoSom(x.slice('duracao='.length));
+    else if (x.startsWith('d')) itemSom.duracao = lerDuracaoDoSom(x.slice(1));
   }
   if (em === undefined && !itemSom.quando) itemSom.em = 0;
   return itemSom;
@@ -110,6 +113,7 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
   let legendas: boolean | undefined;
   let semLogos = false;
   let filmeAntigo: number | undefined;
+  let somDoFilme: boolean | undefined;
   let idioma: string | undefined;
   let canal: string | undefined;
   const vozes: Record<string, ConfigVozRoteiro> = Object.create(null);
@@ -209,6 +213,9 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
           const n = v === '' ? Number.NaN : Number(v);
           if (!(n >= 0 && n <= 1)) throw erro('filme_antigo deve ser um número de 0 a 1');
           filmeAntigo = n;
+        } else if (k === 'som_do_filme') {
+          if (v !== 'sim' && v !== 'nao') throw erro('som_do_filme deve ser sim ou nao');
+          somDoFilme = v === 'sim';
         }
         return;
       }
@@ -250,6 +257,7 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
     legendas: legendasAtivas,
     ...(semLogos ? { sem_logos: true as const } : {}),
     ...(filmeAntigo !== undefined ? { filme_antigo: filmeAntigo } : {}),
+    ...(somDoFilme !== undefined ? { som_do_filme: somDoFilme } : {}),
     ...(canal ? { canal } : {}),
     ...(idioma ? { idioma } : {}),
     vozes,

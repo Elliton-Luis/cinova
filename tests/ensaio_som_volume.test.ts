@@ -1,6 +1,6 @@
 // T24 comp. 13 e "Nunca um efeito mais alto que a voz": os níveis medidos no WAV.
 import {
-  FPS, amostras, ffmpeg, gravarVoz, momentoMaisAlto, mixarSemVoz, nivel, nomes, ordenar, pastaNova, ensaio, textoDoRoteiro, type Cena,
+  FPS, amostras, ffmpeg, gravarVoz, momentoMaisAlto, mixarSemVoz, nivel, nomes, ordenar, pastaNova, ensaio, textoDoRoteiro, SEM_SOM_DO_FILME, type Cena,
 } from './ensaio_som_de_teste.ts';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -40,7 +40,7 @@ function pastaComApito(): string {
   return pasta;
 }
 const medirApito = async (som: string) =>
-  momentoMaisAlto((await mixarSemVoz([{ segundos: 4, sons: [som] }], pastaComApito())).wav);
+  momentoMaisAlto((await mixarSemVoz([{ segundos: 4, sons: [som] }], pastaComApito(), SEM_SOM_DO_FILME)).wav);
 
 // O teto é -20 LUFS momentâneo e -9 dBFS de pico, o que vier primeiro.
 test('T24 comp. 13: som continuo acima do teto e abaixado ate -20 LUFS', async () => {
@@ -55,7 +55,8 @@ test('T24 comp. 13: som curto acima do teto e abaixado ate o pico de -9 dBFS', a
   ffmpeg(['-f', 'lavfi', '-i', "aevalsrc='0.9*sin(2*PI*2000*t)*lt(t,0.02)':s=48000:d=1", '-ac', '2',
     path.join(pasta, 'originais', 'estalo.wav')]);
 
-  const { lufs, pico } = momentoMaisAlto((await mixarSemVoz([{ segundos: 4, sons: ['estalo 1 v2'] }], pasta)).wav);
+  const { wav } = await mixarSemVoz([{ segundos: 4, sons: ['estalo 1 v2'] }], pasta, SEM_SOM_DO_FILME);
+  const { lufs, pico } = momentoMaisAlto(wav);
 
   assert.ok(Math.abs(pico + 9) <= 0.5, `pico ${pico} dBFS`);
   assert.ok(lufs <= -19.5, `${lufs} LUFS`);

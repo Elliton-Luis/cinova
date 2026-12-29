@@ -37,7 +37,7 @@ export function listarAvisosDeQualidade(
   }
 
   const temSomEsperado = Boolean(
-    timeline.falas.length || timeline.audio_unico || timeline.sons.length || timeline.musica,
+    timeline.falas.length || timeline.audio_unico || timeline.sons.length || timeline.sons_do_filme || timeline.musica,
   );
   const ausentes: [boolean, ItemVerificacaoQualidade['categoria'], string][] = [
     [temSomEsperado && medidas.true_peak_dbtp === null, 'audio', 'o True Peak'],

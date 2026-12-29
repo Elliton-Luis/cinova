@@ -19,7 +19,10 @@ after(() => { copia.apagar(); rmSync(temporaria, { recursive: true, force: true 
 const DIR_SONS = path.join(copia.raiz, 'assets', 'sons');
 mkdirSync(DIR_SONS, { recursive: true });
 const geradoras = readFileSync(path.join(REPOSITORIO, 'engine', 'audio', 'sfx.py'), 'utf-8');
-for (const [, nome] of geradoras.matchAll(/^def (\w+)\(\) -> np\.ndarray:/gm)) {
+// As gravações que a cópia traz também ficam mudas.
+const gravacoes = Object.keys(JSON.parse(readFileSync(path.join(DIR_SONS, 'origens.json'), 'utf-8')));
+const criados = [...geradoras.matchAll(/^def (\w+)\(\) -> np\.ndarray:/gm)].map((m) => m[1]);
+for (const nome of new Set([...criados, ...gravacoes])) {
   ffmpeg(['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', '0.3', path.join(DIR_SONS, `${nome}.wav`)]);
 }
 

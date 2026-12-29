@@ -11,8 +11,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, windows-latest]
+        parte: [1, 2, 3, 4]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,5 +30,16 @@ jobs:
         run: choco install ffmpeg -y
       - run: npm ci
       - run: npm run preparar
-      - run: npm run typecheck
-      - run: npm test
+      - if: matrix.parte == 1
+        run: npm run typecheck
+      # Cada parte roda um quarto dos arquivos. Em um computador pessoal, `npm test` roda tudo.
+      - run: node --test --test-force-exit --test-shard=${{ matrix.parte }}/4 "tests/*.test.ts"
+      # Se os testes de Node falharem, os de Python rodam mesmo assim, como no `npm test`.
+      - if: ${{ !cancelled() && matrix.parte == 1 }}
+        shell: bash
+        env:
+          PYTHONUTF8: '1'
+        run: |
+          python_do_projeto=.venv/bin/python
+          if [ "$RUNNER_OS" = Windows ]; then python_do_projeto=.venv/Scripts/python.exe; fi
+          "$python_do_projeto" -m unittest discover -s tests -p 'test_*.py'

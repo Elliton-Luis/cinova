@@ -40,7 +40,10 @@ O usuário pediu, em 2026-12-28: "seria bom add um chiado de filme, um som do pr
 - Os três sons são gravações CC0 prontas, versionadas em `assets/sons/`. O `sfx.py` não os cria.
 - O som pedido com `~` é um som comum: conta no limite por minuto e não segue o item 4.
 - Vídeo com menos de 6 s: o começo e o fim ficam com metade do tempo cada um.
-- Janelas do mesmo som que se cruzam viram uma só.
+- Janelas do mesmo som que se cruzam, se encostam ou têm menos de 0,6 s entre elas viram uma só.
+- `projetor_rodando` e `chiado_de_filme` repetem sem silêncio na emenda. Um som mais curto que a janela repete até o fim dela.
 - O volume parte de 16 dB abaixo da voz: `mixagem.som_do_filme_abaixo_da_voz_db`.
 - As regras do som ficam em arquivos próprios, fora de `filme_antigo.ts`: mudar o som não refaz a imagem.
 - O áudio guardado muda de chave quando a regra do som do filme muda.
+- `limpar` com o escopo `assets_baixados` preserva as gravações listadas em `assets/sons/origens.json`: elas fazem parte do projeto. Som fora dessa lista continua a ser apagado.
+- Toda gravação de `origens.json` é procurada na pasta de dados e depois em `assets/sons/` do repositório. Se faltar nos dois, o erro cita o arquivo e o comando `git checkout`.

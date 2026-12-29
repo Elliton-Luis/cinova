@@ -1,5 +1,5 @@
 // T24, Cuidados: o que refaz o áudio e o que refaz a imagem.
-import { PASTA_DADOS_TESTE, amostras, ensaio, ffmpeg, textoDoRoteiro } from './ensaio_som_de_teste.ts';
+import { PASTA_DADOS_TESTE, SEM_SOM_DO_FILME, amostras, ensaio, ffmpeg, textoDoRoteiro } from './ensaio_som_de_teste.ts';
 import { ler, orquestrador, pastaDe, rendersPedidos, mudarManifesto } from './projeto_de_teste.ts';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -71,7 +71,7 @@ test('T24 Cuidados: outro perfil mantem o hash do audio de antes, com ou sem ima
 
 test('T24 Cuidados: o audio e refeito quando a imagem da cena aparece ou some', async () => {
   mkdirSync(path.join(PASTA_DADOS_TESTE, 'assets', 'sons'), { recursive: true });
-  const roteiro = textoDoRoteiro([{ tipo: 'ensaio_imagem_texto', segundos: 3, params: 'titulo="Ler"' }]);
+  const roteiro = textoDoRoteiro([{ tipo: 'ensaio_imagem_texto', segundos: 3, params: 'titulo="Ler"' }], SEM_SOM_DO_FILME);
   const criado = await orquestrador.criarProjeto({ roteiroTexto: roteiro, modoVoz: 'sem_voz', autoAvancarPrevia: false });
   mkdirSync(path.join(pastaDe(criado), 'originais'), { recursive: true });
   ffmpeg(['-f', 'lavfi', '-i', 'color=red:s=64x48', '-frames:v', '1', path.join(pastaDe(criado), 'originais', 'a.jpg')]);
@@ -90,7 +90,8 @@ test('T24 Cuidados: o audio e refeito quando a imagem da cena aparece ou some', 
 });
 
 test('T24 Cuidados: reavaliar o video final com imagem que nao existe usa o audio da producao', async () => {
-  const roteiro = textoDoRoteiro([{ tipo: 'ensaio_imagem_texto', segundos: 3, params: 'titulo="Ler" imagem="originais/sumida.jpg"' }])
+  const cena = { tipo: 'ensaio_imagem_texto', segundos: 3, params: 'titulo="Ler" imagem="originais/sumida.jpg"' };
+  const roteiro = textoDoRoteiro([cena], SEM_SOM_DO_FILME)
     .replace('titulo: Som', 'titulo: Sumida');
   const criado = await orquestrador.criarProjeto({ roteiroTexto: roteiro, modoVoz: 'sem_voz', autoAvancarPrevia: false });
   await orquestrador.avancarOuRetomarProjeto(criado.id, { ateEtapa: 'final' });

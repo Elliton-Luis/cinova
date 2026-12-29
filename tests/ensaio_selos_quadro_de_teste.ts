@@ -32,9 +32,9 @@ export function prepararQuadrosComSelos(cenas: CenaDeSelo[]): void {
   prepararQuadros();
 }
 
-export async function desenhar(cena: CenaDeSelo, frame: number, formato = '16:9') {
-  const rgb = lerPixels(await quadro(montar([cena], { formato, cabecalho: ['filme_antigo: 0'] }), frame));
-  const [largura, altura] = formato === '16:9' ? [480, 270] : [270, 480];
+export async function desenhar(cena: CenaDeSelo, frame: number, formato = '16:9', escala = 0.25) {
+  const rgb = lerPixels(await quadro(montar([cena], { formato, cabecalho: ['filme_antigo: 0'] }), frame, escala));
+  const [largura, altura] = (formato === '16:9' ? [1920, 1080] : [1080, 1920]).map((lado) => lado * escala);
   assert.equal(rgb.length, largura * altura * 3);
   const testes: Record<Cor, (r: number, g: number, b: number) => boolean> = {
     magenta: (r, g, b) => r > 170 && g < 90 && b > 170,
@@ -49,9 +49,10 @@ export async function desenhar(cena: CenaDeSelo, frame: number, formato = '16:9'
 
 export function caixaDe(pontos: Ponto[]): Caixa {
   assert.ok(pontos.length > 0, 'o selo nao aparece no quadro');
-  const xs = pontos.map((p) => p.x);
-  const ys = pontos.map((p) => p.y);
-  return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+  // Sem `Math.min(...lista)`: no tamanho do vídeo há pontos demais para a pilha.
+  return pontos.reduce((c, p) => ({
+    x0: Math.min(c.x0, p.x), x1: Math.max(c.x1, p.x), y0: Math.min(c.y0, p.y), y1: Math.max(c.y1, p.y),
+  }), { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity });
 }
 
 export const centro = (pontos: Ponto[]): Ponto => ({

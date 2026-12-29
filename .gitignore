@@ -10,7 +10,10 @@ assets/modelos_tts/*.onnx
 assets/modelos_tts/*.bin
 # O sistema cria os outros sons. As gravações com origem em origens.json vão para o Git.
 assets/sons/*.wav
+!assets/sons/chiado_de_filme.wav
 !assets/sons/couro_caindo.wav
+!assets/sons/projetor_ligando.wav
+!assets/sons/projetor_rodando.wav
 !assets/sons/livro_abrindo.wav
 !assets/sons/livro_fechando.wav
 !assets/sons/livro_pousando_1.wav

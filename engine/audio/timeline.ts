@@ -11,6 +11,7 @@ import { planejarSelosDoRoteiro } from '../midia/logos.ts';
 import { lerComeco, tempoDaCena } from '../roteiro/comeco_vazio.ts';
 import { escolherTransicao, lerForcaDoFilme } from '../roteiro/filme_antigo.ts';
 import { colocarSelos } from '../roteiro/selos.ts';
+import { acrescentarSomDoFilme, SONS_DO_FILME, usaSomDoFilme } from '../roteiro/som_do_filme.ts';
 import type { ResultadoAudioVoz } from './adaptadores_voz.ts';
 import { listarSonsDaTimeline, somDoSelo, type CenaComSom } from './sons_da_timeline.ts';
 
@@ -32,6 +33,7 @@ export function listarNomesSonsRoteiro(roteiro: RoteiroParsed, perfil: PerfilVid
       for (const r of perfil.foley_padrao[c.tipo] ?? []) nomes.add(r.som);
     }
   }
+  if (usaSomDoFilme(roteiro, perfil)) for (const som of SONS_DO_FILME) nomes.add(som);
   return [...nomes].sort();
 }
 
@@ -114,7 +116,7 @@ export function montarTimelineProjeto(
       ult.duracao = duracaoTotal - ult.inicio;
     }
 
-    return {
+    return acrescentarSomDoFilme({
       titulo: roteiro.titulo,
       perfil: perfil.id,
       formato: roteiro.formato,
@@ -133,7 +135,7 @@ export function montarTimelineProjeto(
       cenas: cenasTl,
       falas: falasTl,
       sons: montarSons(duracoesDaFala),
-    };
+    }, roteiro, resolverSom);
   }
 
   // Modo TTS por fala ou Modo Sem Voz
@@ -182,7 +184,7 @@ export function montarTimelineProjeto(
     });
   }
 
-  return {
+  return acrescentarSomDoFilme({
     titulo: roteiro.titulo,
     perfil: perfil.id,
     formato: roteiro.formato,
@@ -199,5 +201,5 @@ export function montarTimelineProjeto(
     cenas: cenasTl,
     falas: falasTl,
     sons: montarSons(cenasTl.map((c) => c.duracao)),
-  };
+  }, roteiro, resolverSom);
 }

@@ -12,6 +12,7 @@ import { listarAvisosDoComeco } from '../engine/roteiro/comeco.ts';
 import { listarAvisosDoFilme } from '../engine/roteiro/filme_antigo.ts';
 import { interpretarRoteiro } from '../engine/roteiro/parser.ts';
 import { listarAvisosDeRitmo, montarLinhasDoPlano, type LinhaDoPlano } from '../engine/roteiro/plano.ts';
+import { listarLinhasDoSomDoFilme } from '../engine/roteiro/som_do_filme.ts';
 import { validarRoteiroContraPerfil } from '../engine/roteiro/validar.ts';
 import { inferirModoVoz } from './modo_de_voz.ts';
 
@@ -53,6 +54,7 @@ export function rodarComandoPlano(alvo: string | undefined, flags: Record<string
   if (tempoEstimado) console.log('tempo estimado (sem áudio alinhado)');
   console.log(montarTabela(linhas));
   console.log(`Duração total: ${formatarTempo(timeline.duracao / timeline.formato.fps)}${tempoEstimado ? ' (tempo estimado)' : ''}`);
+  for (const linha of listarLinhasDoSomDoFilme(timeline)) console.log(linha);
   const todos = [
     ...avisos,
     ...fala.avisos,

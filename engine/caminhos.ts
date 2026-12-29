@@ -5,6 +5,7 @@ export const DIR_ENGINE = path.join(RAIZ, 'engine');
 export const DIR_PERFIS = path.join(RAIZ, 'perfis');
 export const DIR_CABINE = path.join(RAIZ, 'cabine');
 export const DIR_FONTES = path.join(RAIZ, 'assets', 'fontes');
+export const DIR_SONS_DO_REPOSITORIO = path.join(RAIZ, 'assets', 'sons');
 
 export const RAIZ_DADOS = path.resolve(process.env.HS_RAIZ_DADOS || RAIZ);
 export const DIR_ASSETS = path.join(RAIZ_DADOS, 'assets');

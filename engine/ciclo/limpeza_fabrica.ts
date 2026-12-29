@@ -11,6 +11,7 @@ import {
   DIR_PROJETOS,
 } from '../caminhos.ts';
 import type { EscopoLimpeza } from '../contratos.ts';
+import { listarGravacoesComOrigem } from '../midia/gravacoes_do_acervo.ts';
 import { listarSonsDisponiveis } from '../roteiro/validar.ts';
 
 export const TOKEN_CONFIRMACAO_LIMPEZA = 'CONFIRMAR_LIMPEZA';
@@ -75,8 +76,8 @@ function alvosEscopo(escopo: EscopoLimpeza): string[] {
       ...listarFilhosExcetoGitkeep(path.join(DIR_ASSETS, 'imagens')),
       ...listarFilhosExcetoGitkeep(path.join(DIR_ASSETS, 'musicas')),
     ];
-    // Sons extras nao pertencentes ao catalogo sintetico base de sfx.py
-    const sonsBase = new Set(listarSonsSinteticosBase());
+    // Sons extras: fora do catalogo sintetico de sfx.py e das gravacoes do projeto.
+    const sonsBase = new Set([...listarSonsSinteticosBase(), ...listarGravacoesComOrigem()]);
     const pastaSons = path.join(DIR_ASSETS, 'sons');
     if (existsSync(pastaSons)) {
       for (const arq of readdirSync(pastaSons)) {

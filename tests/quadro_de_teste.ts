@@ -44,11 +44,11 @@ export const falaCom = (...pares: [string, number][]): FalaTimeline[] => [{
   palavras: pares.map(([, quadro]) => [quadro, quadro + 1]),
 }];
 
-export async function quadro(timeline: TimelineProjeto, frame = timeline.duracao - 1): Promise<Buffer> {
+export async function quadro(timeline: TimelineProjeto, frame = timeline.duracao - 1, escala = 0.25): Promise<Buffer> {
   const inputProps = { timeline, semAudio: true, exibirLegendaReact: false };
   const comum = { serveUrl, inputProps, chromiumOptions, puppeteerInstance: navegador, timeoutInMilliseconds: PRAZO_MS };
   const composition = await selectComposition({ ...comum, id: 'projeto2d' });
-  const { buffer } = await renderStill({ ...comum, composition, frame, scale: 0.25, imageFormat: 'png' });
+  const { buffer } = await renderStill({ ...comum, composition, frame, scale: escala, imageFormat: 'png' });
   assert.ok(buffer);
   return buffer;
 }

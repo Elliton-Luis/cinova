@@ -1,4 +1,4 @@
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, symlinkSync, unlinkSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync, unlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 
@@ -13,7 +13,18 @@ export function copiar(origem: string, destino: string, ignorados: string[] = []
   for (const nome of readdirSync(origem)) copiar(path.join(origem, nome), path.join(destino, nome), ignorados);
 }
 
-/** Copia o código (sem dados, .env ou .venv) para uma pasta com espaço e acento. */
+// As gravações fazem parte do projeto: o sfx.py não as cria.
+function copiarGravacoes(raiz: string): void {
+  const sons = path.join('assets', 'sons');
+  const lista = path.join(sons, 'origens.json');
+  mkdirSync(path.join(raiz, sons), { recursive: true });
+  copiar(path.join(RAIZ_REPOSITORIO, lista), path.join(raiz, lista));
+  for (const nome of Object.keys(JSON.parse(readFileSync(path.join(raiz, lista), 'utf-8')))) {
+    copiar(path.join(RAIZ_REPOSITORIO, sons, `${nome}.wav`), path.join(raiz, sons, `${nome}.wav`));
+  }
+}
+
+/** Copia o código e as gravações (sem dados, .env ou .venv) para uma pasta com espaço e acento. */
 export function copiarRepositorio(opcoes: { comDependencias: boolean }): { raiz: string; apagar: () => void } {
   const base = mkdtempSync(path.join(tmpdir(), 'cinova_copia_'));
   const raiz = path.join(base, 'pasta com espaço ção');
@@ -21,6 +32,7 @@ export function copiarRepositorio(opcoes: { comDependencias: boolean }): { raiz:
   for (const item of ['engine', 'cabine', 'perfis', 'package.json', 'package-lock.json', 'requirements.txt', 'requirements_ia.txt']) {
     copiar(path.join(RAIZ_REPOSITORIO, item), path.join(raiz, item), IGNORADOS);
   }
+  copiarGravacoes(raiz);
   const atalho = path.join(raiz, 'node_modules');
   const dependencias = path.join(RAIZ_REPOSITORIO, 'node_modules');
   if (opcoes.comDependencias && existsSync(dependencias)) symlinkSync(dependencias, atalho, 'junction');

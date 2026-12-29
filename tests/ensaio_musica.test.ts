@@ -47,7 +47,9 @@ test('T12 item 20: os outros perfis nao ganham aviso de musica', () => {
 
 /** O maior volume do áudio final do projeto, em dB. O silêncio fica perto de -90. */
 async function volume(texto: string): Promise<number> {
-  const criado = await orquestrador.criarProjeto({ roteiroTexto: texto, modoVoz: 'sem_voz', autoAvancarPrevia: false });
+  // Mede a música: o som do filme esconderia a diferença.
+  const semFilme = texto.replace('fps: 12\n', 'fps: 12\nsom_do_filme: nao\n');
+  const criado = await orquestrador.criarProjeto({ roteiroTexto: semFilme, modoVoz: 'sem_voz', autoAvancarPrevia: false });
   const depois = await orquestrador.avancarOuRetomarProjeto(criado.id, { ateEtapa: 'previa' });
   const wav = path.join(pastaDe(depois), 'audio_final.wav');
   const r = spawnSync('ffmpeg', ['-hide_banner', '-i', wav, '-af', 'volumedetect', '-f', 'null', '-'], { encoding: 'utf-8' });

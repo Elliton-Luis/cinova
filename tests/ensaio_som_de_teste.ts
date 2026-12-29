@@ -16,6 +16,9 @@ export { PASTA_DADOS_TESTE, ffmpeg };
 export const FPS = 24;
 export const ensaio = (): PerfilVideo => carregarPerfil('ensaio_escuro');
 
+/** Cabeçalho dos cenários que medem só efeitos e música, sem o som do filme. */
+export const SEM_SOM_DO_FILME = ['musica: nenhuma', 'som_do_filme: nao'];
+
 export type Cena = {
   tipo?: string;
   params?: string;
@@ -122,9 +125,11 @@ export async function mixar(m: Mixagem): Promise<{ wav: string; timeline: Timeli
 }
 
 /** Roteiro sem voz pelo caminho do pipeline: monta a timeline, acha os sons e mixa. */
-export async function mixarSemVoz(cenas: Cena[], pasta = pastaNova()): Promise<{ wav: string; timeline: TimelineProjeto }> {
+export async function mixarSemVoz(
+  cenas: Cena[], pasta = pastaNova(), cabecalho?: string[],
+): Promise<{ wav: string; timeline: TimelineProjeto }> {
   const perfil = ensaio();
-  const roteiro = interpretarRoteiro(textoDoRoteiro(cenas));
+  const roteiro = interpretarRoteiro(textoDoRoteiro(cenas, cabecalho));
   const manifesto = { modo_voz: 'sem_voz', idioma: 'pt-br', caminhos: {} } as unknown as ManifestoProjeto;
   const timeline = await montarTimelineDoProjeto(manifesto, roteiro, perfil, pasta);
   const wav = path.join(pasta, 'audio_final.wav');

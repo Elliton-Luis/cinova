@@ -5,6 +5,7 @@ import { executarProcesso } from '../ambiente/processos.ts';
 import { ambienteDoPython, exigirPython } from '../ambiente/python.ts';
 import { DIR_ASSETS, DIR_ENGINE } from '../caminhos.ts';
 import { localizarArquivoDoRoteiro } from '../midia/arquivo_do_roteiro.ts';
+import { buscarGravacao } from '../midia/gravacoes_do_acervo.ts';
 import { IDIOMA_PADRAO } from '../roteiro/idiomas.ts';
 import { dividirPalavras, dividirTextoSemEspacos, marcaDoAlinhamento } from '../roteiro/palavras.ts';
 import { completarVozesDasFalas } from './vozes_das_falas.ts';
@@ -53,6 +54,8 @@ export async function resolverArquivoSom(nomeSom: string, pastaProjeto?: string)
   }
   const emAssets = path.join(DIR_ASSETS, 'sons', `${nomeSom}.wav`);
   if (existsSync(emAssets)) return emAssets;
+  const gravacao = buscarGravacao(nomeSom);
+  if (gravacao) return gravacao;
 
   const r = await executarProcesso(exigirPython('principal'), [path.join(DIR_ENGINE, 'audio/sfx.py'), nomeSom], {
     env: ambienteDoPython(),

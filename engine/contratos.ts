@@ -80,6 +80,7 @@ export type MixagemPerfil = {
   musica_reducao_razao: number;
   musica_reducao_limite: number;
   efeito_pico_max_dbfs: number;
+  som_do_filme_abaixo_da_voz_db?: number; // projetor e chiado; sem o campo, 16
   intervalo_min_s?: number; // entre dois sons automáticos
   efeitos_max_por_minuto?: number; // acima disso o `validar` avisa
 };
@@ -188,6 +189,7 @@ export type RoteiroParsed = {
   sem_musica?: boolean; // `musica: nenhuma`: pedido de vídeo sem música
   legendas: boolean;
   filme_antigo?: number; // vale mais que o do perfil
+  som_do_filme?: boolean; // `som_do_filme: nao` cala o projetor e o chiado
   sem_logos?: true; // `logos: nenhum`: sem logo automático
   vozes: Record<string, ConfigVozRoteiro>;
   cenas: CenaRoteiro[];
@@ -210,6 +212,16 @@ export type SomTimeline = {
   arquivo: string; // caminho relativo a pasta de sons ou projeto
   inicio: number; // frame absoluto
   duracao?: number; // frames
+  volume: number;
+};
+
+// Janela do projetor ou do chiado. Tempos em quadros; `volume` é a força do filme.
+export type SomDoFilmeTimeline = {
+  arquivo: string;
+  inicio: number;
+  duracao: number;
+  entrada: number;
+  saida: number;
   volume: number;
 };
 
@@ -253,6 +265,7 @@ export type TimelineProjeto = {
   cenas: CenaTimeline[];
   falas: FalaTimeline[];
   sons: SomTimeline[];
+  sons_do_filme?: SomDoFilmeTimeline[];
 };
 
 // ---------- Estado do Pipeline, Qualidade e Armazenamento ----------

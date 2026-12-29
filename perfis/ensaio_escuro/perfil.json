@@ -122,6 +122,7 @@
     "musica_reducao_razao": 1.5,
     "musica_reducao_limite": 0.03,
     "efeito_pico_max_dbfs": -9,
+    "som_do_filme_abaixo_da_voz_db": 16,
     "intervalo_min_s": 2,
     "efeitos_max_por_minuto": 11
   },

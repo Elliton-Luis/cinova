@@ -127,7 +127,7 @@ export async function avaliarQualidadeProjeto(opts: {
         valor_medido: aud.lufs_integrado,
         limite_esperado: `${q.lufs_alvo_com_voz} ± ${q.tolerancia_lufs} LUFS`,
       });
-    } else if (timeline.sons.length > 0) {
+    } else if (timeline.sons.length > 0 || timeline.sons_do_filme) {
       const foleyAudivel = aud.lufs_integrado >= q.lufs_min_sem_voz || (aud.true_peak_dbtp !== null && aud.true_peak_dbtp >= -32);
       itens.push({
         codigo: 'audio_loudness_foley',

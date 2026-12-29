@@ -6,14 +6,23 @@ const LUFS_MOMENTANEO_MAXIMO = -20;
 const PICO_MINIMO_DO_LIMITADOR = 0.0625; // o menor que o alimiter aceita
 
 // `corte` são os filtros que encurtam o som, para medir só o que toca.
-export async function limitarVolumeDoEfeito(arquivo: string, corte: string, volume: number): Promise<number> {
+export async function medirVolumeMomentaneoMaximo(
+  arquivo: string,
+  corte: string,
+  opcoesDeEntrada: string[] = [],
+): Promise<number | null> {
   const log = await rodarFfmpeg(
-    ['-i', arquivo, '-af', `${PREPARO_DO_AUDIO},${corte}apad=pad_dur=0.5,ebur128`, '-f', 'null', '-'],
+    [...opcoesDeEntrada, '-i', arquivo, '-af', `${PREPARO_DO_AUDIO},${corte}apad=pad_dur=0.5,ebur128`, '-f', 'null', '-'],
     'info',
   );
   const leituras = [...log.matchAll(/ M:\s*(-?[\d.]+)/g)].map((m) => Number(m[1]));
   const maisAlto = leituras.reduce((a, b) => Math.max(a, b), -Infinity);
-  if (!Number.isFinite(maisAlto)) return volume;
+  return Number.isFinite(maisAlto) ? maisAlto : null;
+}
+
+export async function limitarVolumeDoEfeito(arquivo: string, corte: string, volume: number): Promise<number> {
+  const maisAlto = await medirVolumeMomentaneoMaximo(arquivo, corte);
+  if (maisAlto === null) return volume;
   return Math.min(volume, 10 ** ((LUFS_MOMENTANEO_MAXIMO - maisAlto) / 20));
 }
 
