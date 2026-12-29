@@ -8,7 +8,7 @@ const CENAS = [
   'ensaio_mapa | 4s | centro="Poder" ramos="Igreja: dogma; Armas: lança"',
   'ensaio_linha_tempo | 4s | titulo="Disputa" eventos="1277|Censura;1323|Resposta"',
   'ensaio_dueto | 4s | esq_imagem="vermelho.png" dir_imagem="azul.png"',
-  'ensaio_encerramento | 4s | titulo="Crivo Racional"',
+  'ensaio_encerramento | 4s | titulo="Canal de Teste"',
 ];
 
 test('T11 comp. 7: a entrada move cada cena no comeco e nao muda o quadro final', async (t) => {

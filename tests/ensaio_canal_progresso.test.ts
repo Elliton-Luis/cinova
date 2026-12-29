@@ -6,7 +6,7 @@ import { A, CENA, L, produzir } from './mp4_de_teste.ts';
 let com: Buffer[];
 let sem: Buffer[];
 before(async () => {
-  com = await produzir('com', 'canal: Crivo Racional');
+  com = await produzir('com', 'canal: Canal de Teste');
   sem = await produzir('sem', '');
 });
 

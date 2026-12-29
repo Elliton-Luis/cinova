@@ -149,14 +149,14 @@ const hashes = (tl: ReturnType<typeof linhaDoTempo>) =>
   tl.cenas.slice(0, 2).map((c) => hashSegmentoCena(tl, c, 1, 'base', PASTA_DADOS_TESTE));
 
 test('T12 comp. 2: mudar a duracao do video ou o nome do canal nao refaz as outras cenas', async (t) => {
-  const base = hashes(linhaDoTempo('canal: Crivo Racional', 3));
-  await t.test('duracao', () => assert.deepEqual(hashes(linhaDoTempo('canal: Crivo Racional', 30)), base));
+  const base = hashes(linhaDoTempo('canal: Canal de Teste', 3));
+  await t.test('duracao', () => assert.deepEqual(hashes(linhaDoTempo('canal: Canal de Teste', 30)), base));
   await t.test('nome do canal', () => assert.deepEqual(hashes(linhaDoTempo('canal: Outro Nome', 3)), base));
   await t.test('sem canal', () => assert.deepEqual(hashes(linhaDoTempo('', 3)), base));
 });
 
 test('T12 comp. 2: mudar uma cena nao refaz os segmentos das outras', () => {
-  const tl = linhaDoTempo('canal: Crivo Racional', 3);
+  const tl = linhaDoTempo('canal: Canal de Teste', 3);
   const outra = structuredClone(tl);
   outra.cenas[2].params.termo = 'quatro';
 

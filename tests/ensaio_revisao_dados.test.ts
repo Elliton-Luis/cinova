@@ -18,9 +18,9 @@ const avisosDoCanal = (canal: string, formato: string) => validarRoteiroContraPe
 ).avisos.filter((a) => /canal/i.test(a)).length;
 
 test('T12 r2 item 8: a validacao avisa quando o nome do canal nao cabe na largura', () => {
-  const [longo, medio] = ['Crivo Racional '.repeat(7).trim(), 'Crivo Racional de Filosofia e Ciências Humanas Ltda'];
+  const [longo, medio] = ['Canal de Teste '.repeat(7).trim(), 'Canal de Teste de Filosofia e Ciências Humanas Ltda'];
 
-  assert.deepEqual([avisosDoCanal('Crivo Racional', '16:9'), avisosDoCanal('Crivo Racional', '9:16')], [0, 0]);
+  assert.deepEqual([avisosDoCanal('Canal de Teste', '16:9'), avisosDoCanal('Canal de Teste', '9:16')], [0, 0]);
   assert.deepEqual([avisosDoCanal(longo, '16:9'), avisosDoCanal(longo, '9:16')], [1, 1]);
   assert.deepEqual([avisosDoCanal(medio, '16:9'), avisosDoCanal(medio, '9:16')], [0, 1], `${medio.length} letras`);
 });

@@ -125,7 +125,7 @@ test('T12 r2 item 6: a fonte da legenda em frases e do nome do canal vem do perf
   const original = carregarPerfil('ensaio_escuro');
   const perfil = JSON.parse(JSON.stringify(original).replace(/"Inter"/g, '"Oswald"'));
   const roteiro = interpretarRoteiro(
-    'titulo: F\nperfil: ensaio_escuro\ncanal: Crivo Racional\n== a ensaio_frase | 3s | texto="Um"\n',
+    'titulo: F\nperfil: ensaio_escuro\ncanal: Canal de Teste\n== a ensaio_frase | 3s | texto="Um"\n',
   );
   const tl = montarTimelineProjeto(roteiro, perfil, { modo: 'sem_voz' }, (s) => s);
   const [legenda, camadas] = ['f.ass', 'c.ass'].map((n) => path.join(PASTA_DADOS_TESTE, n));

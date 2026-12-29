@@ -30,7 +30,7 @@ musica: nenhuma
 == cartas ensaio_imagem | 5s | imagem="originais/cartas.jpg" modo="cheia" foco="0.5,0.4" titulo="Querem ganhar." texto="Não querem jogar."
 == carta_um ensaio_imagem | 5s | imagem="originais/cartas.jpg" modo="cheia" foco="0.42,0.24" zoom="2.4"
 == carta_dois ensaio_imagem | 5s | imagem="originais/cartas.jpg" modo="cheia" foco="0.87,0.76" zoom="2.5"
-== fim ensaio_encerramento | 5s | imagem="originais/marca.png" titulo="Crivo Racional"
+== fim ensaio_encerramento | 5s | imagem="originais/marca.png" titulo="Canal de Teste"
 `;
 
 test('T11 comp. 13: o roteiro do video aprovado passa na validacao, sem avisos', () => {

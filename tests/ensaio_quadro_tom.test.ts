@@ -37,7 +37,7 @@ test('T11 comp. 8: o tom e leve e puxa para o sepia', async () => {
   assert.ok(ehAzul(sepia), `o tom não é leve: ${sepia.r}, ${sepia.g}, ${sepia.b}`);
 });
 
-const ENCERRAMENTO = 'ensaio_encerramento | 4s | titulo="Crivo Racional"';
+const ENCERRAMENTO = 'ensaio_encerramento | 4s | titulo="Canal de Teste"';
 
 test('T11 comp. 8: a marca do encerramento nunca recebe o tom', async () => {
   const q = await desenharPontos(`${ENCERRAMENTO} imagem="marca.png" tom="sepia"`, 90);

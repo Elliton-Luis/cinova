@@ -183,7 +183,7 @@ titulo: Fé e ciência
 perfil: ensaio_escuro
 formato: 16:9
 legendas: true
-canal: Crivo Racional
+canal: Nome do Canal
 musica: arquivo="assets/musicas/<faixa>.mp3"
 
 == abertura ensaio_frase | corte | chapeu="ANTES DE COMEÇAR" texto="Não é uma verdade nova." risco="verdade nova"
@@ -201,7 +201,7 @@ A maior parte já foi descartada. Porém, ainda tem valor.
 == resposta ensaio_frase | corte | texto="Pensar só com certeza?" resposta="Não."
 Eu vou pensar sobre isso só quando tiver certeza? Não.
 
-== fim ensaio_encerramento | corte | titulo="Crivo Racional"
+== fim ensaio_encerramento | corte | titulo="Nome do Canal"
 ```
 
 ## Limites de texto

@@ -11,5 +11,5 @@ testarQuando([
     ['esq_texto', 'dir_texto'], [],
   ],
   // T31 comp. 10c: sem obra o título não espera a fala; com a marca, o quando_ continua a mandar.
-  ['ensaio_encerramento', 'titulo="Crivo Racional" imagem="marca.png"', ['titulo'], []],
+  ['ensaio_encerramento', 'titulo="Canal de Teste" imagem="marca.png"', ['titulo'], []],
 ]);

@@ -11,7 +11,7 @@ const luminancia = (q: Buffer, i: number) => 0.2126 * linear(q[i]) + 0.7152 * li
 
 test('T12 comp. 9: o nome do canal se le sobre obra clara', async () => {
   const quadroDe = async (nome: string, canal: string) => (await produzir(nome, canal, CLARA, RECORTE, LC * AC * 3))[CENA - 3];
-  const [nomeado, limpo] = [await quadroDe('claro_com', 'canal: Crivo Racional'), await quadroDe('claro_sem', '')];
+  const [nomeado, limpo] = [await quadroDe('claro_com', 'canal: Canal de Teste'), await quadroDe('claro_sem', '')];
   const [xs, ys]: number[][] = [[], []];
   for (let p = 0; p < LC * AC; p++) {
     if ([0, 1, 2].some((k) => Math.abs(nomeado[p * 3 + k] - limpo[p * 3 + k]) > 60)) {
