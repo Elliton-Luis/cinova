@@ -56,3 +56,11 @@ Aprovada na primeira rodada. O revisor matou o navegador na prévia e na folha r
 
 - **Provado:** com o navegador morto de propósito, `thumbs` gera as três imagens em 8 a 12 s.
 - **Sem prova:** a causa exata do código 0 no GitHub, rodada `52421596748`. Ninguém conseguiu repetir. Se voltar, o teste falha com a mensagem nova, e ela mostra em que comando.
+
+## 8. Depois do primeiro envio
+
+Na rodada `52439379679`, a trava mostrou "O comando thumbs parou antes de terminar" em dois testes do Windows.
+
+- **Causa provável, sem prova:** `thumbs_estilos` e `thumbs_texto` rodavam até 8 comandos `thumbs` juntos numa máquina pequena.
+- **Mudança:** `umaVezNaFila`, em `tests/thumbs_de_teste.ts`, deixa no máximo 2 gerações ao mesmo tempo em cada arquivo. Nenhuma conferência saiu.
+- **Custo:** os dois arquivos podem demorar mais.

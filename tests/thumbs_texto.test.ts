@@ -1,5 +1,5 @@
 // T28 comp. 4 e 8 e "Nunca texto cortado, nem carimbo que cubra a palavra inteira", medidos nos pixels.
-import { A, L, caixaDe, claro, corLisa, gerarOk, iguais, lerImagem, luz, opcao, umaVez, vermelho, type Caixa } from './thumbs_de_teste.ts';
+import { A, L, caixaDe, claro, corLisa, gerarOk, iguais, lerImagem, luz, opcao, umaVezNaFila, vermelho, type Caixa } from './thumbs_de_teste.ts';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
@@ -41,26 +41,26 @@ function blocos(arquivo: string): (Caixa & { area: number })[] {
 }
 
 // Cada geração custa um render: as opções vão juntas, de 3 em 3.
-const tresGrandes = umaVez(() => gerarOk([
+const tresGrandes = umaVezNaFila(() => gerarOk([
   em(1, 'risco', `texto="${LARGO}" risco="${LARGO}" resposta="${LARGO}"`),
   em(2, 'carimbo', `texto="${LARGO}" carimbo="${'M'.repeat(12)}"`),
   em(3, 'desmorona', `texto="${LARGO}" chapeu="Ainda é o"`),
 ]));
-const outrosECarimbo = umaVez(() => gerarOk([
+const outrosECarimbo = umaVezNaFila(() => gerarOk([
   em(1, 'cruza', `texto="${LARGO}"`),
   em(2, 'objeto', `texto="${LARGO}" frase="eles não compraram a flor"`),
   em(3, 'carimbo', 'texto="Lucro" carimbo="Cancelado"'),
 ]));
 // O ensaio_escuro não permite `papel`; a barra conta nos 24 caracteres.
-const papelGrande = umaVez(() => gerarOk(
+const papelGrande = umaVezNaFila(() => gerarOk(
   [em(1, 'papel', `texto="${'M'.repeat(11)} / ${'M'.repeat(10)}"`)], { perfil: 'colagem_editorial' }));
-const quebraEMetade = umaVez(() => gerarOk([
+const quebraEMetade = umaVezNaFila(() => gerarOk([
   em(1, 'cruza', 'texto="MMMM MMMM"'),
   em(2, 'cruza', 'texto="MMMM / MMMM"'),
   em(3, 'desmorona', 'texto="IIIIIIII"'), // "I" é um retângulo: letra inteira é um bloco alto e cheio.
 ]));
-const quebraNoCarimbo = umaVez(() => gerarOk([em(1, 'carimbo', 'texto="MM / MM" carimbo="Fim"')]));
-const caixas = (a: string, b: string, c: string) => umaVez(() => gerarOk([
+const quebraNoCarimbo = umaVezNaFila(() => gerarOk([em(1, 'carimbo', 'texto="MM / MM" carimbo="Fim"')]));
+const caixas = (a: string, b: string, c: string) => umaVezNaFila(() => gerarOk([
   em(1, 'carimbo', `texto="${a}" carimbo="Fim"`),
   em(2, 'cruza', `texto="${b}"`),
   em(3, 'risco', `texto="Isso é" risco="${c}" resposta="fé"`),

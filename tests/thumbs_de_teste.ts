@@ -87,6 +87,20 @@ export function umaVez<T>(fazer: () => Promise<T>): () => Promise<T> {
   return () => (feito ??= fazer());
 }
 
+// 2 renders por vez: cada um abre um empacotamento e um navegador, e a máquina pequena do GitHub não aguenta 8.
+const filas: Promise<unknown>[] = [Promise.resolve(), Promise.resolve()];
+let pedidos = 0;
+
+/** `umaVez` para geração que renderiza: espera a vez numa das filas. */
+export function umaVezNaFila<T>(fazer: () => Promise<T>): () => Promise<T> {
+  return umaVez(() => {
+    const fila = pedidos++ % filas.length;
+    const feito = filas[fila].then(fazer);
+    filas[fila] = feito.catch(() => {});
+    return feito;
+  });
+}
+
 export const jpgsDe = (pasta: string): string[] =>
   existsSync(pasta) ? readdirSync(pasta).filter((n) => n.endsWith('.jpg')).sort() : [];
 

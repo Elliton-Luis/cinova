@@ -1,5 +1,5 @@
 // T28 comp. 5 a 7: a aparência de cada controle, medida nos pixels.
-import { A, L, ciano, claro, corLisa, escuro, gerarOk, gravarLogo, gravarObra, lerImagem, magenta, meioX, opcao, umaVez, vermelho } from './thumbs_de_teste.ts';
+import { A, L, ciano, claro, corLisa, escuro, gerarOk, gravarLogo, gravarObra, lerImagem, magenta, meioX, opcao, umaVezNaFila, vermelho } from './thumbs_de_teste.ts';
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
@@ -21,22 +21,22 @@ const media = (q: ReturnType<typeof lerImagem>, canal: number): number => {
 const cinza = corLisa('cinza', '0x505050');
 const comLado = `imagem="${rosa}" texto="Lucro" carimbo="Fim"`;
 const emRubra = `imagem="${rubra}" texto="HHHHHH"`;
-const focoELuz = umaVez(() => gerarOk([
+const focoELuz = umaVezNaFila(() => gerarOk([
   em(1, 'cruza', `imagem="${rubroAzul}" texto="I" foco="0.1,0.5" zoom=3`),
   em(2, 'cruza', `imagem="${rubroAzul}" texto="I" foco="0.9,0.5" zoom=3`),
   em(3, 'cruza', `imagem="${cinza}" texto="I"`),
 ]));
-const luzELado = umaVez(() => gerarOk([
+const luzELado = umaVezNaFila(() => gerarOk([
   em(1, 'cruza', `imagem="${cinza}" texto="I" luz=1.8`),
   em(2, 'carimbo', comLado),
   em(3, 'carimbo', `${comLado} lado=direita`),
 ]));
-const negativos = umaVez(() => gerarOk([
+const negativos = umaVezNaFila(() => gerarOk([
   em(1, 'cruza', `imagem="${metades}" texto="HHHHHHHH"`),
   em(2, 'cruza', emRubra),
   em(3, 'cruza', `${emRubra} negativo=cor`),
 ]));
-const comLogo = (perfil: string, grupo: [string, string][]) => umaVez(() =>
+const comLogo = (perfil: string, grupo: [string, string][]) => umaVezNaFila(() =>
   gerarOk(grupo.map(([estilo, textos], i) => em(i + 1, estilo, `imagem="${escura}" ${textos} logo=netflix`)), { perfil }));
 const LOGO_A: [string, string][] = [
   ['risco', 'texto="Isso é" risco="ciência" resposta="fé."'], ['carimbo', 'texto="Plano" carimbo="Fim"'], ['desmorona', 'texto="Lucro"'],
