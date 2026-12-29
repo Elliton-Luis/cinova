@@ -401,7 +401,22 @@ Comandos:
   npm run limpar -- [--escopos=...] [--simular]           Limpeza seletiva / modelo de fábrica`);
 }
 
-main().catch((e) => {
+// Depois de uma queda do navegador, o Remotion pode deixar um servidor aberto que prende o processo.
+const PRAZO_PARA_SAIR_MS = 2_000;
+let comandoTerminou = false;
+
+// Se a fila de eventos esvazia antes de main() acabar, o Node sai com código 0 e sem mensagem.
+process.on('exit', (codigo) => {
+  if (comandoTerminou || codigo !== 0) return;
+  console.error(`O comando ${process.argv[2] ?? 'ajuda'} parou antes de terminar. Execute de novo.`);
+  process.exitCode = 1;
+});
+
+main().then(() => {
+  comandoTerminou = true;
+  // unref: só dispara se algo ainda segurar o processo.
+  setTimeout(() => process.exit(), PRAZO_PARA_SAIR_MS).unref();
+}).catch((e) => {
   console.error(e instanceof Error ? e.message : String(e));
   process.exit(1);
 });
