@@ -49,4 +49,4 @@ export const ESTILOS_DE_THUMB: Record<EstiloDeThumb, FichaDoEstilo> = {
   },
 };
 
-export const PARAMETROS_COMUNS = 'imagem (obrigatória), foco="x,y", zoom=1 a 3, luz=0.5 a 2, lado=direita (não no cruza), logo=<nome>';
+export const PARAMETROS_COMUNS = 'imagem (obrigatória), foco="x,y", zoom=1 a 3, luz=0.5 a 2, lado=direita (não no cruza), logo=<nome>, selo=nao (sem o selo do canal)';

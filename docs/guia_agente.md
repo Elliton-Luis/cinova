@@ -129,11 +129,12 @@ npm run -s cli -- thumbs --arquivo=<thumbs.txt> --saida=<pasta> --perfil=<id>   
 - O caminho da imagem começa na pasta do `thumbs.txt` ou em `assets/`.
 - Em todos os estilos valem `foco`, `zoom`, `luz` e `logo=<nome>`.
 - `lado=direita` troca a obra e o texto de lado. O `cruza` é centrado: nele, `lado` gera um aviso.
-- Valores aceitos: `foco="x,y"` de 0 a 1, `zoom` de 1 a 3, `luz` de 0.5 a 2, `lado=esquerda|direita`, `negativo=cor`, `recorte=sim|nao`.
+- Valores aceitos: `foco="x,y"` de 0 a 1, `zoom` de 1 a 3, `luz` de 0.5 a 2, `lado=esquerda|direita`, `negativo=cor`, `recorte=sim|nao`, `selo=nao`.
 - `texto` aceita até 24 caracteres, e `carimbo` aceita até 12. ` / ` quebra a linha.
 - O bloco `thumb` do `perfil.json` define os estilos permitidos, as cores e as fontes.
 - No tema escuro, o `objeto` usa fundo escuro e recorta o fundo claro da foto. `recorte=nao` desliga o recorte.
 - No tema claro, o `objeto` usa papel.
+- Se `canal/selo_da_thumb/` tem `.png`, cada thumb recebe o selo do canal. `selo=nao` tira o selo daquela thumb. A seção "A pasta do canal" do `GUIA.md` explica a regra.
 - Gerar de novo com menos opções apaga as `thumb_N.jpg` antigas do projeto. Com `--saida`, nada é apagado.
 - As thumbs não mudam o estado do projeto nem a qualidade do vídeo.
 

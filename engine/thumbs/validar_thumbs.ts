@@ -18,6 +18,7 @@ const VALORES: Record<string, { aceitos: string; vale: (valor: string) => boolea
   lado: { aceitos: 'esquerda ou direita', vale: (v) => v === 'esquerda' || v === 'direita' },
   negativo: { aceitos: 'cor', vale: (v) => v === 'cor' },
   recorte: { aceitos: 'sim ou nao', vale: (v) => v === 'sim' || v === 'nao' },
+  selo: { aceitos: 'nao', vale: (v) => v === 'nao' },
 };
 
 export const lerTexto = (opcao: OpcaoDeThumb, chave: string): string =>

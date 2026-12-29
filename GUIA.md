@@ -71,7 +71,25 @@ Se `canal/canal.md` já existe, leia o arquivo e pule esta seção. Senão, perg
 2. Você quer muitos efeitos, poucos ou nenhum?
 3. A thumb deve chocar, ironizar, perguntar ou ser calma?
 
-Copie `docs/modelos/canal.md` para `canal/canal.md` e preencha com as palavras da pessoa. Essa pasta fica só no computador dela.
+Copie `docs/modelos/canal.md` para `canal/canal.md` e preencha com as palavras da pessoa. O repositório público nunca recebe essa pasta.
+
+### A pasta do canal
+
+A pasta `canal/` é da pessoa, e o Git do Cinova a ignora. Ela pode ser um repositório privado: `git clone <endereço> canal`.
+
+A pasta aceita:
+
+- `canal.md`: a ficha do canal.
+- `referencias/`: os exemplos da pessoa.
+- `selo_da_thumb/`: um ou mais `.png` quadrados, com o selo do canal.
+- Os outros arquivos que a pessoa quiser guardar. O Cinova não os lê.
+
+Com um `.png` em `selo_da_thumb/`, o comando `thumbs` põe o selo em cada thumb:
+
+- O selo tem 112 px numa thumb de 1280×720, a 28 px das bordas, com sombra leve.
+- Ele fica no alto à direita. Com `lado=direita`, ele fica no alto à esquerda.
+- Com mais de um `.png`, o comando evita a cor que o canto da thumb já tem. Entre os selos que servem, ele alterna pela ordem de nome.
+- `selo=nao` numa linha do `thumbs.txt` tira o selo daquela thumb.
 
 ## 4. Aprenda com os exemplos
 

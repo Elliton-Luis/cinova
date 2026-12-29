@@ -11,6 +11,7 @@ import { avisarSobreThumbs, NOME_DO_ARQUIVO } from './avisos_de_thumbs.ts';
 import { montarFolha } from './folha.ts';
 import { lerThumbs } from './ler_thumbs.ts';
 import { renderizarThumbs, type ThumbParaGravar } from './render_thumbs.ts';
+import { carregarSelosDoCanal, colarSeloNaThumb, type SeloDoCanal } from './selo_do_canal.ts';
 import type { CoresDaThumb, DadosDaThumb, FontesDaThumb, OpcaoDeThumb } from './tipos.ts';
 import { lerTexto, TOTAL_DE_OPCOES, validarThumbs } from './validar_thumbs.ts';
 
@@ -77,6 +78,15 @@ function apagarThumbsSemOpcao(saida: string, opcoes: OpcaoDeThumb[]): void {
   }
 }
 
+async function colarSelos(opcoes: OpcaoDeThumb[], saida: string, selos: SeloDoCanal[], pub: string): Promise<void> {
+  if (!selos.length) return;
+  for (const opcao of opcoes.filter((o) => lerTexto(o, 'selo') !== 'nao')) {
+    const canto = lerTexto(opcao, 'lado') === 'direita' ? 'esquerda' : 'direita';
+    const thumb = path.join(saida, `thumb_${opcao.numero}.jpg`);
+    await colarSeloNaThumb(thumb, { numero: opcao.numero, canto }, selos, pub);
+  }
+}
+
 async function gerar(pedido: Pedido): Promise<ResultadoDasThumbs> {
   const opcoes = lerThumbs(lerArquivo(pedido.arquivo)).sort((a, b) => a.numero - b.numero);
   const erros = validarThumbs(opcoes, pedido.perfil, path.dirname(pedido.arquivo));
@@ -84,6 +94,7 @@ async function gerar(pedido: Pedido): Promise<ResultadoDasThumbs> {
   const avisos = avisarSobreThumbs(opcoes, pedido.projeto);
   const pub = mkdtempSync(path.join(tmpdir(), 'thumbs-'));
   try {
+    const selos = await carregarSelosDoCanal(pub);
     prepararPastaPublica(pub);
     mkdirSync(pedido.saida, { recursive: true });
     const thumbs: ThumbParaGravar[] = opcoes.map((o) => ({
@@ -91,6 +102,7 @@ async function gerar(pedido: Pedido): Promise<ResultadoDasThumbs> {
       saida: path.join(pedido.saida, `thumb_${o.numero}.jpg`),
     }));
     await renderizarThumbs(thumbs, pub);
+    await colarSelos(opcoes, pedido.saida, selos, pub);
     if (pedido.projeto) apagarThumbsSemOpcao(pedido.saida, opcoes);
     const arquivos = thumbs.map((t) => t.saida);
     const folha = path.join(pedido.saida, 'folha.jpg');

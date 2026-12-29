@@ -9,6 +9,7 @@ export const DIR_SONS_DO_REPOSITORIO = path.join(RAIZ, 'assets', 'sons');
 
 export const RAIZ_DADOS = path.resolve(process.env.HS_RAIZ_DADOS || RAIZ);
 export const DIR_ASSETS = path.join(RAIZ_DADOS, 'assets');
+export const DIR_SELOS_DO_CANAL = path.join(RAIZ_DADOS, 'canal', 'selo_da_thumb');
 export const DIR_INPUT = path.join(RAIZ_DADOS, 'input');
 export const DIR_PROJETOS = path.join(RAIZ_DADOS, 'projetos');
 export const DIR_OUTPUT = path.join(RAIZ_DADOS, 'output');
