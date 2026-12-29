@@ -35,18 +35,24 @@ export const opcao = (numero: number, estilo: string, params: string): string =>
 
 export type Rodada = { status: number | null; saida: string };
 
+// Quando o prazo acaba, a falha é do teste, nunca uma saída do produto.
+const PRAZO_DO_COMANDO_S = 400;
+
 export function rodarCli(args: string[], o: { raiz?: string; env?: NodeJS.ProcessEnv; duble?: string[] } = {}): Promise<Rodada> {
   const env = o.env ?? ambienteDoFilho({ HS_CODIFICADOR: 'cpu' });
   delete env.PEXELS_API_KEY;
   if (o.duble?.length) {
     env.NODE_OPTIONS = o.duble.map((n) => `--import=${pathToFileURL(path.join(import.meta.dirname, n)).href}`).join(' ');
   }
-  return new Promise((resolve) => {
-    const filho = spawn(process.execPath, ['cabine/cli.ts', ...args], { cwd: o.raiz ?? REPOSITORIO, env, timeout: 400_000 });
+  return new Promise((resolve, reject) => {
+    const filho = spawn(process.execPath, ['cabine/cli.ts', ...args], { cwd: o.raiz ?? REPOSITORIO, env, timeout: PRAZO_DO_COMANDO_S * 1000 });
     let saida = '';
     filho.stdout.on('data', (d) => (saida += d));
     filho.stderr.on('data', (d) => (saida += d));
-    filho.on('close', (status) => resolve({ status, saida }));
+    filho.on('close', (status) => {
+      if (filho.killed) return reject(new Error(`o comando passou de ${PRAZO_DO_COMANDO_S} s: cli ${args.join(' ')}`));
+      resolve({ status, saida });
+    });
   });
 }
 

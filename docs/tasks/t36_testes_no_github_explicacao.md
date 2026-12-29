@@ -44,4 +44,15 @@ if (!aceso[i] || reto[i]) continue;                                          // 
 
 - **Provado:** as falhas do GitHub se repetiram em um Linux local e sumiram com a medida nova. Um texto encolhido de propósito para 70 % reprova.
 - **Revisão:** só o orquestrador leu esta mudança. Não houve revisor separado.
-- **Falta:** a rodada verde no GitHub, depois do envio.
+- **Primeira rodada no GitHub:** 7 das 8 partes passaram. Faltou a parte 1 do Windows.
+
+## 5. O prazo que parecia defeito
+
+O teste da folha rápida faz dois renders juntos. Na máquina lenta, os 90 s acabavam, e o teste mostrava só "1 !== 0".
+
+```ts
+timeout: PRAZO_DO_COMANDO_S * 1000                         // 300 s, no lugar de 90
+if (erro?.killed) { return falhar(new Error(...)); }          // o tempo acabou: a falha diz "o comando passou de 300 s" e qual comando
+```
+
+Um teste que espera um erro do comando também falha quando o tempo acaba. Antes, ele podia passar pelo motivo errado.

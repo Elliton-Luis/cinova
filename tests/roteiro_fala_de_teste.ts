@@ -14,14 +14,22 @@ const CLI = path.resolve(import.meta.dirname, '..', 'cabine', 'cli.ts');
 
 export type Saida = { status: number; texto: string };
 
+// Máquina lenta passa de 90 s. Quando o prazo acaba, a falha é do teste, nunca uma saída do produto.
+const PRAZO_DO_COMANDO_S = 300;
+
 export function rodar(args: string[], comDubles = false): Promise<Saida> {
   const dubles = ['idiomas_processos_duble.ts', 'remotion_duble.ts']
     .flatMap((nome) => ['--import', pathToFileURL(path.join(import.meta.dirname, nome)).href]);
   const env = ambienteDoFilho({ HS_RAIZ_DADOS: PASTA_DADOS_TESTE, HS_CODIFICADOR: 'cpu' });
-  return new Promise((pronto) => {
+  return new Promise((pronto, falhar) => {
     execFile(process.execPath, [...(comDubles ? dubles : []), CLI, ...args],
-      { cwd: PASTA_DADOS_TESTE, env, encoding: 'utf-8', timeout: 90_000 },
-      (erro, stdout, stderr) => pronto({ status: erro ? Number(erro.code ?? 1) : 0, texto: `${stdout}\n${stderr}` }));
+      { cwd: PASTA_DADOS_TESTE, env, encoding: 'utf-8', timeout: PRAZO_DO_COMANDO_S * 1000 },
+      (erro, stdout, stderr) => {
+        if (erro?.killed) {
+          return falhar(new Error(`o comando passou de ${PRAZO_DO_COMANDO_S} s: cli ${args.join(' ')}`));
+        }
+        pronto({ status: erro ? Number(erro.code ?? 1) : 0, texto: `${stdout}\n${stderr}` });
+      });
   });
 }
 

@@ -14,13 +14,21 @@ export const duble = (nome: string): string => pathToFileURL(path.join(import.me
 export type Saida = { status: number; stdout: string; stderr: string };
 export type OpcoesDaCli = { raiz?: string; dubles?: string[]; env?: Record<string, string> };
 
+// Máquina lenta passa de 90 s. Quando o prazo acaba, a falha é do teste, nunca uma saída do produto.
+const PRAZO_DO_COMANDO_S = 300;
+
 export function rodarCli(args: string[], o: OpcoesDaCli = {}): Promise<Saida> {
   const importes = (o.dubles ?? []).flatMap((d) => ['--import', duble(d)]);
   const cli = path.join(o.raiz ?? RAIZ_DO_REPOSITORIO, 'cabine/cli.ts');
   const env = ambienteDoFilho({ HS_RAIZ_DADOS: PASTA_DADOS_TESTE, HS_CODIFICADOR: 'cpu', ...o.env });
-  return new Promise((pronto) => {
-    execFile(process.execPath, [...importes, cli, ...args], { env, encoding: 'utf-8', timeout: 90_000 },
-      (erro, stdout, stderr) => pronto({ status: erro ? Number(erro.code ?? 1) : 0, stdout, stderr }));
+  return new Promise((pronto, falhar) => {
+    execFile(process.execPath, [...importes, cli, ...args], { env, encoding: 'utf-8', timeout: PRAZO_DO_COMANDO_S * 1000 },
+      (erro, stdout, stderr) => {
+        if (erro?.killed) {
+          return falhar(new Error(`o comando passou de ${PRAZO_DO_COMANDO_S} s: cli ${args.join(' ')}`));
+        }
+        pronto({ status: erro ? Number(erro.code ?? 1) : 0, stdout, stderr });
+      });
   });
 }
 
