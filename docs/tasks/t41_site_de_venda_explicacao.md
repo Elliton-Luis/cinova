@@ -86,3 +86,13 @@ O `src` e o `poster` apontam para o vídeo novo. O apoio diz para quem o vídeo 
 - **Anúncio:** não muda neste envio.
 
 Os 4 arquivos antigos saíram do site. Os testes locais dos perfis `explicativo` e `lancamento`, ainda fora do Git, citam esses nomes e pedem ajuste antes do envio dos perfis.
+
+## Quarto envio: academia e casa nova
+```html
+<video controls playsinline preload="none" poster="videos/academia-em-pe.jpg" src="videos/academia-em-pe.mp4" aria-label="Vídeo: Anúncio"></video>
+<p>Para a academia que quer mais gente do bairro.</p>
+```
+O `src` e o `poster` apontam para o anúncio da Academia Vila Forte, uma empresa fictícia. Ele troca o anúncio da Cinova, que falava do próprio estúdio.
+
+- **Obra em etapas:** o vídeo mantém o nome `obra-deitado.mp4`. O final tem mais espaço entre os textos.
+- **Saiu do site:** `anuncio-cinova-em-pe.mp4` e `anuncio-cinova-em-pe.jpg`.
