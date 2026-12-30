@@ -1,5 +1,6 @@
 // O Remotion não avisa que o navegador caiu: sem esta vigia, a promessa do render pode ficar pendente para sempre.
 import type { openBrowser } from '@remotion/renderer';
+import { esperarPasso, PassoParado, type PassoDoRender } from './passos_do_render.ts';
 
 export type Navegador = Awaited<ReturnType<typeof openBrowser>>;
 
@@ -12,8 +13,9 @@ const SINAIS_DE_QUEDA = /Target closed|Session closed|Page crashed|browser has d
 
 export class NavegadorCaiu extends Error {
   constructor(causa?: unknown) {
-    // Se o navegador nem abriu, o texto original diz o motivo.
-    const motivo = causa instanceof Error && FALHA_AO_ABRIR.test(causa.message) ? `\n${causa.message}` : '';
+    // Se o navegador nem abriu ou um passo parou, o texto original diz o motivo.
+    const temMotivo = causa instanceof PassoParado || (causa instanceof Error && FALHA_AO_ABRIR.test(causa.message));
+    const motivo = temMotivo ? `\n${(causa as Error).message}` : '';
     super(`O navegador do render caiu ou perdeu a conexão. Execute de novo.${motivo}`, { cause: causa });
   }
 }
@@ -21,6 +23,13 @@ export class NavegadorCaiu extends Error {
 export function traduzirQueda(erro: unknown): unknown {
   if (!(erro instanceof Error)) return erro;
   return SINAIS_DE_QUEDA.test(erro.message) || FALHA_AO_ABRIR.test(erro.message) ? new NavegadorCaiu(erro) : erro;
+}
+
+/** Um passo do navegador que não responde conta como queda. */
+export function esperarPassoDoNavegador<T>(passo: PassoDoRender, operacao: Promise<T>): Promise<T> {
+  return esperarPasso(passo, operacao).catch((erro) => {
+    throw erro instanceof PassoParado ? new NavegadorCaiu(erro) : erro;
+  });
 }
 
 /** Devolve um vigia: a operação vigiada falha com NavegadorCaiu se a conexão fechar antes de ela acabar. */

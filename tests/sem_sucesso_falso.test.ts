@@ -25,7 +25,8 @@ describe('T37 comp. 1: comando que para antes de terminar', { concurrency: true 
     test(`comp. 1: ${comando} sai com 1 e diz que parou antes de terminar`, async () => {
       const id = await projetoDeUmaCena(`para_${comando}`);
 
-      const r = await rodarComDuble(args(id), { HS_PACOTE_PENDURA: '1' });
+      // T47: nos quadros parados o prazo do passo segura o processo; o curto evita esperar 300 s.
+      const r = await rodarComDuble(args(id), { HS_PACOTE_PENDURA: '1', HS_PRAZO_DO_PASSO_MS: '2000' });
 
       assert.equal(r.status, 1, r.tudo);
       assert.ok(r.stderr.includes(mensagemDeParada(comando)), r.tudo);

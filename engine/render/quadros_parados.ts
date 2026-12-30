@@ -1,7 +1,9 @@
 // Quadros parados do Remotion, num só navegador. Se ele cair, mais uma vez com um novo.
 import { rmSync } from 'node:fs';
 import { escolherGl } from '../ambiente/video.ts';
-import { fecharNavegador, NavegadorCaiu, traduzirQueda, vigiarNavegador } from './queda_do_navegador.ts';
+import { empacotar } from './empacotar.ts';
+import { esperarPasso } from './passos_do_render.ts';
+import { esperarPassoDoNavegador, fecharNavegador, NavegadorCaiu, traduzirQueda, vigiarNavegador } from './queda_do_navegador.ts';
 import { servirPacote, type ServidorDoPacote } from './servidor_do_pacote.ts';
 
 const PRAZO_DO_NAVEGADOR_MS = 120_000;
@@ -20,10 +22,15 @@ export type OpcoesDosQuadros = {
 type PedidoAoNavegador = Pick<OpcoesDosQuadros, 'composicao' | 'quadros' | 'escala'> & { serveUrl: string };
 
 async function renderizarNumNavegadorNovo({ serveUrl, composicao, quadros, escala }: PedidoAoNavegador): Promise<void> {
-  const { openBrowser, renderStill, selectComposition } = await import('@remotion/renderer');
+  const { ensureBrowser, openBrowser, renderStill, selectComposition } = await import('@remotion/renderer');
   const chromiumOptions = { gl: escolherGl() };
   const browserExecutable = process.env.HS_CHROME || undefined;
-  const navegador = await openBrowser('chrome', { chromiumOptions, browserExecutable }).catch((erro) => {
+  // Antes de abrir: o download numa máquina sem preparo não pode gastar o prazo de abrir.
+  await esperarPasso('baixar o navegador', ensureBrowser({ browserExecutable }));
+  const abrindo = openBrowser('chrome', { chromiumOptions, browserExecutable });
+  const navegador = await esperarPassoDoNavegador('abrir o navegador', abrindo).catch((erro) => {
+    // O navegador que abrir depois do prazo não pode ficar aberto.
+    abrindo.then(fecharNavegador, () => {});
     throw traduzirQueda(erro);
   });
   try {
@@ -38,9 +45,11 @@ async function renderizarNumNavegadorNovo({ serveUrl, composicao, quadros, escal
         puppeteerInstance: navegador,
         timeoutInMilliseconds: PRAZO_DO_NAVEGADOR_MS,
       };
-      const composition = composicoes.get(inputProps) ?? (await vigiar(selectComposition({ ...comum, id: composicao })));
+      const composition = composicoes.get(inputProps) ??
+        (await esperarPassoDoNavegador('escolher a composição', vigiar(selectComposition({ ...comum, id: composicao }))));
       composicoes.set(inputProps, composition);
-      await vigiar(renderStill({ ...comum, composition, output: saida, frame: quadro, scale: escala, imageFormat: 'jpeg', jpegQuality: QUALIDADE_DO_JPEG }));
+      const desenho = renderStill({ ...comum, composition, output: saida, frame: quadro, scale: escala, imageFormat: 'jpeg', jpegQuality: QUALIDADE_DO_JPEG });
+      await esperarPassoDoNavegador('renderizar o quadro', vigiar(desenho));
     }
   } finally {
     await fecharNavegador(navegador);
@@ -48,8 +57,7 @@ async function renderizarNumNavegadorNovo({ serveUrl, composicao, quadros, escal
 }
 
 export async function renderizarQuadrosParados({ entrada, publicDir, ...pedido }: OpcoesDosQuadros): Promise<void> {
-  const { bundle } = await import('@remotion/bundler');
-  const pacote = await bundle({ entryPoint: entrada, publicDir });
+  const pacote = await esperarPasso('empacotar os arquivos do vídeo', empacotar({ entryPoint: entrada, publicDir }));
   let servidor: ServidorDoPacote | undefined;
   try {
     servidor = await servirPacote(pacote);

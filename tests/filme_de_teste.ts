@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { after, before } from 'node:test';
-import { bundle } from '@remotion/bundler';
 import { openBrowser, renderFrames, renderStill, selectComposition } from '@remotion/renderer';
+import { empacotar } from '../engine/render/empacotar.ts';
+import { esperarPasso } from '../engine/render/passos_do_render.ts';
 import { escolherGl } from '../engine/ambiente/video.ts';
 import { montarTimelineProjeto } from '../engine/audio/timeline.ts';
 import { DIR_ENGINE } from '../engine/caminhos.ts';
@@ -38,8 +39,8 @@ const comum = (timeline: TimelineProjeto, legenda: boolean) => ({
 
 export async function png(timeline: TimelineProjeto, frame: number, legenda = false): Promise<Buffer> {
   const opcoes = comum(timeline, legenda);
-  const composition = await selectComposition({ ...opcoes, id: 'projeto2d' });
-  const { buffer } = await renderStill({ ...opcoes, composition, frame, scale: 0.25, imageFormat: 'png' });
+  const composition = await esperarPasso('escolher a composição', selectComposition({ ...opcoes, id: 'projeto2d' }));
+  const { buffer } = await esperarPasso('renderizar o quadro', renderStill({ ...opcoes, composition, frame, scale: 0.25, imageFormat: 'png' }));
   assert.ok(buffer);
   return buffer;
 }
@@ -53,11 +54,11 @@ export async function trecho(
   concurrency: number | null = 1,
 ): Promise<void> {
   const opcoes = comum(timeline, false);
-  const composition = await selectComposition({ ...opcoes, id: 'projeto2d' });
-  await renderFrames({
+  const composition = await esperarPasso('escolher a composição', selectComposition({ ...opcoes, id: 'projeto2d' }));
+  await esperarPasso('renderizar o trecho', renderFrames({
     ...opcoes, composition, frameRange, scale: 0.25, imageFormat: 'png', outputDir: null, muted: true,
     concurrency, onStart: () => {}, onFrameUpdate: () => {}, onFrameBuffer: aoQuadro,
-  });
+  }));
 }
 
 /** Média do quadrado da diferença entre dois quadros. 0 é igual. */
@@ -80,10 +81,10 @@ export function prepararFilme(): void {
     const fontes = ['ff0000', '00c800', '0000ff', 'ffff00'].flatMap((cor) => ['-f', 'lavfi', '-i', `color=0x${cor}:s=800x450`]);
     ffmpeg([...fontes, '-filter_complex', '[0][1]hstack[a];[2][3]hstack[b];[a][b]vstack',
       '-frames:v', '1', path.join(publicDir, 'quadrantes.png')]);
-    pacote = await bundle({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir });
+    pacote = await esperarPasso('empacotar os arquivos do vídeo', empacotar({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir }));
     servidor = await servir(pacote);
     serveUrl = servidor.url;
-    navegador = await openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined });
+    navegador = await esperarPasso('abrir o navegador', openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined }));
   });
   after(async () => {
     await navegador?.close({ silent: true });

@@ -35,6 +35,7 @@ import { rodarComandoPlano } from './cli_plano.ts';
 import { inferirModoVoz } from './modo_de_voz.ts';
 import { mostrarReferenciaDeThumbs, rodarComandoNovoPerfil, rodarComandoThumbs } from './cli_thumbs.ts';
 import { gerarExemploDoPerfil } from './gerar_exemplo.ts';
+import { PassoParado } from '../engine/render/passos_do_render.ts';
 
 function parsearFlags(args: string[]): { pos: string[]; flags: Record<string, string | boolean> } {
   const pos: string[] = [];
@@ -405,10 +406,12 @@ Comandos:
 const PRAZO_PARA_SAIR_MS = 2_000;
 let comandoTerminou = false;
 
+const mensagemDeParada = (): string => `O comando ${process.argv[2] ?? 'ajuda'} parou antes de terminar. Execute de novo.`;
+
 // Se a fila de eventos esvazia antes de main() acabar, o Node sai com código 0 e sem mensagem.
 process.on('exit', (codigo) => {
   if (comandoTerminou || codigo !== 0) return;
-  console.error(`O comando ${process.argv[2] ?? 'ajuda'} parou antes de terminar. Execute de novo.`);
+  console.error(mensagemDeParada());
   process.exitCode = 1;
 });
 
@@ -417,6 +420,8 @@ main().then(() => {
   // unref: só dispara se algo ainda segurar o processo.
   setTimeout(() => process.exit(), PRAZO_PARA_SAIR_MS).unref();
 }).catch((e) => {
+  // Um passo parado fora do navegador é o mesmo caso: o comando não terminou.
+  if (e instanceof PassoParado) console.error(mensagemDeParada());
   console.error(e instanceof Error ? e.message : String(e));
   process.exit(1);
 });

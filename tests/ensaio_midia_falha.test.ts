@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
-import { bundle } from '@remotion/bundler';
 import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
+import { empacotar } from '../engine/render/empacotar.ts';
+import { esperarPasso } from '../engine/render/passos_do_render.ts';
 import { escolherGl } from '../engine/ambiente/video.ts';
 import { DIR_ENGINE } from '../engine/caminhos.ts';
 import { prepararPublicDirProjeto } from '../engine/render/pasta_publica.ts';
@@ -25,8 +26,8 @@ before(async () => {
   mkdirSync(intermediarios, { recursive: true });
   const publicDir = prepararPublicDirProjeto(ENSAIO, PASTA_DADOS_TESTE, intermediarios);
   ffmpeg(['-f', 'lavfi', '-i', 'color=0xff0000:s=1200x1000', '-frames:v', '1', path.join(publicDir, 'vermelho.png')]);
-  pacote = await bundle({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir });
-  navegador = await openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined });
+  pacote = await esperarPasso('empacotar os arquivos do vídeo', empacotar({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir }));
+  navegador = await esperarPasso('abrir o navegador', openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined }));
 });
 after(async () => {
   await navegador?.close({ silent: true });
@@ -46,8 +47,8 @@ async function desenhar(timeline: typeof ENSAIO, interferir: Interferir): Promis
     puppeteerInstance: navegador, timeoutInMilliseconds: 30_000,
   };
   try {
-    const composition = await selectComposition({ ...comum, id: 'projeto2d' });
-    const { buffer } = await renderStill({ ...comum, composition, frame: timeline.duracao - 1, scale: 0.25, imageFormat: 'png' });
+    const composition = await esperarPasso('escolher a composição', selectComposition({ ...comum, id: 'projeto2d' }));
+    const { buffer } = await esperarPasso('renderizar o quadro', renderStill({ ...comum, composition, frame: timeline.duracao - 1, scale: 0.25, imageFormat: 'png' }));
     const rgb = lerPixels(buffer!);
     let n = 0;
     for (let i = 0; i < rgb.length; i += 3) n += Number(rgb[i] > 100 && rgb[i + 1] < 60 && rgb[i + 2] < 60);

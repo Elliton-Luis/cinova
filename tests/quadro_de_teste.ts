@@ -5,8 +5,9 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { after, before } from 'node:test';
-import { bundle } from '@remotion/bundler';
 import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
+import { empacotar } from '../engine/render/empacotar.ts';
+import { esperarPasso } from '../engine/render/passos_do_render.ts';
 import { escolherGl } from '../engine/ambiente/video.ts';
 import { montarTimelineProjeto } from '../engine/audio/timeline.ts';
 import { DIR_ENGINE } from '../engine/caminhos.ts';
@@ -47,8 +48,8 @@ export const falaCom = (...pares: [string, number][]): FalaTimeline[] => [{
 export async function quadro(timeline: TimelineProjeto, frame = timeline.duracao - 1, escala = 0.25): Promise<Buffer> {
   const inputProps = { timeline, semAudio: true, exibirLegendaReact: false };
   const comum = { serveUrl, inputProps, chromiumOptions, puppeteerInstance: navegador, timeoutInMilliseconds: PRAZO_MS };
-  const composition = await selectComposition({ ...comum, id: 'projeto2d' });
-  const { buffer } = await renderStill({ ...comum, composition, frame, scale: escala, imageFormat: 'png' });
+  const composition = await esperarPasso('escolher a composição', selectComposition({ ...comum, id: 'projeto2d' }));
+  const { buffer } = await esperarPasso('renderizar o quadro', renderStill({ ...comum, composition, frame, scale: escala, imageFormat: 'png' }));
   assert.ok(buffer);
   return buffer;
 }
@@ -145,10 +146,10 @@ export function prepararQuadros(): void {
     ffmpeg(['-f', 'lavfi', '-i', 'color=0xF0F0F0:s=300x900', '-frames:v', '1', path.join(PASTA_DADOS_TESTE, 'alta.png')]);
     const publicDir = prepararPublicDirProjeto(linhaDoTempo(IMAGEM), PASTA_DADOS_TESTE, intermediarios);
     gravarImagensDeCor(publicDir);
-    pacote = await bundle({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir });
+    pacote = await esperarPasso('empacotar os arquivos do vídeo', empacotar({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir }));
     servidor = await servir(pacote);
     serveUrl = servidor.url;
-    navegador = await openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined });
+    navegador = await esperarPasso('abrir o navegador', openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined }));
   });
   after(async () => {
     await navegador?.close({ silent: true });

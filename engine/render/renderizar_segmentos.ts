@@ -5,6 +5,7 @@ import type { renderMedia } from '@remotion/renderer';
 import type { Gl } from '../ambiente/video.ts';
 import { DIR_ENGINE } from '../caminhos.ts';
 import type { CenaTimeline, TimelineProjeto } from '../contratos.ts';
+import { empacotar } from './empacotar.ts';
 import { extrairMiniaturaClipe } from './miniaturas.ts';
 import { fecharNavegador, traduzirQueda, vigiarNavegador, type Navegador } from './queda_do_navegador.ts';
 import { servirPacote, type ServidorDoPacote } from './servidor_do_pacote.ts';
@@ -48,9 +49,8 @@ function removerClipesAntigosDaCena(pastaCenas: string, cenaId: string, escala: 
 export async function renderizarSegmentos(opcoes: OpcoesDosSegmentos): Promise<void> {
   const { timeline, pendentes, publicDir, pastaCenas, escala, gl, aoConcluir } = opcoes;
   // Importados só aqui: os pacotes do Remotion demoram a carregar.
-  const { bundle } = await import('@remotion/bundler');
   const { makeCancelSignal, openBrowser, renderMedia, selectComposition } = await import('@remotion/renderer');
-  const pacote = await bundle({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir });
+  const pacote = await empacotar({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir });
 
   const chromiumOptions = { gl };
   const browserExecutable = process.env.HS_CHROME || undefined;

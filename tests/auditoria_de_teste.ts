@@ -5,8 +5,9 @@ import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { bundle } from '@remotion/bundler';
 import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
+import { empacotar } from '../engine/render/empacotar.ts';
+import { esperarPasso } from '../engine/render/passos_do_render.ts';
 import { escolherGl } from '../engine/ambiente/video.ts';
 import { montarTimelineProjeto } from '../engine/audio/timeline.ts';
 import type { FalaTimeline, TimelineProjeto } from '../engine/contratos.ts';
@@ -48,12 +49,12 @@ export async function tela(timeline: TimelineProjeto, frame: number, semTexto = 
   const feitas = composicoes.get(timeline) ?? new Map();
   composicoes.set(timeline, feitas);
   const chave = `${semTexto} ${legenda}`;
-  const composition = feitas.get(chave) ?? await selectComposition({ ...comum, id: 'auditoria' });
+  const composition = feitas.get(chave) ?? await esperarPasso('escolher a composição', selectComposition({ ...comum, id: 'auditoria' }));
   feitas.set(chave, composition);
-  const { buffer } = await renderStill({
+  const { buffer } = await esperarPasso('renderizar o quadro', renderStill({
     ...comum, composition, frame, scale: ESCALA, imageFormat: 'png',
     onBrowserLog: (log) => { if (log.text.startsWith('AUDITORIA ')) medida = log.text.slice(10); },
-  });
+  }));
   assert.ok(buffer && medida, 'o auditor não respondeu');
   const { textos, imagens } = JSON.parse(medida);
   const [largura, altura] = [timeline.formato.largura * ESCALA, timeline.formato.altura * ESCALA];
@@ -90,10 +91,10 @@ export function prepararAuditoria(): void {
     const publicDir = prepararPublicDirProjeto(base, PASTA_DADOS_TESTE, intermediarios);
     gravarImagens(publicDir);
     const entryPoint = fileURLToPath(new URL('./auditoria/entrada.tsx', import.meta.url));
-    pacote = await bundle({ entryPoint, publicDir });
+    pacote = await esperarPasso('empacotar os arquivos do vídeo', empacotar({ entryPoint, publicDir }));
     servidor = await servir(pacote, (nome) => defeitos.atual?.(nome));
     serveUrl = servidor.url;
-    navegador = await openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined });
+    navegador = await esperarPasso('abrir o navegador', openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined }));
   });
   after(async () => {
     await navegador?.close({ silent: true });
