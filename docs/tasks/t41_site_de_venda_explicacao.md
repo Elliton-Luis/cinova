@@ -72,3 +72,17 @@ Cada número tem a frase que diz de quem ele é e o link da fonte. A frase final
 
 ### O que foi provado
 A primeira carga ficou em 957 KB, perto do limite de 1 MB: a próxima capa exige tirar peso de outra. Rolagem lateral zero em 360, 768 e 1440 px. Os números foram lidos nas notícias da pesquisa e no artigo. A pesquisa original da Opinion Box não foi aberta.
+
+## Terceiro envio: demonstrações com cliente
+```html
+<video controls playsinline preload="none" poster="videos/contador-deitado.jpg" src="videos/contador-deitado.mp4" aria-label="Vídeo: Explicativo"></video>
+<p>Para o contador que explica a mesma coisa todo dia.</p>
+```
+O `src` e o `poster` apontam para o vídeo novo. O apoio diz para quem o vídeo serve, e não o que o estúdio faz.
+
+- **Explicativo:** sai a loja genérica e entra um escritório de contabilidade fictício.
+- **Lançamento:** sai a agenda e entra um sistema de pedidos para restaurante fictício.
+- **Obra em etapas:** a casa fica, com apoio novo.
+- **Anúncio:** não muda neste envio.
+
+Os 4 arquivos antigos saíram do site. Os testes locais dos perfis `explicativo` e `lancamento`, ainda fora do Git, citam esses nomes e pedem ajuste antes do envio dos perfis.

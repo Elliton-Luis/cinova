@@ -86,3 +86,12 @@ Quando `obra-deitado` e `lancamento-em-pe` existirem, a grade fica: os 2 deitado
 3. Frase final: "Nenhum vídeo garante a venda. Ele mostra você a quem já procura."
 4. Crédito "Voz: elevenlabs.io", como no documentário. As pinturas e a música entram em `creditos.html`.
 5. Os 8 estilos não mudam. No celular, o vídeo vem antes dos números.
+
+## Demonstrações com cliente (2026-12-29)
+**Porquê (usuário):** as demonstrações genéricas são "muito bonito, e daí?". As do Gemini Neon partem de um cliente e "são claras". "pode por esses que o neon fez".
+1. Os 4 vídeos trocam: academia (Anúncio), contador (Explicativo), restaurante (Lançamento) e prefeitura (Obra em etapas). O do anúncio só entra com as cores do cliente certas.
+2. O apoio de cada um diz para quem ele serve: "Para a academia que quer mais gente do bairro." "Para o contador que explica a mesma coisa todo dia." "Para quem vai lançar um sistema ou aplicativo." "Para a prefeitura que precisa explicar uma obra."
+3. O site fica sem contato: "quem vai mandar o site é o meu amigo, então eles já terão meu wpp". Os botões de orçamento não voltam.
+4. O aviso "Nenhum foi encomendado por cliente" continua. As marcas são fictícias.
+
+**Mudança (usuário, 2026-12-29):** "a da casa eu preferi a sua mesmo". Em "Obra em etapas" fica a casa, e não a rua da prefeitura. O apoio vira: "Para a construtora que quer mostrar a obra antes de começar." Os outros três trocam como está acima.
