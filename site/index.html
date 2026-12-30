@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cinova: vídeos 2D feitos no seu computador</title>
-  <meta name="description" content="Projeto de código aberto: você conta a ideia e o agente de IA monta o vídeo no seu computador.">
+  <title>Cinova: vídeos animados para empresas, obras e serviços públicos</title>
+  <meta name="description" content="Vídeos animados para empresas, engenharia e serviços públicos. Deitados para apresentação e YouTube, em pé para WhatsApp e redes sociais.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Cinova">
-  <meta property="og:description" content="Você conta a ideia. O agente de IA monta o vídeo no seu computador.">
-  <meta property="og:image" content="og.jpg">
+  <meta property="og:title" content="Cinova: seu projeto explicado em vídeo">
+  <meta property="og:description" content="Vídeos animados para empresas, obras e serviços públicos.">
+  <meta property="og:url" content="https://cinova-site.vercel.app/">
+  <meta property="og:image" content="https://cinova-site.vercel.app/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0C0B0A">
   <link rel="icon" href="marca.svg" type="image/svg+xml">
@@ -20,19 +21,19 @@
     <a href="index.html"><img src="logo.svg" alt="Cinova, início" width="144" height="40"></a>
     <nav aria-label="Seções">
       <a href="#videos">Vídeos</a>
+      <a href="#para-quem">Para quem</a>
       <a href="#como">Como funciona</a>
-      <a href="#comece">Comece agora</a>
     </nav>
   </header>
 
   <main id="conteudo">
     <section class="abertura faixa">
       <div>
-        <h1>Você conta a ideia. O agente de IA monta o vídeo <em>no seu computador.</em></h1>
-        <p class="apoio">Cinova é um projeto de código aberto para fazer vídeos 2D, deitados ou em pé.</p>
+        <h1>Seu projeto explicado em um vídeo que <em>todo mundo entende.</em></h1>
+        <p class="apoio">Animação, documentário, colagem e dados para empresas, obras e serviços públicos. Deitados para apresentação e YouTube, em pé para WhatsApp e redes sociais.</p>
         <p class="acoes">
           <a class="botao cheio" href="#videos">Ver os vídeos</a>
-          <a class="botao" href="https://github.com/Elliton-Luis/cinova">Abrir o GitHub</a>
+          <a class="botao" href="#como">Como funciona</a>
         </p>
       </div>
       <figure class="obra">
@@ -47,102 +48,112 @@
       </figure>
     </section>
 
-    <section id="videos" class="videos faixa">
-      <h2>Vídeos feitos com o Cinova</h2>
-      <p class="apoio">Os quatro usam voz sintética. As imagens são obras de uso livre.</p>
-      <ul>
-        <li>
-          <video controls playsinline preload="none" poster="videos/navio-de-teseu.jpg" src="videos/navio-de-teseu.mp4" aria-label="Vídeo: Você ainda é a mesma pessoa de dez anos atrás?"></video>
-          <h3>Você ainda é a mesma pessoa de dez anos atrás?</h3>
-          <p>O navio de Teseu · Voz: elevenlabs.io <span class="etiqueta">1:01</span></p>
-        </li>
-        <li>
-          <video controls playsinline preload="none" poster="videos/mania-das-tulipas.jpg" src="videos/mania-das-tulipas.mp4" aria-label="Vídeo: Pagaram uma fortuna por algo que ninguém via"></video>
-          <h3>Pagaram uma fortuna por algo que ninguém via</h3>
-          <p>A mania das tulipas · Voz: elevenlabs.io <span class="etiqueta">1:14</span></p>
-        </li>
-        <li>
-          <video controls playsinline preload="none" poster="videos/medico-que-lavou-as-maos.jpg" src="videos/medico-que-lavou-as-maos.mp4" aria-label="Vídeo: Ele descobriu por que as mães morriam. Ninguém quis ouvir."></video>
-          <h3>Ele descobriu por que as mães morriam. Ninguém quis ouvir.</h3>
-          <p>O médico que lavou as mãos · Voz: elevenlabs.io <span class="etiqueta">1:08</span></p>
-        </li>
-        <li>
-          <video controls playsinline preload="none" poster="videos/noite-escura.jpg" src="videos/noite-escura.mp4" aria-label="Vídeo: Se há estrelas por toda parte, por que o céu é escuro?"></video>
-          <h3>Se há estrelas por toda parte, por que o céu é escuro?</h3>
-          <p>Por que a noite é escura · Voz: elevenlabs.io <span class="etiqueta">1:04</span></p>
-        </li>
+    <section id="videos" class="videos vitrine faixa">
+      <h2>Vídeos</h2>
+      <p class="demonstracao">São vídeos de demonstração do estúdio. Nenhum foi encomendado por cliente.</p>
+      <h3>Deitados, para apresentação e YouTube</h3>
+      <ul class="deitados">
+          <li>
+            <video controls playsinline preload="none" poster="videos/explicativo-deitado.jpg" src="videos/explicativo-deitado.mp4" aria-label="Vídeo: Explicativo"></video>
+            <h4>Explicativo</h4>
+            <p>Mostra como o seu serviço funciona, passo a passo.</p>
+            <span class="etiqueta">0:40</span>
+          </li>
+          <li>
+            <video controls playsinline preload="none" poster="videos/obra-deitado.jpg" src="videos/obra-deitado.mp4" aria-label="Vídeo: Obra em etapas"></video>
+            <h4>Obra em etapas</h4>
+            <p>Mostra a obra antes de ela começar.</p>
+            <span class="etiqueta">0:39</span>
+          </li>
+          <li>
+            <video controls playsinline preload="none" poster="videos/mania-das-tulipas.jpg" src="videos/mania-das-tulipas.mp4" aria-label="Vídeo: Documentário narrado"></video>
+            <h4>Documentário narrado</h4>
+            <p>Conta uma história que prende até o fim. <small>Voz: elevenlabs.io</small></p>
+            <span class="etiqueta">1:14</span>
+          </li>
+          <li>
+            <video controls playsinline preload="none" poster="videos/modelo-faroleiro.jpg" src="videos/modelo-faroleiro.mp4" aria-label="Vídeo: Arquivo histórico"></video>
+            <h4>Arquivo histórico</h4>
+            <p>Dá vida às fotos antigas da sua empresa ou cidade.</p>
+            <span class="etiqueta">0:10</span>
+          </li>
       </ul>
+      <h3>Em pé, para o celular</h3>
+      <ul class="em-pe">
+          <li>
+            <video controls playsinline preload="none" poster="videos/anuncio-cinova-em-pe.jpg" src="videos/anuncio-cinova-em-pe.mp4" aria-label="Vídeo: Anúncio"></video>
+            <h4>Anúncio</h4>
+            <p>Faz o cliente parar, olhar e chamar.</p>
+            <span class="etiqueta">0:19</span>
+          </li>
+          <li>
+            <video controls playsinline preload="none" poster="videos/lancamento-em-pe.jpg" src="videos/lancamento-em-pe.mp4" aria-label="Vídeo: Lançamento"></video>
+            <h4>Lançamento</h4>
+            <p>Apresenta o seu aplicativo ou sistema em ação.</p>
+            <span class="etiqueta">0:25</span>
+          </li>
+          <li>
+            <video controls playsinline preload="none" poster="videos/modelo-colagem.jpg" src="videos/modelo-colagem.mp4" aria-label="Vídeo: Colagem de papel"></video>
+            <h4>Colagem de papel</h4>
+            <p>Explica uma notícia ou ideia com cara de revista.</p>
+            <span class="etiqueta">0:10</span>
+          </li>
+          <li>
+            <video controls playsinline preload="none" poster="videos/modelo-dados.jpg" src="videos/modelo-dados.mp4" aria-label="Vídeo: Dados e números"></video>
+            <h4>Dados e números</h4>
+            <p>Transforma relatório em algo que se entende.</p>
+            <span class="etiqueta">0:10</span>
+          </li>
+      </ul>
+    </section>
+
+    <section id="para-quem" class="para-quem faixa">
+      <h2>Para quem</h2>
+      <div class="publicos">
+        <div>
+          <h3>Engenharia e construção</h3>
+          <p>O seu cliente vê como a obra vai acontecer antes de ela começar.</p>
+          <ul><li>Etapas da obra</li><li>Método construtivo</li><li>Proposta técnica</li><li>Registro da obra</li></ul>
+        </div>
+        <div>
+          <h3>Serviços públicos</h3>
+          <p>A população entende o que muda, quando muda e o que fazer.</p>
+          <ul><li>Aviso de obra</li><li>Mudança de trânsito</li><li>Prestação de contas</li><li>Campanha educativa</li></ul>
+        </div>
+        <div>
+          <h3>Empresas</h3>
+          <p>O público entende o que você oferece sem ler um texto longo.</p>
+          <ul><li>Apresentação de produto</li><li>Anúncio</li><li>Treinamento</li><li>História da marca</li></ul>
+        </div>
+      </div>
     </section>
 
     <section id="como" class="como faixa">
       <h2>Como funciona</h2>
       <ol class="fita">
-        <li><h3>Grave ou escreva</h3><p>Diga o tema. Grave a sua fala ou peça a voz sintética.</p></li>
-        <li><h3>O agente monta</h3><p>Ele escreve o roteiro, escolhe as imagens e gera uma prévia.</p></li>
-        <li><h3>Você aprova</h3><p>Veja a prévia e peça correções. Aprove quando estiver bom.</p></li>
+        <li><h3>Você conta o que precisa</h3><p>Diga o assunto, quem vai assistir e onde o vídeo vai passar.</p></li>
+        <li><h3>Eu mostro uma prévia</h3><p>Você vê o vídeo antes da versão final e pede os ajustes.</p></li>
+        <li><h3>Você recebe os arquivos</h3><p>Os vídeos chegam prontos para apresentar, publicar ou enviar.</p></li>
       </ol>
     </section>
 
-    <section id="comece" class="comece faixa">
-      <div class="folha">
-        <h2>Comece agora</h2>
-        <p>Instale antes o Node.js 22.18 ou mais novo, o Python 3.11 a 3.14 e o FFmpeg.</p>
-        <h3>1. Baixe e prepare o projeto</h3>
-        <div class="copiavel">
-          <pre tabindex="0"><code id="comandos">git clone https://github.com/Elliton-Luis/cinova.git
-cd cinova
-npm run preparar</code></pre>
-          <button type="button" data-copiar="comandos">Copiar comandos</button>
-        </div>
-        <h3>2. Abra o seu agente de IA na pasta e diga</h3>
-        <div class="copiavel">
-          <pre class="frase"><code id="frase">Leia o GUIA.md inteiro. Prepare o projeto, me entreviste, monte o meu perfil e faça o primeiro vídeo comigo.</code></pre>
-          <button type="button" data-copiar="frase">Copiar frase</button>
-        </div>
-        <p id="aviso" role="status"></p>
+    <section id="perguntas" class="perguntas faixa">
+      <h2>Perguntas</h2>
+      <div>
+        <details><summary>Preciso gravar alguma coisa?</summary><p>Não. Se você quiser, grave a sua própria fala. Se não quiser, eu uso uma voz sintética ou faço o vídeo sem locução.</p></details>
+        <details><summary>O vídeo sai em pé e deitado?</summary><p>Sim. Diga onde o vídeo vai passar, e eu preparo o formato certo ou os dois.</p></details>
+        <details><summary>Posso usar minhas fotos e meu logo?</summary><p>Sim. Envie as fotos e o logo que você tem direito de usar.</p></details>
+        <details><summary>Quanto custa?</summary><p>Depende da duração, do estilo e da locução. O orçamento sai antes do trabalho começar.</p></details>
       </div>
     </section>
   </main>
 
   <footer class="faixa">
     <img src="marca.svg" alt="" width="32" height="32">
-    <p>Código aberto, feito para uso local.</p>
-    <p><a href="creditos.html">Créditos das obras e músicas</a> · <a href="https://github.com/Elliton-Luis/cinova">GitHub</a></p>
+    <p>Vídeos animados para empresas, obras e serviços públicos.</p>
+    <p><a href="creditos.html">Créditos das obras e músicas</a> · <a href="projeto.html">O programa por trás dos vídeos</a></p>
   </footer>
 
-  <script>
-    const aviso = document.getElementById('aviso');
-    for (const botao of document.querySelectorAll('[data-copiar]')) {
-      botao.addEventListener('click', async () => {
-        const alvo = document.getElementById(botao.dataset.copiar);
-        try {
-          await navigator.clipboard.writeText(alvo.textContent);
-          aviso.textContent = 'Texto copiado.';
-        } catch {
-          getSelection().selectAllChildren(alvo);
-          aviso.textContent = 'Não foi possível copiar. O texto está selecionado: copie com Ctrl+C.';
-        }
-      });
-    }
-    const videos = document.querySelectorAll('video');
-    for (const video of videos) {
-      const capa = document.createElement('button');
-      capa.type = 'button';
-      capa.className = 'tocar';
-      capa.setAttribute('aria-label', video.getAttribute('aria-label').replace('Vídeo', 'Assistir'));
-      const player = document.createElement('div');
-      player.className = 'player';
-      video.replaceWith(player);
-      player.append(video, capa);
-      video.controls = false;
-      capa.addEventListener('click', () => video.play());
-      video.addEventListener('play', () => {
-        capa.remove();
-        video.controls = true;
-        video.focus();
-        videos.forEach((outro) => outro !== video && outro.pause());
-      });
-    }
-  </script>
+  <script src="player.js"></script>
 </body>
 </html>

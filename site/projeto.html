@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinova: o programa por trás dos vídeos</title>
+  <meta name="description" content="Projeto de código aberto: você conta a ideia e o agente de IA monta o vídeo no seu computador.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cinova: o programa por trás dos vídeos">
+  <meta property="og:description" content="Você conta a ideia. O agente de IA monta o vídeo no seu computador.">
+  <meta property="og:url" content="https://cinova-site.vercel.app/projeto.html">
+  <meta property="og:image" content="https://cinova-site.vercel.app/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0C0B0A">
+  <link rel="icon" href="marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Ir para o conteúdo</a>
+  <header class="topo faixa">
+    <a href="index.html"><img src="logo.svg" alt="Cinova, início" width="144" height="40"></a>
+    <nav aria-label="Seções">
+      <a href="index.html">Início</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#como">Como funciona</a>
+      <a href="#comece">Comece agora</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="abertura simples faixa">
+      <h1>Você conta a ideia. O agente de IA monta o vídeo <em>no seu computador.</em></h1>
+      <p class="apoio">Cinova é um projeto de código aberto para fazer vídeos 2D, deitados ou em pé.</p>
+      <p class="acoes">
+        <a class="botao cheio" href="#videos">Ver os vídeos</a>
+        <a class="botao" href="https://github.com/Elliton-Luis/cinova">Abrir o GitHub</a>
+      </p>
+    </section>
+
+    <section id="videos" class="videos faixa">
+      <h2>Vídeos feitos com o Cinova</h2>
+      <p class="apoio">Os quatro usam voz sintética. As imagens são obras de uso livre.</p>
+      <ul class="grade">
+          <li>
+            <video controls playsinline preload="none" poster="videos/navio-de-teseu.jpg" src="videos/navio-de-teseu.mp4" aria-label="Vídeo: Você ainda é a mesma pessoa de dez anos atrás?"></video>
+            <h3>Você ainda é a mesma pessoa de dez anos atrás?</h3>
+            <p>O navio de Teseu · Voz: elevenlabs.io <span class="etiqueta">1:01</span></p>
+          </li>
+          <li>
+            <video controls playsinline preload="none" poster="videos/mania-das-tulipas.jpg" src="videos/mania-das-tulipas.mp4" aria-label="Vídeo: Pagaram uma fortuna por algo que ninguém via"></video>
+            <h3>Pagaram uma fortuna por algo que ninguém via</h3>
+            <p>A mania das tulipas · Voz: elevenlabs.io <span class="etiqueta">1:14</span></p>
+          </li>
+          <li>
+            <video controls playsinline preload="none" poster="videos/medico-que-lavou-as-maos.jpg" src="videos/medico-que-lavou-as-maos.mp4" aria-label="Vídeo: Ele descobriu por que as mães morriam. Ninguém quis ouvir."></video>
+            <h3>Ele descobriu por que as mães morriam. Ninguém quis ouvir.</h3>
+            <p>O médico que lavou as mãos · Voz: elevenlabs.io <span class="etiqueta">1:08</span></p>
+          </li>
+          <li>
+            <video controls playsinline preload="none" poster="videos/noite-escura.jpg" src="videos/noite-escura.mp4" aria-label="Vídeo: Se há estrelas por toda parte, por que o céu é escuro?"></video>
+            <h3>Se há estrelas por toda parte, por que o céu é escuro?</h3>
+            <p>Por que a noite é escura · Voz: elevenlabs.io <span class="etiqueta">1:04</span></p>
+          </li>
+      </ul>
+    </section>
+
+    <section id="como" class="como faixa">
+      <h2>Como funciona</h2>
+      <ol class="fita">
+        <li><h3>Grave ou escreva</h3><p>Diga o tema. Grave a sua fala ou peça a voz sintética.</p></li>
+        <li><h3>O agente monta</h3><p>Ele escreve o roteiro, escolhe as imagens e gera uma prévia.</p></li>
+        <li><h3>Você aprova</h3><p>Veja a prévia e peça correções. Aprove quando estiver bom.</p></li>
+      </ol>
+    </section>
+
+    <section id="comece" class="comece faixa">
+      <div class="folha">
+        <h2>Comece agora</h2>
+        <p>Instale antes o Node.js 22.18 ou mais novo, o Python 3.11 a 3.14 e o FFmpeg.</p>
+        <h3>1. Baixe e prepare o projeto</h3>
+        <div class="copiavel">
+          <pre tabindex="0"><code id="comandos">git clone https://github.com/Elliton-Luis/cinova.git
+cd cinova
+npm run preparar</code></pre>
+          <button type="button" data-copiar="comandos">Copiar comandos</button>
+        </div>
+        <h3>2. Abra o seu agente de IA na pasta e diga</h3>
+        <div class="copiavel">
+          <pre class="frase"><code id="frase">Leia o GUIA.md inteiro. Prepare o projeto, me entreviste, monte o meu perfil e faça o primeiro vídeo comigo.</code></pre>
+          <button type="button" data-copiar="frase">Copiar frase</button>
+        </div>
+        <p id="aviso" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="faixa">
+    <img src="marca.svg" alt="" width="32" height="32">
+    <p>Código aberto, feito para uso local.</p>
+    <p><a href="creditos.html">Créditos das obras e músicas</a> · <a href="https://github.com/Elliton-Luis/cinova">GitHub</a></p>
+  </footer>
+
+  <script src="player.js"></script>
+  <script>
+    const aviso = document.getElementById('aviso');
+    for (const botao of document.querySelectorAll('[data-copiar]')) {
+      botao.addEventListener('click', async () => {
+        const alvo = document.getElementById(botao.dataset.copiar);
+        try {
+          await navigator.clipboard.writeText(alvo.textContent);
+          aviso.textContent = 'Texto copiado.';
+        } catch {
+          getSelection().selectAllChildren(alvo);
+          aviso.textContent = 'Não foi possível copiar. O texto está selecionado: copie com Ctrl+C.';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
