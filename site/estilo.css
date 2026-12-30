@@ -51,6 +51,19 @@ section[id] { scroll-margin-top: 16px; }
 .carimbo { position: absolute; width: 190px; top: -34px; right: -30px; fill: none; stroke: var(--vermelho); stroke-width: 2.5; rotate: -9deg; opacity: .85; }
 figcaption { color: var(--apagado); font-size: .9rem; text-align: center; margin-top: 26px; }
 
+.por-que { padding-block: 72px; border-top: 1px solid #2A251C; }
+.por-que h2 { text-align: center; }
+.destaque { display: grid; grid-template-columns: 320px minmax(0, 480px); justify-content: center; align-items: center; gap: 40px 80px; margin-top: 40px; }
+.destaque video { aspect-ratio: 9 / 16; }
+.destaque .tocar::after { top: auto; bottom: 12px; }
+.legenda { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 16px; color: var(--apagado); font-size: .9rem; }
+.numeros { list-style: none; }
+.numeros li { padding-block: 24px; border-top: 1px solid #2A251C; }
+.numeros li:first-child { border-top: 0; padding-top: 0; }
+.numeros strong { display: block; font: 400 clamp(3rem, 2rem + 4vw, 4.5rem)/1.1 Gelasio, Georgia, serif; color: var(--dourado); font-variant-numeric: lining-nums; }
+.numeros p { margin-block: 6px 4px; }
+.numeros a { font-size: .9rem; }
+.conclusao { font: italic 1.4rem/1.4 Gelasio, Georgia, serif; border-top: 3px double #6B5830; padding-top: 24px; text-wrap: balance; }
 .videos { padding-block: 72px; border-top: 1px solid #2A251C; }
 .videos.vitrine { padding-bottom: 16px; }
 .demonstracao { display: inline-block; margin-top: 20px; border: 1px dashed var(--vermelho); padding: 10px 16px; max-width: 100%; }
@@ -127,7 +140,8 @@ footer { display: grid; justify-items: center; gap: 8px; text-align: center; pad
   .abertura { grid-template-columns: minmax(0, 1fr); gap: 72px; padding-block: 32px 64px; }
   .obra { width: min(82%, 320px); }
   .deitados, .grade, .fita, .publicos, .perguntas { grid-template-columns: minmax(0, 1fr); }
-  .videos, .para-quem, .como, .perguntas, .comece { padding-block: 56px; }
+  .destaque { grid-template-columns: minmax(0, 320px); }
+  .por-que, .videos, .para-quem, .como, .perguntas, .comece { padding-block: 56px; }
 }
 @media (max-width: 600px) {
   .em-pe { grid-template-columns: repeat(2, minmax(0, 1fr)); }

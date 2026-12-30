@@ -54,3 +54,21 @@ Sem JavaScript, o vídeo continua com os controles do navegador.
 
 ## O que foi provado
 Medidas: rolagem lateral zero de 360 a 1920 px, sobras laterais iguais, referências locais sem falha e durações conferidas com `ffprobe`. Sem prova: teste em celular real e medida de contraste com ferramenta.
+
+## Segundo envio: vídeo em destaque e Obra corrigida
+
+### 1. A seção "Por que vídeo" (`site/index.html`)
+```html
+<li><strong>+14,5%</strong><p>de vendas, em média, nos produtos que ganharam vídeo em uma loja dos EUA.</p>
+<a href="https://doi.org/10.1287/mnsc.2014.2086">Kumar e Tan, Management Science, 2015</a></li>
+```
+Cada número tem a frase que diz de quem ele é e o link da fonte. A frase final diz que nenhum vídeo garante a venda, para o número não virar promessa.
+
+### 2. Os arquivos
+- `videos/prova-em-pe.mp4`: vídeo novo, de 50 s, em 720×1280, com 4 MB. Ele só baixa quando a pessoa toca no play.
+- `videos/obra-deitado.mp4` e a capa: a versão corrigida troca a primeira, no mesmo caminho.
+- `videos/lancamento-em-pe.jpg`: capa mais leve.
+- `creditos.html`: as 6 pinturas, a música e a voz sintética.
+
+### O que foi provado
+A primeira carga ficou em 957 KB, perto do limite de 1 MB: a próxima capa exige tirar peso de outra. Rolagem lateral zero em 360, 768 e 1440 px. Os números foram lidos nas notícias da pesquisa e no artigo. A pesquisa original da Opinion Box não foi aberta.

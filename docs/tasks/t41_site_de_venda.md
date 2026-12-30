@@ -78,3 +78,11 @@ Quando `obra-deitado` e `lancamento-em-pe` existirem, a grade fica: os 2 deitado
 
 ## Publicação sem contato (2026-12-29)
 **Porquê (usuário):** "pode publicar o site". O contato ainda não existe. A página vai ao ar sem os botões e sem a seção de orçamento. Eles voltam quando o usuário informar o contato. Isto vale mais que os comportamentos 1, 2 e 8.
+
+## Vídeo em destaque (2026-12-29)
+**Porquê (usuário):** "pode add no site". O vídeo responde "por que eu pagaria por um vídeo?".
+1. Uma seção "Por que vídeo" fica entre a abertura e "Vídeos". O vídeo em pé (`videos/prova-em-pe.mp4`, 0:50) fica de um lado, e os números, do outro.
+2. Números, com a fonte e o link em cada um: "84% dos usuários do YouTube procuram vídeos sobre produtos quando avaliam uma compra" e "56% já compraram ou contrataram algo recomendado em um vídeo no YouTube" (Opinion Box, 1.000 pessoas, 2026); "+14,5% de vendas, em média, nos produtos que ganharam vídeo em uma loja dos EUA" (Kumar e Tan, Management Science, 2015, https://doi.org/10.1287/mnsc.2014.2086).
+3. Frase final: "Nenhum vídeo garante a venda. Ele mostra você a quem já procura."
+4. Crédito "Voz: elevenlabs.io", como no documentário. As pinturas e a música entram em `creditos.html`.
+5. Os 8 estilos não mudam. No celular, o vídeo vem antes dos números.
