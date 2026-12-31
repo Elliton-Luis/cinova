@@ -89,7 +89,15 @@ if (e instanceof PassoParado) console.error(mensagemDeParada());  // o empacotam
 - `tests/render_que_some_cache.test.ts`: `bundle()` de verdade, com o índice levado antes do `rename`.
 - `tests/render_que_some_passos.test.ts`: um dublê deixa cada passo pendente.
 - `tests/sem_sucesso_falso.test.ts`: o caso do pacote pendente agora passa `HS_PRAZO_DO_PASSO_MS: '2000'`. As conferências não mudaram.
-- Os apoios `auditoria_de_teste.ts`, `filme_de_teste.ts`, `folha_quadros_de_teste.ts`, `quadro_de_teste.ts` e `ensaio_midia_falha.test.ts` usam `empacotar` e `esperarPasso`. O `renderFrames` de `filme_de_teste.ts` tem o passo `renderizar o trecho`, de 600 s.
+- Os apoios `auditoria_de_teste.ts`, `filme_de_teste.ts`, `folha_quadros_de_teste.ts`, `quadro_de_teste.ts` e `ensaio_midia_falha.test.ts` chamam o `bundle` de verdade, com `tolerarCacheDisputado` e `esperarPasso`. O `renderFrames` de `filme_de_teste.ts` tem o passo `renderizar o trecho`, de 600 s.
+
+Os apoios não usam `empacotar`. Ele importa o `bundle` só na hora do uso, e aí recebe o dublê de `remotion_duble.ts`. O `import` no topo do apoio resolve antes do dublê:
+
+```ts
+import { bundle } from '@remotion/bundler';   // o de verdade: resolve antes de qualquer dublê
+await esperarPasso('empacotar os arquivos do vídeo',
+  bundle({ entryPoint, publicDir, webpackOverride: tolerarCacheDisputado }));  // mesma tolerância do produto
+```
 
 ## 5. O que sobra
 

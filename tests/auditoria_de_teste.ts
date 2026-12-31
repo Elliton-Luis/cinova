@@ -5,8 +5,10 @@ import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { after, before } from 'node:test';
 import { fileURLToPath } from 'node:url';
+// Importado aqui, antes de qualquer dublê: o apoio desenha com o Remotion de verdade.
+import { bundle } from '@remotion/bundler';
 import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
-import { empacotar } from '../engine/render/empacotar.ts';
+import { tolerarCacheDisputado } from '../engine/render/empacotar.ts';
 import { esperarPasso } from '../engine/render/passos_do_render.ts';
 import { escolherGl } from '../engine/ambiente/video.ts';
 import { montarTimelineProjeto } from '../engine/audio/timeline.ts';
@@ -83,15 +85,31 @@ function gravarImagens(pasta: string): void {
     '-frames:v', '1', path.join(pasta, 'quadrantes.png')]);
 }
 
-export function prepararAuditoria(): void {
+const pedidosDeImagem: ((pasta: string) => void)[] = [];
+let registrada = false;
+let gravadas = false;
+
+/** Pode ser chamada mais de uma vez no arquivo: há um navegador e um servidor só, com as imagens de todas as chamadas. */
+export function prepararAuditoria(outrasImagens?: (pasta: string) => void): void {
+  if (outrasImagens) {
+    assert.ok(!gravadas, 'imagens pedidas depois de as outras serem gravadas: chame prepararAuditoria no topo do arquivo');
+    pedidosDeImagem.push(outrasImagens);
+  }
+  // Um 2º `before` trocaria o navegador, e o 1º nunca fecharia: o processo não terminaria.
+  if (registrada) return;
+  registrada = true;
   before(async () => {
+    // O `before` do topo do arquivo começa já na chamada: espere as outras chamadas pedirem as imagens delas.
+    await new Promise(setImmediate);
     const intermediarios = path.join(PASTA_DADOS_TESTE, 'auditoria');
     mkdirSync(intermediarios, { recursive: true });
     const base = roteiroEmTela('== c1 ensaio_frase | 3s | texto="Base"');
     const publicDir = prepararPublicDirProjeto(base, PASTA_DADOS_TESTE, intermediarios);
     gravarImagens(publicDir);
+    for (const gravar of pedidosDeImagem) gravar(publicDir);
+    gravadas = true;
     const entryPoint = fileURLToPath(new URL('./auditoria/entrada.tsx', import.meta.url));
-    pacote = await esperarPasso('empacotar os arquivos do vídeo', empacotar({ entryPoint, publicDir }));
+    pacote = await esperarPasso('empacotar os arquivos do vídeo', bundle({ entryPoint, publicDir, webpackOverride: tolerarCacheDisputado }));
     servidor = await servir(pacote, (nome) => defeitos.atual?.(nome));
     serveUrl = servidor.url;
     navegador = await esperarPasso('abrir o navegador', openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined }));

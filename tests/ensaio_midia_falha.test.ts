@@ -4,8 +4,10 @@ import assert from 'node:assert/strict';
 import { mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
+// Importado aqui, antes de qualquer dublê: o apoio desenha com o Remotion de verdade.
+import { bundle } from '@remotion/bundler';
 import { openBrowser, renderStill, selectComposition } from '@remotion/renderer';
-import { empacotar } from '../engine/render/empacotar.ts';
+import { tolerarCacheDisputado } from '../engine/render/empacotar.ts';
 import { esperarPasso } from '../engine/render/passos_do_render.ts';
 import { escolherGl } from '../engine/ambiente/video.ts';
 import { DIR_ENGINE } from '../engine/caminhos.ts';
@@ -26,7 +28,7 @@ before(async () => {
   mkdirSync(intermediarios, { recursive: true });
   const publicDir = prepararPublicDirProjeto(ENSAIO, PASTA_DADOS_TESTE, intermediarios);
   ffmpeg(['-f', 'lavfi', '-i', 'color=0xff0000:s=1200x1000', '-frames:v', '1', path.join(publicDir, 'vermelho.png')]);
-  pacote = await esperarPasso('empacotar os arquivos do vídeo', empacotar({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir }));
+  pacote = await esperarPasso('empacotar os arquivos do vídeo', bundle({ entryPoint: path.join(DIR_ENGINE, 'video/entrada_render.tsx'), publicDir, webpackOverride: tolerarCacheDisputado }));
   navegador = await esperarPasso('abrir o navegador', openBrowser('chrome', { chromiumOptions, browserExecutable: process.env.HS_CHROME || undefined }));
 });
 after(async () => {
