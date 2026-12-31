@@ -31,7 +31,7 @@ test('T11 comp. 7: os elementos do comeco aparecem junto com a cena', async (t) 
     await t.test(entrada, async () => {
       const tl = linhaDoTempo(`${cena('verde_largo.png', entrada)} titulo="Pensar"`, falaCom(['pensar', 120]));
 
-      assertIguais(await quadro(tl, fim), await quadro(tl, 100), 'fim da entrada e cena parada');
+      await assertIguais(await quadro(tl, fim), await quadro(tl, 100), 'fim da entrada e cena parada');
     });
   }
 });

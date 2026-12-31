@@ -18,6 +18,7 @@ import { carregarPerfil } from '../engine/perfis_loader.ts';
 import { prepararPublicDirProjeto } from '../engine/render/pasta_publica.ts';
 import { interpretarRoteiro } from '../engine/roteiro/parser.ts';
 import { ffmpeg } from './ffmpeg_de_teste.ts';
+import { repetirSeDiferem, type Refazivel } from './repetir_quadro_de_teste.ts';
 import { servir } from './servidor_de_teste.ts';
 
 const PRAZO_MS = 120_000;
@@ -47,13 +48,16 @@ export const falaCom = (...pares: [string, number][]): FalaTimeline[] => [{
   palavras: pares.map(([, quadro]) => [quadro, quadro + 1]),
 }];
 
-export async function quadro(timeline: TimelineProjeto, frame = timeline.duracao - 1, escala = 0.25): Promise<Buffer> {
+/** Um quadro em PNG, que sabe desenhar de novo a si mesmo. */
+export interface Png extends Buffer, Refazivel<Png> {}
+
+export async function quadro(timeline: TimelineProjeto, frame = timeline.duracao - 1, escala = 0.25): Promise<Png> {
   const inputProps = { timeline, semAudio: true, exibirLegendaReact: false };
   const comum = { serveUrl, inputProps, chromiumOptions, puppeteerInstance: navegador, timeoutInMilliseconds: PRAZO_MS };
   const composition = await esperarPasso('escolher a composição', selectComposition({ ...comum, id: 'projeto2d' }));
   const { buffer } = await esperarPasso('renderizar o quadro', renderStill({ ...comum, composition, frame, scale: escala, imageFormat: 'png' }));
   assert.ok(buffer);
-  return buffer;
+  return Object.assign(buffer, { refazer: () => quadro(timeline, frame, escala) });
 }
 
 export function psnr(a: Buffer, b: Buffer): number {
@@ -68,8 +72,10 @@ export function psnr(a: Buffer, b: Buffer): number {
   return medida === 'inf' ? Infinity : Number(medida);
 }
 
-export const assertIguais = (a: Buffer, b: Buffer, nome = 'quadros'): void => {
-  const medida = psnr(a, b);
+export const assertIguais = async (a: Png | Buffer, b: Png | Buffer, nome = 'quadros'): Promise<void> => {
+  // O Chrome às vezes cobre a borda de 1 px de outro jeito na escala 0,25: só falha a diferença que se repete.
+  const [x, y] = await repetirSeDiferem<Png>(a, b, (p, q) => psnr(p, q) < PSNR_MINIMO_DB);
+  const medida = psnr(x, y);
   assert.ok(medida >= PSNR_MINIMO_DB, `${nome} deviam ser iguais: ${medida} dB`);
 };
 

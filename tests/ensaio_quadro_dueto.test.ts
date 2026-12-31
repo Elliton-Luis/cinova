@@ -78,7 +78,7 @@ test('T11 comp. 1: os textos dos lados somem quando a imagem cresce', async () =
   const outro = com('Prece de todo dia', 'Bomba que caiu');
 
   assertDiferentes(await desenhar(um, falas, 55), await desenhar(outro, falas, 55), 'textos antes de crescer');
-  assertIguais(await desenhar(um, falas, 150), await desenhar(outro, falas, 150), 'textos depois de crescer');
+  await assertIguais(await desenhar(um, falas, 150), await desenhar(outro, falas, 150), 'textos depois de crescer');
 });
 
 test('T11: final_titulo, final_texto e credito aparecem', async (t) => {

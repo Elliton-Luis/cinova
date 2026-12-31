@@ -37,5 +37,5 @@ test('T46 item 22: o produto muda de uma cena para a seguinte, e uma das vezes e
 test('T46 item 22: a mudanca e deterministica', async () => {
   const [primeira, segunda] = [await quadros('pizza'), await quadros('pizza')];
 
-  primeira.forEach((quadro, i) => assertIguais(quadro, segunda[i], `cena ${i + 1}`));
+  for (const [i, quadro] of primeira.entries()) await assertIguais(quadro, segunda[i], `cena ${i + 1}`);
 });

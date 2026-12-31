@@ -29,7 +29,7 @@ test('T46 comp. 5: cada um dos 9 produtos tem um desenho proprio, que se mexe', 
 test('T46 comp. 5: produto desconhecido vira sacola; sem o parametro, nao ha produto', async () => {
   const sacola = await desenhar(`${GANCHO} produto=sacola`);
 
-  assertIguais(await desenhar(`${GANCHO} produto=foguete`), sacola, 'desconhecido');
+  await assertIguais(await desenhar(`${GANCHO} produto=foguete`), sacola, 'desconhecido');
   assertDiferentes(await desenhar(GANCHO), sacola, 'sem produto');
 });
 

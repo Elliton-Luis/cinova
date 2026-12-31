@@ -32,7 +32,9 @@ export function prepararQuadrosComSelos(cenas: CenaDeSelo[]): void {
   prepararQuadros();
 }
 
-export async function desenhar(cena: CenaDeSelo, frame: number, formato = '16:9', escala = 0.25) {
+type Desenho = { rgb: Buffer; largura: number; altura: number; pontos: (cor: Cor) => Ponto[]; refazer?: () => Promise<Desenho> };
+
+export async function desenhar(cena: CenaDeSelo, frame: number, formato = '16:9', escala = 0.25): Promise<Desenho> {
   const rgb = lerPixels(await quadro(montar([cena], { formato, cabecalho: ['filme_antigo: 0'] }), frame, escala));
   const [largura, altura] = (formato === '16:9' ? [1920, 1080] : [1080, 1920]).map((lado) => lado * escala);
   assert.equal(rgb.length, largura * altura * 3);
@@ -44,7 +46,8 @@ export async function desenhar(cena: CenaDeSelo, frame: number, formato = '16:9'
   const pontos = (cor: Cor): Ponto[] => Array.from({ length: largura * altura }, (_, i) => i)
     .filter((i) => testes[cor](rgb[i * 3], rgb[i * 3 + 1], rgb[i * 3 + 2]))
     .map((i) => ({ x: i % largura, y: Math.floor(i / largura) }));
-  return { rgb, largura, altura, pontos };
+  const refazer = () => desenhar(cena, frame, formato, escala);
+  return { rgb, largura, altura, pontos, refazer };
 }
 
 export function caixaDe(pontos: Ponto[]): Caixa {

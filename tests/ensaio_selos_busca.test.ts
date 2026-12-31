@@ -1,6 +1,7 @@
 // T26 comp. 16: a cena cuja busca não achou imagem é uma cena sem obra.
 import { fala, type CenaDeSelo } from './ensaio_selos_de_teste.ts';
 import { desenhar, gravarPrint, prepararQuadrosComSelos } from './ensaio_selos_quadro_de_teste.ts';
+import { repetirSeDiferem } from './repetir_quadro_de_teste.ts';
 import { caixaDoSelo, tinta } from './ensaio_selos_tamanho_de_teste.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -33,7 +34,8 @@ test('T26 comp. 16: cena com busca_imagem sem imagem conta como cena sem obra', 
 
         const escala = Math.sqrt(tinta(comBusca, [selo]) / sem);
         assert.ok(escala >= 0.75 - ERRO_DA_MEDIDA, `texto a vista com ${Math.round(escala * 100)}% do tamanho`);
-        assert.equal(pontosDiferentes(comBusca.rgb, semBusca.rgb), 0, 'difere da cena sem obra nenhuma');
+        const [x, y] = await repetirSeDiferem(comBusca, semBusca, (p, q) => pontosDiferentes(p.rgb, q.rgb) > 0);
+        assert.equal(pontosDiferentes(x.rgb, y.rgb), 0, 'difere da cena sem obra nenhuma');
       });
     }
   }

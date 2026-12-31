@@ -25,8 +25,8 @@ for (const [cena, mudaComOTema] of CENAS) {
   test(`T46 comp. 1: em ${cena.split(' ')[0]}, sem o parametro vale entrega, e desconhecido vale servico`, async () => {
     const [sem, servico] = [await desenhar(cena), await desenhar(`${cena} tema_do_desenho=servico`)];
 
-    assertIguais(await desenhar(`${cena} tema_do_desenho=entrega`), sem, 'entrega');
-    assertIguais(await desenhar(`${cena} tema_do_desenho=xyz`), servico, 'desconhecido');
+    await assertIguais(await desenhar(`${cena} tema_do_desenho=entrega`), sem, 'entrega');
+    await assertIguais(await desenhar(`${cena} tema_do_desenho=xyz`), servico, 'desconhecido');
     if (mudaComOTema) assertDiferentes(servico, sem, 'servico e entrega');
   });
 }

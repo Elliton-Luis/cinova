@@ -24,7 +24,7 @@ test('T10 comp. 15: o destaque do titulo nao segura o texto', async () => {
 
   const cedo = await desenhar(`${cena} texto="Porta aberta"`, fala, 30);
 
-  assertIguais(cedo, await desenhar(`${cena} texto="Porta aberta"`, [...fala, ['fim', 150]], 30), 'destaque tarde');
+  await assertIguais(cedo, await desenhar(`${cena} texto="Porta aberta"`, [...fala, ['fim', 150]], 30), 'destaque tarde');
   assertDiferentes(cedo, await desenhar(cena, fala, 30), 'com e sem texto');
 });
 
@@ -51,7 +51,7 @@ test('T10 comp. 16: o que e dito no fim da cena termina de entrar antes do fim',
     await t.test(nome, async () => {
       const noFim = await desenhar(cena, [[palavra, 94]], 95);
 
-      assertIguais(noFim, await desenhar(cena, [[palavra, 0]], 95), 'dito no fim e dito no começo');
+      await assertIguais(noFim, await desenhar(cena, [[palavra, 0]], 95), 'dito no fim e dito no começo');
     });
   }
 });

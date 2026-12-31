@@ -5,7 +5,7 @@ import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   copyFileSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync,
-  utimesSync, writeFileSync,
+  utimesSync, writeFileSync, realpathSync,
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -16,7 +16,7 @@ import { ffmpeg } from './ffmpeg_de_teste.ts';
 const REPOSITORIO = path.resolve(import.meta.dirname, '..');
 const INJETOR = pathToFileURL(path.join(import.meta.dirname, 'live_guardar_falha_de_teste.ts')).href;
 const PRAZO = { timeout: 90_000 };
-const BASE = mkdtempSync(path.join(tmpdir(), 'cinova_live_'));
+const BASE = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'cinova_live_')));
 after(() => rmSync(BASE, { recursive: true, force: true }));
 const MIDIA = path.join(BASE, 'midia');
 const midia = (nome: string) => path.join(MIDIA, nome);
@@ -596,4 +596,27 @@ test('item 3: o parcial de um processo morto sai na limpeza das lives, e o de um
 
   assert.equal(r.codigo, 0, r.stdout + r.stderr);
   assert.deepEqual([parcial(morto), parcial(process.pid), outro].map((a) => existsSync(a)), [false, true, true]);
+});
+
+/** O nome curto (8.3) de um caminho do Windows. O mesmo caminho, se o disco não gera nomes curtos. */
+function nomeCurto(caminho: string): string {
+  const r = spawnSync('cmd', ['/d', '/c', `for %I in ("${caminho}") do @echo %~sI`],
+    { encoding: 'utf-8', windowsVerbatimArguments: true });
+  return r.stdout.trim();
+}
+
+test('item 8: raiz em nome curto do Windows e som em nome longo sao a mesma live', PRAZO, async (t) => {
+  if (process.platform !== 'win32') return t.skip('nome 8.3 só existe no Windows');
+  const { raiz, lives, por } = criarRaiz();
+  conferirCerto(await guardar(raiz, por('x.mp4')));
+  const curta = nomeCurto(raiz);
+  if (curta.toLowerCase() === realpathSync.native(raiz).toLowerCase()) return t.skip('o disco não gera nomes 8.3');
+  const [pasta] = pastas(lives);
+  const extraido = await cli(raiz, ['audio-extrair', `--live=${pasta}`, '--json']);
+  conferirCerto(extraido);
+
+  const som = realpathSync.native(extraido.saida.resultado.audio);
+  const r = await cli(curta, ['audio-transcrever', `--audio=${som}`, '--json']);
+
+  conferirCerto(r);
 });

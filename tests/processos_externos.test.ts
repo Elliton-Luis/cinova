@@ -103,6 +103,38 @@ test('T03 comp. 9: duas falas com o mesmo arquivo continuam a mixar', async () =
   assert.equal(readFileSync(saida).subarray(0, 4).toString(), 'RIFF');
 });
 
+// T59: o `ffmpeg.exe` do Chocolatey é um lançador. Aqui um node faz o mesmo papel: abre o FFmpeg
+// verdadeiro com os mesmos pipes e espera. `detached` impede que o FFmpeg morra junto com o lançador.
+const LANCADOR = `
+  const { spawn } = require('node:child_process');
+  const filho = spawn('ffmpeg', ['-hide_banner', '-f', 'lavfi', '-re', '-i', 'sine', '-t', '40', '-f', 'null', '-'],
+    { stdio: 'inherit', detached: true, windowsHide: true });
+  require('node:fs').writeFileSync(process.argv[1], String(filho.pid));
+`;
+
+function estaVivo(pid: number): boolean {
+  try { process.kill(pid, 0); return true; } catch { return false; }
+}
+
+for (const modo of ['sinal', 'tempoMaximoMs'] as const) {
+  test(`T59 comp. 17: ${modo} encerra o lancador e o FFmpeg filho`, { skip: process.platform !== 'win32', timeout: 30_000 }, async () => {
+    const executarProcesso = await carregar();
+    const arquivoPid = path.join(PASTA_DADOS_TESTE, `pid_${modo}.txt`);
+    const corte = modo === 'sinal' ? { sinal: AbortSignal.timeout(3000) } : { tempoMaximoMs: 3000 };
+    const inicio = performance.now();
+    try {
+      const r = await executarProcesso(node, ['-e', LANCADOR, arquivoPid], corte);
+
+      assert.equal(r.codigo, null);
+      assert.ok(performance.now() - inicio < 15_000, `demorou ${Math.round(performance.now() - inicio)} ms`);
+      assert.equal(estaVivo(Number(readFileSync(arquivoPid, 'utf-8'))), false, 'o FFmpeg ficou orfao');
+    } finally {
+      const pid = Number(readFileSync(arquivoPid, 'utf-8'));
+      if (estaVivo(pid)) process.kill(pid, 'SIGKILL');
+    }
+  });
+}
+
 // cabine/preparar, testar, studio e a listagem de sons da limpeza.
 const PODEM_BLOQUEAR = /^(cabine\/(preparar\.ts|preparacao\/.*|testar\.ts|studio\.ts)|engine\/ciclo\/limpeza_fabrica\.ts)$/;
 

@@ -40,5 +40,5 @@ test('T11 comp. 6: sem quando_marca_some o X fica ate o fim', async () => {
 
 test('T11 comp. 6: quando_marca_some tira o X e a imagem clareia de novo', async () => {
   assertDiferentes(await desenhar(MARCA, 100), await desenhar(IMAGEM_TEXTO, 100), 'com X');
-  assertIguais(await desenhar(SOME, 175), await desenhar(IMAGEM_TEXTO, 175), 'depois de sumir');
+  await assertIguais(await desenhar(SOME, 175), await desenhar(IMAGEM_TEXTO, 175), 'depois de sumir');
 });

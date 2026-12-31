@@ -22,7 +22,7 @@ import { servir, type Interferir } from './servidor_de_teste.ts';
 
 export type Caixa = { x: number; y: number; l: number; a: number };
 export type Texto = { texto: string; letra: number; opacidade: number; cor: string; caixas: Caixa[] };
-export type Tela = { textos: Texto[]; imagens: Caixa[]; rgb: Buffer; largura: number; altura: number };
+export type Tela = { textos: Texto[]; imagens: Caixa[]; rgb: Buffer; largura: number; altura: number; refazer: () => Promise<Tela> };
 
 const chromiumOptions = { gl: escolherGl() };
 const ESCALA = 0.25;
@@ -60,7 +60,8 @@ export async function tela(timeline: TimelineProjeto, frame: number, semTexto = 
   assert.ok(buffer && medida, 'o auditor não respondeu');
   const { textos, imagens } = JSON.parse(medida);
   const [largura, altura] = [timeline.formato.largura * ESCALA, timeline.formato.altura * ESCALA];
-  return { textos, imagens, rgb: lerPixels(buffer), largura, altura };
+  const refazer = () => tela(timeline, frame, semTexto, legenda);
+  return { textos, imagens, rgb: lerPixels(buffer), largura, altura, refazer };
 }
 
 /** Os textos juntos, em minúsculas, para procurar palavras mesmo quando cada uma tem o seu elemento. */

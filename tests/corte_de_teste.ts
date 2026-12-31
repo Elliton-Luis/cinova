@@ -11,7 +11,7 @@ import { montarLive } from './live_de_teste.ts';
 
 export const REPOSITORIO = path.resolve(import.meta.dirname, '..');
 // Pasta só destes testes. `PASTA_DADOS_TESTE` continua a ser a raiz de segurança deste processo.
-export const PASTA_T59 = realpathSync(mkdtempSync(path.join(tmpdir(), 'cinova_t59_corte_')));
+export const PASTA_T59 = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'cinova_t59_corte_')));
 process.on('exit', () => rmSync(PASTA_T59, { recursive: true, force: true }));
 assert.notEqual(PASTA_T59, PASTA_DADOS_TESTE);
 export const MIDIA = path.join(PASTA_T59, 'midia');

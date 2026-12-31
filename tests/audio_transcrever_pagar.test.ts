@@ -1,7 +1,7 @@
 // T58 comp. 6 a 9: nunca pagar duas vezes. Cada caso conta os envios que o servidor recebeu.
 import { PASTA_DADOS_TESTE } from './ambiente_isolado.ts';
 import assert from 'node:assert/strict';
-import { existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
@@ -107,7 +107,7 @@ test('comp. 7: marca de outro processo vivo da em_andamento e nao envia', PRAZO,
 
   assert.equal(r.erro, 'em_andamento', r.stdout);
   const { motivo, como_corrigir } = r.saida.erros[0];
-  assert.ok(`${motivo} ${como_corrigir}`.includes(marcas(audio)[0]!), r.stdout);
+  assert.ok(`${motivo} ${como_corrigir}`.includes(realpathSync.native(marcas(audio)[0]!)), r.stdout);
   assert.equal(s.pedidos.length, 1);
   filho.kill('SIGKILL');
   await fim;

@@ -2,7 +2,7 @@
 import './ambiente_isolado.ts';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync, renameSync } from 'node:fs';
+import { readFileSync, realpathSync, renameSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { criarAudioTranscrever } from '../cabine/ferramentas/audio_transcrever.ts';
@@ -89,7 +89,7 @@ test('comp. 3: sem --enviar nao ha rede nem chave, e o proximo comando traz --en
   assert.equal(resultado.pendente, false);
   assert.ok(resultado.minutos >= 1.4 && resultado.minutos <= 2, r.stdout);
   assert.match(r.saida.proximo, /audio-transcrever .*--enviar/);
-  assert.ok(r.saida.proximo.includes(audio), r.saida.proximo);
+  assert.ok(r.saida.proximo.includes(realpathSync.native(audio)), r.saida.proximo);
   assert.equal(s.pedidos.length, 0);
   assert.deepEqual(marcas(audio), []);
 });
@@ -141,7 +141,7 @@ test('comp. 13, 15 e 16: guarda as palavras, apaga a marca e devolve o resumo', 
     { texto: 'sim', de: 1.3, ate: 1.6, pessoa: 1, confianca: 0.8 },
   ]);
   assert.deepEqual(guardado.risos, [{ de: 1.6, ate: 1.9 }]);
-  assert.equal(path.resolve(resultado.palavras), arquivo);
+  assert.equal(path.resolve(resultado.palavras), realpathSync.native(arquivo!));
   assert.equal(path.dirname(arquivo!), path.join(pastaDaLive(audio), 'transcricao'));
   assert.ok(!readFileSync(arquivo!, 'utf-8').includes(path.basename(PASTA_DADOS_TESTE)));
   assert.equal(resultado.quantas, 4);
@@ -267,7 +267,7 @@ test('T61: a pasta da live mudada de nome leva as palavras, sem rede', PRAZO, as
   const resultado = conferirCerto(await transcrever(s.base, path.join(nova, 'som', 'som.ogg'), ['--enviar'], null));
 
   assert.equal(resultado.repetido, true);
-  assert.equal(path.dirname(path.resolve(resultado.palavras)), path.join(nova, 'transcricao'));
+  assert.equal(path.dirname(path.resolve(resultado.palavras)), realpathSync.native(path.join(nova, 'transcricao')));
   assert.equal(s.pedidos.length, antes);
 });
 

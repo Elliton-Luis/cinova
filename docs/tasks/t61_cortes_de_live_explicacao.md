@@ -89,3 +89,11 @@ Tudo foi corrigido e tem teste.
 - Um corte usa perto de 640 MB no FFmpeg, e uma live de 3 h ocupa 2 GB de disco enquanto o corte é feito.
 - Um processo morto à força deixa uma pasta `corte-*` na pasta temporária do sistema.
 - T55 e T56 têm só o contrato. O código delas não existe.
+
+## 9. O que o GitHub achou depois do primeiro envio
+- **FFmpeg preso no Windows:** o `ffmpeg.exe` do Chocolatey é um lançador. Encerrar só ele deixava o FFmpeg vivo.
+  ```ts
+  spawn('taskkill', ['/PID', String(processo.pid), '/T', '/F'], …);  // encerra o lançador e tudo o que ele abriu
+  ```
+- **Nome curto de pasta (`RUNNER~1`):** `reconhecerArquivoDaLive` agora usa `realpathSync.native`, que devolve o nome verdadeiro.
+- **Quadros que variam:** na escala 0,25 dos testes, o Chrome às vezes pinta de outro jeito a borda de 1 pixel. No tamanho do vídeo final, a maior diferença em 88 desenhos foi 2 em 255. O teste redesenha os dois quadros até 2 vezes antes de falhar.

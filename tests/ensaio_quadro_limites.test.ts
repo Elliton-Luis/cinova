@@ -60,8 +60,8 @@ test('T10 comp. 5, 6 e 13: textos no limite ficam na area util e o carimbo nao c
       await t.test(`${nome}: com imagem`, () => {
         assertNaAreaUtil(mudados(comImagem, fundo), largura, altura, limite);
       });
-      await t.test(`${nome}: o carimbo nao cobre o texto`, () => {
-        assertIguais(paradoCedo, paradoTarde, 'o texto parado antes do carimbo');
+      await t.test(`${nome}: o carimbo nao cobre o texto`, async () => {
+        await assertIguais(paradoCedo, paradoTarde, 'o texto parado antes do carimbo');
         const carimbo = mudados(comCarimbo, antesDoCarimbo);
         const coberto = carimbo.filter((p) => difere(antesDoCarimbo, fundo, p * 3));
         assert.ok(carimbo.length > 50, `o carimbo não apareceu: ${carimbo.length} pontos`);

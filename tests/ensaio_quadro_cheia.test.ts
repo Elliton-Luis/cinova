@@ -51,7 +51,7 @@ test('T11 comp. 3: o zoom amplia a imagem', async () => {
 test('T11 comp. 3 e 11: sem modo a imagem fica inteira, e a cheia para com movimento=nenhum', async () => {
   const semModo = 'ensaio_imagem | 6s | imagem="quadrantes.png" tom="original"';
 
-  assertIguais(await desenhar(semModo), await desenhar(`${semModo} modo="inteira"`), 'sem modo e inteira');
+  await assertIguais(await desenhar(semModo), await desenhar(`${semModo} modo="inteira"`), 'sem modo e inteira');
   const parada = cheia('quadrantes.png', 'foco="0.3,0.3" zoom="2" movimento="nenhum"');
-  assertIguais(await desenhar(parada, 30), await desenhar(parada, 130), 'quadros 30 e 130');
+  await assertIguais(await desenhar(parada, 30), await desenhar(parada, 130), 'quadros 30 e 130');
 });

@@ -17,7 +17,7 @@ const CINCO = 'Um|a;Dois|b;Tres|c;Quatro|d;Cinco|e';
 test('T44: lista acima de 5 fica com os 5 primeiros', async () => {
   const cinco = await desenhar(CINCO);
 
-  assertIguais(await desenhar(`${CINCO};Seis|f;Sete|g`), cinco, '7 itens');
+  await assertIguais(await desenhar(`${CINCO};Seis|f;Sete|g`), cinco, '7 itens');
   assertDiferentes(await desenhar('Um|a;Dois|b'), cinco, '2 itens');
 });
 
@@ -29,5 +29,5 @@ test('T44: o mesmo quadro sai igual em dois renders', async () => {
   const primeiro = await desenhar(CINCO, 0.3);
   await desenhar(CINCO, 0.9);
 
-  assertIguais(await desenhar(CINCO, 0.3), primeiro, 'quadro a 30%');
+  await assertIguais(await desenhar(CINCO, 0.3), primeiro, 'quadro a 30%');
 });

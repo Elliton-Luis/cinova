@@ -41,7 +41,7 @@ test('T46 item 16: a folha rapida pega cada cena antes de a cobertura entrar', a
     await t.test(cena.id, async () => {
       const [folha, fim] = [cena.inicio + calcularQuadroCompleto(tl, cena), cena.inicio + cena.duracao - 1];
 
-      assertIguais(await tela(tl, folha), await tela(semCobertura, folha), 'quadro da folha');
+      await assertIguais(await tela(tl, folha), await tela(semCobertura, folha), 'quadro da folha');
       assertDiferentes(await tela(tl, fim), await tela(semCobertura, fim), 'ultimo quadro, ja coberto');
     });
   }

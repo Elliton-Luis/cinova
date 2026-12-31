@@ -1,12 +1,12 @@
 // T54: a ferramenta de mentira. So existe nos testes.
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { executarFerramenta } from '../cabine/ferramentas/executar.ts';
 import type { Ferramenta } from '../cabine/ferramentas/tipos.ts';
 
-export const PASTA = mkdtempSync(path.join(tmpdir(), 'cinova_ferramentas_'));
+export const PASTA = realpathSync.native(mkdtempSync(path.join(tmpdir(), 'cinova_ferramentas_')));
 export const ARQUIVO = path.join(PASTA, 'fala.wav');
 writeFileSync(ARQUIVO, 'x');
 process.on('exit', () => rmSync(PASTA, { recursive: true, force: true }));

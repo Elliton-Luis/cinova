@@ -17,7 +17,7 @@ import { carregarPerfil } from '../engine/perfis_loader.ts';
 import { prepararPublicDirProjeto } from '../engine/render/pasta_publica.ts';
 import { interpretarRoteiro } from '../engine/roteiro/parser.ts';
 import { ffmpeg } from './ffmpeg_de_teste.ts';
-import { lerPixels } from './quadro_de_teste.ts';
+import { lerPixels, type Png } from './quadro_de_teste.ts';
 import { servir } from './servidor_de_teste.ts';
 
 export const [LARGURA, ALTURA] = [480, 270];
@@ -39,12 +39,12 @@ const comum = (timeline: TimelineProjeto, legenda: boolean) => ({
   puppeteerInstance: navegador, timeoutInMilliseconds: 120_000,
 });
 
-export async function png(timeline: TimelineProjeto, frame: number, legenda = false): Promise<Buffer> {
+export async function png(timeline: TimelineProjeto, frame: number, legenda = false): Promise<Png> {
   const opcoes = comum(timeline, legenda);
   const composition = await esperarPasso('escolher a composição', selectComposition({ ...opcoes, id: 'projeto2d' }));
   const { buffer } = await esperarPasso('renderizar o quadro', renderStill({ ...opcoes, composition, frame, scale: 0.25, imageFormat: 'png' }));
   assert.ok(buffer);
-  return buffer;
+  return Object.assign(buffer, { refazer: () => png(timeline, frame, legenda) });
 }
 
 export const rgb = async (timeline: TimelineProjeto, frame: number, legenda = false): Promise<Buffer> =>

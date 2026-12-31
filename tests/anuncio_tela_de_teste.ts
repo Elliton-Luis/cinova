@@ -5,13 +5,17 @@ import { test } from 'node:test';
 import type { TimelineProjeto } from '../engine/contratos.ts';
 import { ANUNCIOS, lerAnuncio, linhaDoAnuncio, normalizar, textosEsperados } from './anuncio_de_teste.ts';
 import { conferirContrasteDosTextos } from './contraste_de_teste.ts';
+import { repetirSeDiferem } from './repetir_quadro_de_teste.ts';
 
 const FOLGA_PX = 2;
 
 /** Fração dos canais que diferem; o Remotion varia pouco entre renders iguais. */
 export const mudados = (a: Tela, b: Tela): number => a.rgb.reduce((n, v, i) => n + (Math.abs(v - b.rgb[i]) > 8 ? 1 : 0), 0) / a.rgb.length;
-export const assertIguais = (a: Tela, b: Tela, nome: string): void =>
-  assert.ok(mudados(a, b) < 0.0005, `${nome}: deviam ser iguais (${mudados(a, b)})`);
+export async function assertIguais(a: Tela, b: Tela, nome: string): Promise<void> {
+  // O Chrome às vezes cobre a borda de 1 px de outro jeito na escala 0,25: só falha a diferença que se repete.
+  const [x, y] = await repetirSeDiferem(a, b, (p, q) => mudados(p, q) >= 0.0005);
+  assert.ok(mudados(x, y) < 0.0005, `${nome}: deviam ser iguais (${mudados(x, y)})`);
+}
 export const assertDiferentes = (a: Tela, b: Tela, nome: string): void =>
   assert.ok(mudados(a, b) > 0.002, `${nome}: deviam diferir (${mudados(a, b)})`);
 

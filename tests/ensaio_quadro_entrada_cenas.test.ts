@@ -18,7 +18,7 @@ test('T11 comp. 7: a entrada move cada cena no comeco e nao muda o quadro final'
       const deslizada = linhaDoTempo(`${cena} entrada="direita"`);
 
       assertDiferentes(await quadro(corte, 4), await quadro(deslizada, 4), 'no começo');
-      assertIguais(await quadro(corte, 80), await quadro(deslizada, 80), 'depois da entrada');
+      await assertIguais(await quadro(corte, 80), await quadro(deslizada, 80), 'depois da entrada');
     });
   }
 });

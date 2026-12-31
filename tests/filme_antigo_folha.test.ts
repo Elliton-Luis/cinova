@@ -26,7 +26,7 @@ test('T33 comp. 7: a folha rapida e igual com forca 1 e com forca 0', async () =
     folhas.push(comoPng(path.join(projeto.pasta, 'intermediarios', 'folha_rapida.jpg')));
   }
 
-  assertIguais(folhas[0], folhas[1], 'folha com e sem o efeito');
+  await assertIguais(folhas[0], folhas[1], 'folha com e sem o efeito');
 });
 
 test('T33 comp. 7: a thumb e igual num perfil com e sem o campo', async () => {
@@ -46,7 +46,7 @@ test('T33 comp. 7: a thumb e igual num perfil com e sem o campo', async () => {
       thumbs.push(comoPng(r.jpg(1)));
     }
 
-    assertIguais(thumbs[0], thumbs[1], 'thumb com e sem o efeito');
+    await assertIguais(thumbs[0], thumbs[1], 'thumb com e sem o efeito');
   } finally {
     copia.apagar();
   }

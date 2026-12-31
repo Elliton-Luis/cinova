@@ -21,7 +21,7 @@ test('T12 comp. 13: as obras usam a cor original, e tom="sepia" liga o tom', asy
   for (const cena of OBRAS) {
     await t.test(cena, async () => {
       const padrao = await desenhar(cena);
-      assertIguais(padrao, await desenhar(`${cena} tom="original"`), 'padrão e original');
+      await assertIguais(padrao, await desenhar(`${cena} tom="original"`), 'padrão e original');
       assertDiferentes(padrao, await desenhar(`${cena} tom="sepia"`), 'com e sem tom');
     });
   }

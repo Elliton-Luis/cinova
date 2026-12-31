@@ -34,8 +34,8 @@ test('T42 comp. 4: destaque e riscado que nao estao no texto sao ignorados', asy
   const cena = 'venda_gancho | 3s | texto="Seu cliente passou."';
   const semNada = await desenhar(cena);
 
-  assertIguais(await desenhar(`${cena} destaque="abacaxi"`), semNada, 'destaque ausente');
-  assertIguais(await desenhar(`${cena} riscado="abacaxi"`), semNada, 'riscado ausente');
+  await assertIguais(await desenhar(`${cena} destaque="abacaxi"`), semNada, 'destaque ausente');
+  await assertIguais(await desenhar(`${cena} riscado="abacaxi"`), semNada, 'riscado ausente');
   assertDiferentes(await desenhar(`${cena} destaque="passou."`), semNada, 'destaque presente');
   assertDiferentes(await desenhar(`${cena} riscado="passou."`), semNada, 'riscado presente');
 });
@@ -44,11 +44,11 @@ test('T42 comp. 2: fundo desconhecido usa o padrao (vermelho no gancho)', async 
   const cena = 'venda_gancho | 3s | texto="Seu cliente passou."';
   const padrao = await desenhar(cena);
 
-  assertIguais(await desenhar(`${cena} fundo=roxo`), padrao, 'fundo desconhecido');
-  assertIguais(await desenhar(`${cena} fundo=vermelho`), padrao, 'vermelho');
+  await assertIguais(await desenhar(`${cena} fundo=roxo`), padrao, 'fundo desconhecido');
+  await assertIguais(await desenhar(`${cena} fundo=vermelho`), padrao, 'vermelho');
   assertDiferentes(await desenhar(`${cena} fundo=verde`), padrao, 'verde');
   const oferta = 'venda_oferta | 3s | marca="Loja" chamada="Venha"';
-  assertIguais(await desenhar(`${oferta} fundo=roxo`), await desenhar(oferta), 'fundo desconhecido na oferta');
+  await assertIguais(await desenhar(`${oferta} fundo=roxo`), await desenhar(oferta), 'fundo desconhecido na oferta');
 });
 
 test('T42 comp. 2: lista acima do limite mostra so o que cabe', async () => {
@@ -71,5 +71,5 @@ test('T42: o mesmo quadro sai igual em dois renders', async () => {
   const primeiro = await desenhar(cena, 40);
   await desenhar(cena, 100);
 
-  assertIguais(await desenhar(cena, 40), primeiro, 'quadro 40');
+  await assertIguais(await desenhar(cena, 40), primeiro, 'quadro 40');
 });

@@ -4,8 +4,7 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import {
   appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync,
-  rmSync, statSync, symlinkSync, utimesSync, writeFileSync,
-} from 'node:fs';
+  rmSync, statSync, symlinkSync, utimesSync, writeFileSync, realpathSync } from 'node:fs';
 import path from 'node:path';
 import { before, describe, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
@@ -97,7 +96,8 @@ function wavSemAmostras(): Buffer {
 
 // ---------------------------------------------------------------- comando real
 
-const novaPastaDeDados = () => mkdtempSync(path.join(PASTA_DADOS_TESTE, 'dados_'));
+// Caminho real: a ferramenta devolve o caminho real, e o TEMP pode ter nome curto (RUNNER~1).
+const novaPastaDeDados = () => realpathSync.native(mkdtempSync(path.join(PASTA_DADOS_TESTE, 'dados_')));
 
 type Execucao = { pid?: number; codigo: number | null; stdout: string; stderr: string };
 

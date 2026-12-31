@@ -16,8 +16,8 @@ const etapa = (resto: string, numero = 3) => desenhar(`obra_etapa | 4s | titulo=
 test('T45: obra desconhecida ou ausente vale casa; predio e rua sao outros desenhos', async () => {
   const casa = await etapa('obra=casa');
 
-  assertIguais(await etapa('obra=ponte'), casa, 'desconhecida');
-  assertIguais(await etapa(''), casa, 'ausente');
+  await assertIguais(await etapa('obra=ponte'), casa, 'desconhecida');
+  await assertIguais(await etapa(''), casa, 'ausente');
   const [predio, rua] = [await etapa('obra=predio'), await etapa('obra=rua')];
   assertDiferentes(predio, casa, 'predio');
   assertDiferentes(rua, casa, 'rua');
@@ -28,14 +28,14 @@ test('T45: numero fora de 1 a 4 usa o mais proximo', async () => {
   const [primeira, ultima] = [await etapa('', 1), await etapa('', 4)];
 
   assertDiferentes(primeira, ultima, 'etapas 1 e 4');
-  assertIguais(await etapa('', 0), primeira, 'numero 0');
-  assertIguais(await etapa('', 9), ultima, 'numero 9');
+  await assertIguais(await etapa('', 0), primeira, 'numero 0');
+  await assertIguais(await etapa('', 9), ultima, 'numero 9');
 });
 
 test('T45: rotulos e itens acima de 3 ficam com os 3 primeiros', async () => {
-  assertIguais(await etapa('rotulos="Um;Dois;Tres;Quatro"'), await etapa('rotulos="Um;Dois;Tres"'), 'rotulos');
+  await assertIguais(await etapa('rotulos="Um;Dois;Tres;Quatro"'), await etapa('rotulos="Um;Dois;Tres"'), 'rotulos');
   const dados = (itens: string) => desenhar(`obra_dados | 4s | itens="${itens}"`);
-  assertIguais(await dados('1|a;2|b;3|c;4|d'), await dados('1|a;2|b;3|c'), 'itens');
+  await assertIguais(await dados('1|a;2|b;3|c;4|d'), await dados('1|a;2|b;3|c'), 'itens');
 });
 
 test('T45: o mesmo quadro sai igual em dois renders', async () => {
@@ -43,5 +43,5 @@ test('T45: o mesmo quadro sai igual em dois renders', async () => {
   const primeiro = await desenhar(cena, 0.3);
   await desenhar(cena, 0.9);
 
-  assertIguais(await desenhar(cena, 0.3), primeiro, 'quadro a 30%');
+  await assertIguais(await desenhar(cena, 0.3), primeiro, 'quadro a 30%');
 });

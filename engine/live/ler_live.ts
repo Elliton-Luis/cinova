@@ -86,8 +86,8 @@ export type ArquivoDaLive = { live: Live; caminho: string; nome: string };
 // Devolve undefined quando o arquivo não é `lives/<pasta>/<subpasta>/<nome no padrão>`.
 export function reconhecerArquivoDaLive(caminho: string, subpasta: string, padrao: RegExp): ArquivoDaLive | undefined {
   if (!existsSync(DIR_LIVES) || !existsSync(caminho)) return undefined;
-  const real = realpathSync(caminho);
-  const partes = path.relative(realpathSync(DIR_LIVES), real).split(path.sep);
+  const real = realpathSync.native(caminho);
+  const partes = path.relative(realpathSync.native(DIR_LIVES), real).split(path.sep);
   const [pasta, meio, nome] = partes;
   const dentro = partes.length === 3 && pasta !== '..' && meio === subpasta && padrao.test(nome!);
   return dentro ? { live: lerLive(path.join(DIR_LIVES, pasta!)), caminho: real, nome: nome! } : undefined;

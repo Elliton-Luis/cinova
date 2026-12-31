@@ -193,7 +193,7 @@ export function conferirMovimento(modelo: Modelo, tarefa: string, cenaParada: st
 
     for (const segundos of [3, 1.5]) {
       const antes = await tela(tl, tl.duracao - 1 - Math.round(segundos * tl.formato.fps));
-      assertIguais(antes, fim, `${segundos} s antes do fim`);
+      await assertIguais(antes, fim, `${segundos} s antes do fim`);
     }
   });
 }

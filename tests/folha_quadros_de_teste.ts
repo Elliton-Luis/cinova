@@ -13,7 +13,8 @@ import { escolherGl } from '../engine/ambiente/video.ts';
 import { DIR_ENGINE } from '../engine/caminhos.ts';
 import type { TimelineProjeto } from '../engine/contratos.ts';
 import { prepararPublicDirProjeto } from '../engine/render/pasta_publica.ts';
-import { psnr, PSNR_MINIMO_DB } from './quadro_de_teste.ts';
+import { psnr, PSNR_MINIMO_DB, type Png } from './quadro_de_teste.ts';
+import { repetirSeDiferem } from './repetir_quadro_de_teste.ts';
 import { servir } from './servidor_de_teste.ts';
 
 export async function prepararQuadrosDaTimeline(timeline: TimelineProjeto) {
@@ -34,12 +35,15 @@ export async function prepararQuadrosDaTimeline(timeline: TimelineProjeto) {
     puppeteerInstance: navegador, timeoutInMilliseconds: 60_000,
   };
   const composition = await esperarPasso('escolher a composição', selectComposition({ ...comum, id: 'projeto2d' }));
-  const quadro = async (frame: number): Promise<Buffer> =>
-    (await esperarPasso('renderizar o quadro', renderStill({ ...comum, composition, frame, scale: 0.25, imageFormat: 'png' }))).buffer!;
+  const quadro = async (frame: number): Promise<Png> => {
+    const { buffer } = await esperarPasso('renderizar o quadro', renderStill({ ...comum, composition, frame, scale: 0.25, imageFormat: 'png' }));
+    return Object.assign(buffer!, { refazer: () => quadro(frame) });
+  };
   const medir = async (a: number, b: number) => psnr(await quadro(a), await quadro(b));
   return {
     assertMesmaTela: async (a: number, b: number) => {
-      const db = await medir(a, b);
+      const [x, y] = await repetirSeDiferem(await quadro(a), await quadro(b), (p, q) => psnr(p, q) < PSNR_MINIMO_DB);
+      const db = psnr(x, y);
       assert.ok(db >= PSNR_MINIMO_DB, `quadros ${a} e ${b} deviam ser iguais: ${db} dB`);
     },
     assertTelaDiferente: async (a: number, b: number) => {

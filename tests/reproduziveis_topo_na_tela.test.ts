@@ -36,7 +36,7 @@ for (const cena of [CENAS.lanca_tela, CENAS.lanca_resultado]) {
     const abas = await desenhar(`${cena} topo="Abertos;Na cozinha;Prontos"`);
     const nenhum = await desenhar(`${cena} topo=nenhum`);
 
-    assertIguais(await desenhar(`${cena} topo=semana`), semana, 'semana');
+    await assertIguais(await desenhar(`${cena} topo=semana`), semana, 'semana');
     conferirPresentes(abas.textos, ['Abertos', 'Na cozinha', 'Prontos']);
     conferirSemSobreposicao(abas.textos);
     assertDiferentes(nenhum, semana, 'nenhum');
@@ -74,5 +74,5 @@ for (const [parametro, padrao, novo] of [['botao_da_tela', 'Adicionar', 'Lançar
 }
 
 test('T46 item 21: 1 aba so esta fora de 2 a 4, e a faixa fica a do padrao', async () => {
-  assertIguais(await desenhar(`${CENAS.lanca_tela} topo="Abertos"`), await desenhar(CENAS.lanca_tela), '1 aba');
+  await assertIguais(await desenhar(`${CENAS.lanca_tela} topo="Abertos"`), await desenhar(CENAS.lanca_tela), '1 aba');
 });

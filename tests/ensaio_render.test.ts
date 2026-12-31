@@ -77,7 +77,7 @@ test('T10 comp. 2 e 9: a cena recebe o tempo da fala e o mesmo quadro sai igual'
   const tarde = await quadro(linhaDoTempo(citacao, [falaEm(60)]), 36);
 
   assertDiferentes(cedo, tarde, 'fala cedo e fala tarde');
-  assertIguais(cedo, await quadro(linhaDoTempo(citacao, [falaEm(0)]), 36), 'o mesmo quadro');
+  await assertIguais(cedo, await quadro(linhaDoTempo(citacao, [falaEm(0)]), 36), 'o mesmo quadro');
 });
 
 test('T10 comp. 2: a cena antiga ignora as palavras', async () => {
@@ -85,7 +85,7 @@ test('T10 comp. 2: a cena antiga ignora as palavras', async () => {
     quadro(linhaDoTempo(`doc_citacao | 4s | texto="${texto}"`, falas, 'documentario_escuro'), 36);
   const sem = await antiga('Todo muro cai');
 
-  assertIguais(sem, await antiga('Todo muro cai', [falaEm(0)]), 'sem e com fala');
+  await assertIguais(sem, await antiga('Todo muro cai', [falaEm(0)]), 'sem e com fala');
   // A tolerância ainda pega uma mudança visível.
   assertDiferentes(sem, await antiga('Todo muro caiu'), 'dois textos');
 });

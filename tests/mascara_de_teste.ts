@@ -28,7 +28,7 @@ export function testarMascara(CENAS: Caso[]): void {
         // A mesma cena sem a linha (ainda por entrar, ou sem o parâmetro): o resto do desenho não muda.
         const semLinha = (frame: number) => (palavra ? desenhar(linha, frame, 120) : desenhar('', frame));
 
-        assertIguais(pronta, fim, '0,6 s depois');
+        await assertIguais(pronta, fim, '0,6 s depois');
         assertDiferentes(subindo, fim, 'durante a subida');
         const final = caixa(mudados(fim, await semLinha(100)));
         const fora = mudados(subindo, await semLinha(subida))

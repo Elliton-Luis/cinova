@@ -1,6 +1,6 @@
 // T33 comp. 1 a 6 e "Nunca": quadros do Remotion de verdade, com e sem o efeito.
 import { ALTURA, LARGURA, diferenca, linha, png, prepararFilme, rgb, trecho } from './filme_de_teste.ts';
-import { assertDiferentes, assertIguais } from './quadro_de_teste.ts';
+import { assertDiferentes, assertIguais, type Png } from './quadro_de_teste.ts';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { carregarPerfil } from '../engine/perfis_loader.ts';
@@ -26,8 +26,8 @@ test('T33 comp. 1 e 2: forca 0 e igual ao perfil sem o campo, e o cabecalho vale
   for (const frame of [3, 240, 241]) {
     const base = await png(doPerfil(undefined), frame);
 
-    assertIguais(await png(doPerfil(0), frame), base, `perfil 0, quadro ${frame}`);
-    assertIguais(await png(doPerfil(1, 'filme_antigo: 0'), frame), base, `cabeçalho 0, quadro ${frame}`);
+    await assertIguais(await png(doPerfil(0), frame), base, `perfil 0, quadro ${frame}`);
+    await assertIguais(await png(doPerfil(1, 'filme_antigo: 0'), frame), base, `cabeçalho 0, quadro ${frame}`);
     assertDiferentes(await png(doPerfil(1), frame), base, `perfil 1, quadro ${frame}`);
     assertDiferentes(await png(doPerfil(undefined, 'filme_antigo: 1'), frame), base, `cabeçalho 1, quadro ${frame}`);
   }
@@ -37,17 +37,24 @@ test('T33 comp. 6: o mesmo quadro sai sempre igual', async () => {
   const primeiro = await png(COM, 240);
   await png(COM, 7);
 
-  assertIguais(await png(COM, 240), primeiro, 'quadro 240 pedido duas vezes');
+  await assertIguais(await png(COM, 240), primeiro, 'quadro 240 pedido duas vezes');
 });
 
 test('T33 comp. 6: dois segmentos emendam sem salto', async () => {
-  const [inteiro, emPartes] = [new Map<number, Buffer>(), new Map<number, Buffer>()];
-  await trecho(COM, [234, 249], (b, f) => inteiro.set(f, b));
-  await trecho(COM, [234, 241], (b, f) => emPartes.set(f, b));
-  await trecho(COM, [242, 249], (b, f) => emPartes.set(f, b));
+  const [inteiro, emPartes] = [new Map<number, Png>(), new Map<number, Png>()];
+  // Cada quadro guarda como renderizar de novo o segmento de que saiu.
+  const juntar = async (destino: Map<number, Png>, intervalo: [number, number]) => trecho(COM, intervalo, (b, f) =>
+    destino.set(f, Object.assign(b, { refazer: async () => {
+      const outro = new Map<number, Png>();
+      await juntar(outro, intervalo);
+      return outro.get(f)!;
+    } })));
+  await juntar(inteiro, [234, 249]);
+  await juntar(emPartes, [234, 241]);
+  await juntar(emPartes, [242, 249]);
 
   assert.equal(emPartes.size, 16);
-  for (const [frame, b] of inteiro) assertIguais(emPartes.get(frame)!, b, `quadro ${frame}`);
+  for (const [frame, b] of inteiro) await assertIguais(emPartes.get(frame)!, b, `quadro ${frame}`);
 });
 
 test('T33 comp. 5: a forca 0,5 mexe menos que a forca 1', async () => {
@@ -109,12 +116,12 @@ test('T33 comp. 4 e 6: a troca escorrega, tem marca e luz na borda, e nao muda o
   });
   await t.test('os outros quadros não mudam', async () => {
     for (const de of [-60, -40, -10, 12, 40]) {
-      assertIguais(await png(troca, inicio + de), await png(lisa, inicio + de), `quadro ${de}`);
+      await assertIguais(await png(troca, inicio + de), await png(lisa, inicio + de), `quadro ${de}`);
     }
   });
   await t.test('com força 0 a troca não faz nada', async () => {
     const [a, b] = ['filme=troca', ''].map((e) => linha(DUAS(e), ['filme_antigo: 0']));
-    for (const de of [-24, 1, 12]) assertIguais(await png(a, inicio + de), await png(b, inicio + de), `quadro ${de}`);
+    for (const de of [-24, 1, 12]) await assertIguais(await png(a, inicio + de), await png(b, inicio + de), `quadro ${de}`);
   });
 });
 
