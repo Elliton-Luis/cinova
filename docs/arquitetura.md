@@ -54,6 +54,14 @@ Cada etapa guarda `status`, `progresso_pct` e `hash_entrada`.
 - O vídeo final usa `libx264 -preset slow -crf 18`, com teto de 8 Mbps, BT.709 e AAC 48 kHz. Os 5 perfis não têm grão (`grao_1080p: 0`).
 - A engine grava o MP4 em um arquivo temporário. Se a geração falha, o vídeo anterior continua igual.
 
+## Pausa (`engine/audio/pausas_na_timeline.ts`)
+
+`pausa=` numa cena acrescenta tempo depois da fala. A timeline guarda as pausas em `pausas`, e sem pausa ela fica como antes.
+
+- O áudio externo é cortado no silêncio entre as cenas. Cada trecho anda a soma das pausas anteriores.
+- Falas, palavras, cenas, legendas, sons e `.srt` andam o mesmo tanto. A legenda some até 0,4 s depois da última palavra.
+- Na pausa, `engine/audio/musica_na_pausa.ts` toca uma cópia da música sem a redução pela voz, de 4 a 10 dB abaixo da voz.
+
 ## Camadas por cima das cenas
 
 A montagem final desenha o nome do canal e a linha de progresso (`sobreposicao` no `perfil.json`) com libass. Elas não entram no hash dos segmentos.

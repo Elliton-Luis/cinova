@@ -30,7 +30,7 @@ function disporFalas(tl: TimelineProjeto, largura: number, altura: number) {
     const vis = palavrasVisiveis(f).map((p) => ({ ...p, exibir: escaparAss(tl.legenda.caixa_alta ? p.limpo.toUpperCase() : p.limpo) }));
     const linhas = vis.length ? quebrarLinhas(vis.map((p) => p.exibir), maxChars, vis.map((p) => p.separador)) : [];
     const juntar = (linha: number[], textos: string[]) => juntarPalavras(textos, linha.map((j) => vis[j].separador));
-    return { f, vis, linhas, juntar, fimFala: Math.min(f.inicio + f.duracao + SEGURA_FRAMES, proxima) };
+    return { f, vis, linhas, juntar, fimFala: Math.min(f.inicio + f.duracao + SEGURA_FRAMES, proxima, f.legenda_ate ?? Infinity) };
   });
 }
 

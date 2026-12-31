@@ -69,6 +69,7 @@ export type RegraFoleyCena = {
   max_em_s?: number;
   volume: number;
   duracao_s?: number;
+  acao?: string; // toca em cada quadro dessa ação, informado pela ficha da cena
   com?: string; // nome de um parâmetro da cena: toca quando o elemento dele aparece
   valor?: string; // com `com`: só com esse valor do parâmetro
   prioridade?: number; // no conflito de intervalo, o maior ganha
@@ -120,11 +121,19 @@ export type PerfilVideo = {
   exige_musica_por_padrao?: boolean;
   tema: TemaVisualPerfil;
   legenda: ConfigLegendaPerfil;
+  frases_da_demonstracao?: string[]; // o `validar` avisa quando um roteiro repete uma delas
   cenas_permitidas: string[];
   foley_padrao: Record<string, RegraFoleyCena[]>;
   mixagem?: MixagemPerfil;
   selos?: { logo_automatico?: boolean };
-  ritmo?: { min_s: number; max_s: number }; // o `plano` avisa a cena fora destes limites
+  ritmo?: { min_s: number; max_s: number; avisa_no_validar?: boolean }; // o `plano` avisa a cena fora destes limites
+  avisos_da_tela?: {
+    leitura?: { textos: string[]; min_s: number; min_s_por_cena?: Record<string, number> }; // tempo mínimo do texto com `quando_`
+    cartoes?: { sempre: string[]; sem_imagem: string[] };
+    max_sem_gesto_s?: number;
+    gestos_fortes?: string; // o que o aviso de trecho parado manda pôr, nas palavras do perfil
+    momentos?: { maximo: number; ate_s: number; mais_um_a_cada_s: number }; // `maximo` até `ate_s`; depois cresce
+  };
   avisa_comeco?: boolean; // o `plano` avisa um começo fraco
   thumb?: {
     estilos?: string[];
@@ -175,6 +184,8 @@ export type CenaRoteiro = {
   falas: FalaCena[];
   sons: SomCena[];
   selos?: SeloCena[];
+  pausa?: number; // segundos depois da fala; não vai para `params`
+  pausa_recusada?: string; // o `pausa=` escrito que não vale
   busca_imagem?: string; // consulta opcional para adaptador de imagens quando faltar foto local
 };
 
@@ -206,7 +217,11 @@ export type FalaTimeline = {
   duracao: number; // frames
   palavras?: PalavraAlinhada[];
   termos?: string[]; // só em texto sem espaços
+  legenda_ate?: number; // quadro em que a legenda some, antes de uma pausa
 };
+
+// Tempo sem fala que o roteiro acrescenta. `voz_s`: onde o áudio único é cortado.
+export type PausaTimeline = { inicio: number; duracao: number; voz_s?: number };
 
 export type SomTimeline = {
   arquivo: string; // caminho relativo a pasta de sons ou projeto
@@ -242,6 +257,7 @@ export type CenaTimeline = {
   params: Record<string, unknown>;
   inicio: number; // frame absoluto
   duracao: number; // frames
+  vez?: number; // cenas anteriores com o mesmo valor de `parametro_que_se_repete`
   selos?: SeloTimeline[];
 };
 
@@ -261,6 +277,7 @@ export type TimelineProjeto = {
   metodo_alinhamento?: string;
   audio_unico?: string; // quando sincronizado com 1 audio externo inteiro (ElevenLabs)
   musica?: { arquivo: string; volume: number; medir_volume?: true };
+  pausas?: PausaTimeline[];
   musica_abaixo_da_voz_db?: number; // medido na mixagem
   cenas: CenaTimeline[];
   falas: FalaTimeline[];

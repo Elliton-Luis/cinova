@@ -1,0 +1,9 @@
+titulo: Anúncio de exemplo
+perfil: anuncio_venda
+formato: 9:16
+musica: arquivo="assets/musicas/disco_challenge_komiku_0ed59847e1d9.mp3" volume=0.62
+
+== dor venda_gancho | corte 2.3s | texto="Seu cliente / passou direto." destaque="passou direto." figura=pedestre cobre=creme
+== feed venda_feed | corte 3.0s | texto="Mais um post igual." destaque="igual." publicacoes="Promoção!;Bom dia!;Confira" parada="Peraí. / O que é isso?" cobre=verde
+== conversa venda_conversa | corte 2.4s | mensagens="Oi, vi o vídeo de vocês;Quanto custa?;Quero um orçamento" texto="É aqui que a venda começa." destaque="a venda começa." cobre=vermelho
+== chamada venda_oferta | corte 2.4s | marca="Sua Marca" chamada="Peça o seu" apoio="O nome do seu negócio aqui." aviso="Anúncio de demonstração."

@@ -19,6 +19,7 @@ Estrutura padrão dos vídeos, incluindo minidocumentários (2026-11-29):
 - **Efeitos sonoros no ensaio (2026-12-28)**: "vamos evitar o exagero, coloque alguns aqui e ali em partes importantes ou mais bonitas". Ponha o som só no que a imagem mostra (risco, carimbo, corte forte, encerramento), sempre abaixo da voz. Sete sons em 2 minutos foi pouco: "adicione mais efeitos, vc adicionou pouquissimos". A segunda versão usa 22 em 2 minutos e foi aprovada: "sim os dois ficaram bons". Ela é o teto, não a meta: "evite colocar sons demais e poluir e sons altos também é bom evitar".
 - **Música mais alta (2026-12-28)**: "a musica tá baixa, isso quando tem". A música tem de ser ouvida sob a voz e do começo ao fim. A primeira medida foi 15 dB abaixo da voz. Depois veio a crítica de que a música "tava boa demais" e tirava a atenção da fala: "abaixe só mais um pouquinho por garantia". Medida atual: 18 dB abaixo da voz.
 - **Silêncio na fala (2026-12-28)**: "eu acho bom respeitar um pouco os espaços, é no silencio que mora o controle do invididuo, na ausencia da agonia". Não encurte a pausa que o usuário fez de propósito. Corte só erro, repetição e hesitação. Na pausa, não ponha imagem nem texto novo só para preencher.
+- **Corte de live é outra coisa (2026-12-31)**: "separe a live do video, corte de live é dinamico, o video pode ser mais de boa". No corte de live, encurte o silêncio e mantenha o ritmo rápido. Não ponha música. No vídeo de ensaio, respeite a pausa.
 - **Musicas de fundo**: sempre colocar musicas de fundo coerentes com o estilo e atmosfera do video (ex.: faixas reais de `assets/musicas/` ou trilha procedural de terror/suspense; 2026-11-20: "vamos colocar musicas de fundo, musicas coerentes com o estilo do video").
 - **Texto digitado na tela**: sempre que for digitar ou o texto aparecer digitado (ex.: cartela `alerta`, `monitor`, `necropsia_1991`), coloque o som de teclado (`teclado`) acompanhando a digitacao (2026-11-20: "sempre que for digitar coloque o som de teclado, sempre que o texto aparecer digiitado"). O pipeline tambem injeta automaticamente se nao houver som explicito.
 - Confira sempre com `npm run -s qualidade -- <id_projeto>`.
@@ -83,3 +84,15 @@ Estrutura padrão dos vídeos, incluindo minidocumentários (2026-11-29):
 - **Logo na primeira menção (2026-12-28)**: "adicionar automaticamente a logo da empresa quando ela for mencionada a primeira vez no video". Só a primeira vez.
 - **Limpo, nunca poluído (2026-12-28)**: "não deixe poluido, complexo demais". Um recurso por vez na tela. Na dúvida, tire.
 - **Som do projetor raro (2026-12-29)**: "esse som deve ser raro, bem as vezes mesmo, só no inicio e na conclusão ou mudança real de tópico". O volume e o som estão aprovados ("o audio ficou bom").
+
+## Cara profissional em todo vídeo (2026-12-29)
+Regra do usuário: "todo video deve ter uma cara profissional, nunca cara de IA barata". Antes de entregar, olhe os quadros e responda. Um "não" pede correção.
+1. **É deste cliente?** Tudo o que aparece existe no negócio dele. Um calendário num sistema de pedidos é sobra de outro vídeo.
+2. **Cada cena mostra algo novo?** O mesmo desenho, do mesmo tamanho e no mesmo lugar, não se repete em cenas seguidas.
+3. **As cores são as do cliente,** do primeiro ao último quadro?
+4. **A frase é de gente?** Leia em voz alta. Corte a frase que serviria para qualquer empresa, como "qualidade e confiança", e a palavra que só o especialista entende.
+5. **Tudo se lê e respira?** Nada cortado, coberto, encostado na borda nem sumindo no fundo. Nenhuma tela vazia por mais de 1 segundo.
+6. **A voz parece de gente?** Voz de computador só entra em rascunho.
+7. **O final pede uma ação só,** com a marca certa?
+
+**Todo vídeo de venda também precisa vender.** Regra do usuário, de 2026-12-30: mesmo com empresa fictícia, quem assiste pensa "a minha empresa precisa disso". Siga `docs/video_que_vende.md`.

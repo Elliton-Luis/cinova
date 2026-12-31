@@ -1,0 +1,10 @@
+titulo: Anúncio Cinova
+perfil: anuncio_venda
+formato: 16:9
+musica: arquivo="assets/musicas/disco_challenge_komiku_0ed59847e1d9.mp3" volume=0.64
+
+== dor venda_gancho | corte 2.7s | texto="Seu cliente / passou direto." destaque="passou direto." figura=pedestre cobre=creme
+== feed venda_feed | corte 4.4s | texto="Mais um post igual." destaque="igual." publicacoes="Promoção!;Bom dia!;Confira;Promoção!;Novidade" parada="Peraí. / O que é isso?" cobre=amarelo
+== virada venda_gancho | corte 3.1s | texto="Quem para, / olha. / Quem olha, / pergunta." destaque="pergunta." fundo=amarelo figura=olho cobre=verde
+== conversa venda_conversa | corte 4.6s | mensagens="Oi, vi o vídeo de vocês;Quanto custa?;Tem pra essa semana?;Quero um orçamento" texto="É aqui que a venda começa." destaque="a venda começa." cobre=vermelho
+== chamada venda_oferta | corte 4.6s | marca="Cinova" chamada="Peça o seu vídeo" apoio="Anúncios que fazem o cliente parar." aviso="Conversa ilustrativa."

@@ -4,6 +4,7 @@ import path from 'node:path';
 import { prepararAudioVoz, resolverArquivoSom } from '../audio/adaptadores_voz.ts';
 import { mixarAudioProjeto } from '../audio/mixagem.ts';
 import { listarNomesSonsRoteiro, montarTimelineProjeto } from '../audio/timeline.ts';
+import { lerVozDasPausas } from '../audio/pausas_na_timeline.ts';
 import type { ManifestoProjeto, PerfilVideo, RoteiroParsed, TimelineProjeto } from '../contratos.ts';
 import { localizarArquivoDoRoteiro } from '../midia/arquivo_do_roteiro.ts';
 import { camposDeImagem, lerImagemDaCena } from '../midia/imagens_das_cenas.ts';
@@ -120,7 +121,8 @@ export async function montarTimelineDoProjeto(
   for (const som of listarNomesSonsRoteiro(roteiro, perfil)) {
     arquivosDosSons.set(som, await resolverArquivoSom(som, pastaAbs));
   }
-  const timeline = montarTimelineProjeto(roteiro, perfil, resVoz, (som) => arquivosDosSons.get(som)!);
+  const potencias = await lerVozDasPausas(roteiro.cenas, resVoz);
+  const timeline = montarTimelineProjeto(roteiro, perfil, resVoz, (som) => arquivosDosSons.get(som)!, potencias);
   for (const fala of timeline.falas) {
     const termos = dividirTextoSemEspacos(fala.texto, idioma);
     if (termos) fala.termos = termos;

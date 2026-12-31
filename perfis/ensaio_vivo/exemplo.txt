@@ -1,0 +1,14 @@
+titulo: A pintura faz o que a fala diz
+perfil: ensaio_vivo
+formato: 16:9
+legendas: false
+canal: Nome do canal
+musica: arquivo="assets/musicas/885108_4bf26f8ba53e.mp3"
+
+== quebra vivo_quadro | corte 2.4s | imagem="originais/imagens/vanitas.jpg" fundo_limpo="originais/imagens/vanitas_fundo.jpg" efeito=quebra area="0.73,0.22;0.81,0.20;0.91,0.22;0.90,0.73;0.91,0.77;0.83,0.80;0.73,0.77;0.73,0.22" brilho=true chapeu="UMA PERGUNTA" titulo="Há tempo para tudo?" risco="para tudo" camera="0.5,0.5,1;0.64,0.52,1.25" pausa=0.5 credito="Philippe de Champaigne, século XVII. Domínio público."
+
+== definicao vivo_definicao | dissolve 2.1s | imagem="originais/imagens/babel.jpg" termo="Ambição" origem="do latim: andar em volta" significado="Desejo forte de subir, de ter mais poder ou mais fama." camera="0.45,0.72,1.9;0.56,0.4,1.55" credito="Pieter Bruegel, o Velho, 1563. Domínio público." sons=nenhum
+
+== chao vivo_quadro | dissolve 2.4s | imagem="originais/imagens/caminhante.jpg" recorte="originais/imagens/caminhante_recorte.png" fundo_limpo="originais/imagens/caminhante_fundo.jpg" efeito=chao_cai area="0.55" titulo="“Cheguei ao topo.”" destaque="topo" camera="0.5,0.52,1;0.5,0.53,1.05" credito="Caspar David Friedrich, 1818. Domínio público." sons=nenhum
+
+== troca vivo_troca | 3.6s | imagem="originais/imagens/trono.jpg" recorte="originais/imagens/caminhante_recorte.png" aureola="0.502,0.213,0.085" titulo_final="Quem sobe quer um trono." destaque="um trono" camera="0.5,0.53,1.05;0.5,0.25,1" credito="Ingres, 1806. Domínio público." sons=nenhum

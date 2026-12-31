@@ -1,6 +1,6 @@
 // Contraste medido no quadro: a cor do texto contra os pontos do fundo, com o texto apagado.
 import assert from 'node:assert/strict';
-import { type Caixa, roteiroEmTela, tela, type Tela } from './auditoria_de_teste.ts';
+import { type Caixa, roteiroEmTela, tela, type Tela, type Texto } from './auditoria_de_teste.ts';
 
 export type Cor = [number, number, number];
 const linear = (v: number) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
@@ -29,7 +29,12 @@ export async function conferirContraste(linha: string, formato: string): Promise
   const tl = roteiroEmTela(linha, formato);
   const [com, sem] = [await tela(tl, tl.duracao - 2), await tela(tl, tl.duracao - 2, true)];
   assert.ok(com.textos.length > 0);
-  for (const x of com.textos) {
+  conferirContrasteDosTextos(com.textos, sem);
+}
+
+/** O mesmo, para textos já medidos; `sem` é o mesmo quadro com o texto apagado. */
+export function conferirContrasteDosTextos(textos: Texto[], sem: Tela): void {
+  for (const x of textos) {
     const [r, g, b, alfa = 1] = (x.cor.match(/[\d.]+/g) ?? []).map(Number);
     const forca = alfa * x.opacidade;
     const medidas = x.caixas.flatMap((c) => pontos(sem, c)).map((fundo) => {
@@ -39,4 +44,10 @@ export async function conferirContraste(linha: string, formato: string): Promise
     const pior = medidas[Math.floor(medidas.length * 0.05)];
     assert.ok(pior >= 4.5, `"${x.texto}" (${x.cor}, opacidade ${x.opacidade}): contraste ${pior.toFixed(2)}`);
   }
+}
+
+/** Fração dos pontos longe da cor mais comum: desenho em cima do lugar do aviso. */
+export function manchado(cores: Cor[]): number {
+  const meio = [0, 1, 2].map((c) => cores.map((p) => p[c]).sort((a, b) => a - b)[Math.floor(cores.length / 2)]);
+  return cores.filter((p) => p.some((v, c) => Math.abs(v - meio[c]) > 40)).length / cores.length;
 }

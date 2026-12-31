@@ -37,7 +37,7 @@ export const Projeto2D: React.FC<{
                       <ContextoCena.Provider value={c.id}>
                         <ContextoComecoDaCena.Provider value={comeco}>
                           <ComSelos selos={selosNaImagem(c, atraso)} params={c.params}>
-                            <Cena params={c.params} duracao={c.duracao} palavras={listarPalavrasDaCena(timeline.falas, c)} movimento={movimentos[idx]} />
+                            <Cena params={c.params} duracao={c.duracao} palavras={listarPalavrasDaCena(timeline.falas, c)} movimento={movimentos[idx]} vez={c.vez} />
                           </ComSelos>
                         </ContextoComecoDaCena.Provider>
                       </ContextoCena.Provider>

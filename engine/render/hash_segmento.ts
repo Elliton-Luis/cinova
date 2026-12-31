@@ -118,6 +118,7 @@ export function hashSegmentoCena(
       id: c.id,
       primeira: tl.cenas[0]?.id === c.id,
       duracao: c.duracao,
+      vez: c.vez,
       tipo: c.tipo,
       transicao: c.transicao,
       params: paramsDaImagem,

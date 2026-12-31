@@ -11,6 +11,7 @@ const PARAMETROS_DE_RECURSO = ['risco', 'marca', 'carimbo', 'destaque', 'foco', 
 export type LinhaDoPlano = {
   inicio_s: number;
   duracao_s: number;
+  pausa_s?: number;
   cena: string;
   tipo: string;
   fala: string;
@@ -54,6 +55,7 @@ export function montarLinhasDoPlano(roteiro: RoteiroParsed, timeline: TimelinePr
     return {
       inicio_s: naTela.inicio / fps,
       duracao_s: naTela.duracao / fps,
+      ...(cena.pausa ? { pausa_s: cena.pausa } : {}),
       cena: cena.id,
       tipo: cena.tipo,
       fala: cortar(cena.falas.map((f) => f.texto).join(' ').trim()),
@@ -68,6 +70,6 @@ export function montarLinhasDoPlano(roteiro: RoteiroParsed, timeline: TimelinePr
 export function listarAvisosDeRitmo(linhas: LinhaDoPlano[], ritmo: PerfilVideo['ritmo']): string[] {
   if (!ritmo) return [];
   return linhas
-    .filter((l) => l.duracao_s < ritmo.min_s || l.duracao_s > ritmo.max_s)
+    .filter((l) => l.duracao_s < ritmo.min_s || l.duracao_s - (l.pausa_s ?? 0) > ritmo.max_s)
     .map((l) => `Cena "${l.cena}": ${l.duracao_s.toFixed(1)} s, fora de ${ritmo.min_s} a ${ritmo.max_s} s.`);
 }

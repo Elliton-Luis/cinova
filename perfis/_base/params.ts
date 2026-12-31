@@ -6,6 +6,7 @@ import type { PalavraDaCena } from '../../engine/roteiro/tempo_dos_elementos.ts'
 export type PropsCena = {
   params: Record<string, unknown>;
   duracao: number; // duracao da cena em frames
+  vez?: number; // quantas cenas antes desta usaram o mesmo desenho
   palavras?: PalavraDaCena[]; // fala da cena, em quadros desde o começo dela
   movimento?: Movimento; // da obra; diferente do das cenas vizinhas
 };

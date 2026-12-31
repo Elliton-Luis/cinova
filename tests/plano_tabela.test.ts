@@ -73,8 +73,8 @@ test('T15 comp. 1: plano de um arquivo ou projeto inexistente falha e nao grava 
 
 test('T15 comp. 2: com audio alinhado o tempo e o real e a tabela nao diz tempo estimado', async () => {
   const roteiro = gravarRoteiro('alinhado', [
-    '== um_a ensaio_frase | texto="Primeira"', 'um dois três quatro cinco seis sete oito nove dez onze doze',
-    '== dois_b ensaio_frase | texto="Segunda"', 'treze catorze quinze dezesseis',
+    '== um_a ensaio_frase | | texto="Primeira"', 'um dois três quatro cinco seis sete oito nove dez onze doze',
+    '== dois_b ensaio_frase | | texto="Segunda"', 'treze catorze quinze dezesseis',
   ], [], 'ensaio_escuro');
   const projeto = await criarProjeto(roteiro, 'externo');
   const audio = path.join(PASTA_DADOS_TESTE, 'voz_alinhada.wav');

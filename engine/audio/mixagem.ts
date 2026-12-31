@@ -11,6 +11,7 @@ import {
   SR_FINAL,
   type GrafoDeAudio,
 } from './grafo_ffmpeg.ts';
+import { abaixarNaFala, montarReforcoDaMusica, type ColocarMusica, type Reforco } from './musica_na_pausa.ts';
 import {
   escolherVolumeDaMusica,
   filtroDaReducao,
@@ -77,26 +78,34 @@ async function adicionarMusicaMedida(grafo: GrafoDeAudio, faixaAbs: string, ajus
     ajustes,
     volumeDoRoteiro: timeline.musica?.medir_volume ? undefined : timeline.musica?.volume,
   });
-  const i = grafo.adicionar(['-i', musicaWav]);
-  grafo.filtros.push(`[${i}:a]volume=${escolha.volume.toFixed(5)}[mus]`);
-  return { no: '[mus]', musica_abaixo_da_voz_db: escolha.musica_abaixo_da_voz_db };
+  const colocar: ColocarMusica = (destino) => {
+    const i = destino.adicionar(['-i', musicaWav]);
+    destino.filtros.push(`[${i}:a]volume=${escolha.volume.toFixed(5)}[mus]`);
+    return '[mus]';
+  };
+  return { colocar, musica_abaixo_da_voz_db: escolha.musica_abaixo_da_voz_db };
 }
 
-async function adicionarMusica(grafo: GrafoDeAudio, faixaAbs: string | undefined, pedido: Pedido) {
+async function prepararMusica(grafo: GrafoDeAudio, faixaAbs: string | undefined, pedido: Pedido) {
   const { timeline, ajustes, totalSeg } = pedido;
   if (!faixaAbs || !existsSync(faixaAbs) || !timeline.musica) return null;
   if (ajustes) return adicionarMusicaMedida(grafo, faixaAbs, ajustes, pedido);
-  const i = grafo.adicionar(['-stream_loop', '-1', '-i', faixaAbs]);
-  grafo.filtros.push(
-    `[${i}:a]${PREPARO_DO_AUDIO},atrim=0:${totalSeg.toFixed(3)},volume=${timeline.musica.volume.toFixed(3)},${filtroDasPontas(totalSeg)}[mus]`,
-  );
-  return { no: '[mus]', musica_abaixo_da_voz_db: undefined };
+  const { volume } = timeline.musica;
+  const colocar: ColocarMusica = (destino) => {
+    const i = destino.adicionar(['-stream_loop', '-1', '-i', faixaAbs]);
+    destino.filtros.push(
+      `[${i}:a]${PREPARO_DO_AUDIO},atrim=0:${totalSeg.toFixed(3)},volume=${volume.toFixed(3)},${filtroDasPontas(totalSeg)}[mus]`,
+    );
+    return '[mus]';
+  };
+  return { colocar, musica_abaixo_da_voz_db: undefined };
 }
 
-type Barramentos = { voz: string | null; musica: string | null; efeitos: string | null };
+// `reforco`: o que sobe a música nas pausas.
+type Barramentos = { voz: string | null; musica: string | null; efeitos: string | null; reforco: Reforco | null };
 
 // Com voz, a música abaixa na fala. Os efeitos aprovados não abaixam: só os dos outros perfis.
-function ligarNaVoz(grafo: GrafoDeAudio, { voz, musica, efeitos }: Barramentos, ajustes?: MixagemPerfil): string[] {
+function ligarNaVoz(grafo: GrafoDeAudio, { voz, musica, efeitos, reforco }: Barramentos, ajustes?: MixagemPerfil): string[] {
   const abaixaEfeitos = Boolean(efeitos) && !ajustes;
   if (!voz) return [efeitos, musica].filter((no): no is string => no !== null);
   const ramos = 1 + (musica ? 1 : 0) + (abaixaEfeitos ? 1 : 0);
@@ -106,10 +115,7 @@ function ligarNaVoz(grafo: GrafoDeAudio, { voz, musica, efeitos }: Barramentos, 
     grafo.filtros.push(`${voz}asplit=${ramos}[voz0]${musica ? '[sc_mus]' : ''}${abaixaEfeitos ? '[sc_fx]' : ''}`);
     finais.push('[voz0]');
   }
-  if (musica) {
-    grafo.filtros.push(`${musica}[sc_mus]${ajustes ? filtroDaReducao(ajustes) : REDUCAO_PADRAO_DA_MUSICA}[bg_duck]`);
-    finais.push('[bg_duck]');
-  }
+  if (musica) finais.push(abaixarNaFala(grafo, musica, ajustes ? filtroDaReducao(ajustes) : REDUCAO_PADRAO_DA_MUSICA, reforco));
   if (abaixaEfeitos) {
     grafo.filtros.push(`${efeitos}[sc_fx]sidechaincompress=threshold=0.04:ratio=3:attack=15:release=280:makeup=1[fx_duck]`);
     finais.push('[fx_duck]');
@@ -155,7 +161,8 @@ export async function mixarAudioProjeto(
   const grafo = criarGrafo();
   const voz = await adicionarVoz(grafo, timeline, pastaIntermediarios, lufsVoz);
   const efeitos = await adicionarEfeitos(grafo, pedido);
-  const musica = await adicionarMusica(grafo, caminhoMusicaAbs, pedido);
+  const musica = await prepararMusica(grafo, caminhoMusicaAbs, pedido);
+  const reforco = musica ? await montarReforcoDaMusica(timeline.pausas, musica.colocar, pedido) : null;
 
   const somDoFilme = await adicionarSomDoFilme(grafo, timeline, lufsVoz, ajustes);
 
@@ -164,7 +171,7 @@ export async function mixarAudioProjeto(
     return {};
   }
 
-  const finais = ligarNaVoz(grafo, { voz, efeitos, musica: musica?.no ?? null }, ajustes);
+  const finais = ligarNaVoz(grafo, { voz, efeitos, musica: musica?.colocar(grafo) ?? null, reforco }, ajustes);
   // O som do filme não abaixa na fala nem passa pelo teto dos efeitos.
   if (somDoFilme) finais.push(somDoFilme);
   await gravarSaida(grafo, finais, pedido, saidaWavAbs);

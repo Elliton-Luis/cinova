@@ -1,0 +1,10 @@
+titulo: Agenda do Dia
+perfil: lancamento
+formato: 9:16
+musica: arquivo="assets/musicas/roda_de_kart_komiku_4df6451cab2c.mp3" volume=0.85
+
+== gancho lanca_gancho | corte 3.667s | texto="Agenda cheia. / Cabeça leve." destaque="Cabeça leve."
+== tela lanca_tela | corte 5.533s | produto="Agenda do Dia" titulo="Tudo num lugar só." itens="09:00 Ana|Corte;10:30 Bruno|Barba;14:00 Carla|Escova"
+== acao lanca_acao | corte 6.0s | titulo="Marque em segundos." campo="Nome do cliente" digitado="Diego" botao="Confirmar"
+== resultado lanca_resultado | corte 5.067s | titulo="O cliente recebe o aviso." produto="Agenda do Dia" itens="09:00 Ana|Corte;10:30 Bruno|Barba;14:00 Carla|Escova" novo="16:00 Diego|Corte" aviso_na_tela="Horário confirmado"
+== final lanca_final | corte 4.633s | marca="Agenda do Dia" chamada="Comece hoje" apoio="O seu dia, em ordem." aviso="Produto fictício. Vídeo de demonstração."

@@ -13,7 +13,7 @@ const OPACIDADE_DA_CAIXA = 0x30;
 
 // Cenas com `citacao=true`: o que já está no texto grande não se repete na legenda gravada.
 function listarTextosCitados(tl: TimelineProjeto): Map<string, string> {
-  const citadas = tl.cenas.filter((c) => String(c.params.citacao) === 'true');
+  const citadas = tl.cenas.filter((c) => String(c.params.citacao) === 'true' || METADADOS_CENAS[c.tipo]?.texto_grande_dispensa_legenda);
   return new Map(
     citadas.map((c) => [c.id, (METADADOS_CENAS[c.tipo]?.parametros_do_texto_grande ?? []).map((k) => String(c.params[k] ?? '')).join(' ')]),
   );

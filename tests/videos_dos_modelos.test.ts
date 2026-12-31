@@ -8,10 +8,15 @@ import { test } from 'node:test';
 const REPOSITORIO = path.resolve(import.meta.dirname, '..');
 const LIMITE_BYTES = 1.5 * 1024 * 1024;
 const PERFIS: [string, number, number][] = [
+  ['anuncio_venda', 540, 960],
   ['arquivo_historico', 960, 540],
   ['colagem_editorial', 540, 960],
   ['documentario_escuro', 960, 540],
   ['ensaio_escuro', 960, 540],
+  ['ensaio_vivo', 960, 540],
+  ['explicativo', 540, 960],
+  ['lancamento', 540, 960],
+  ['obra_em_etapas', 540, 960],
   ['minimalista_dados', 540, 960],
 ];
 

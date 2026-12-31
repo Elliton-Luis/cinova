@@ -35,17 +35,17 @@ function montarTabela(linhas: LinhaDoPlano[]): string {
   return tabela.map((linha) => linha.map((v, c) => v.padEnd(larguras[c])).join(' | ').trimEnd()).join('\n');
 }
 
-function montarBase(alvo: string, perfilPedido: string | undefined): BaseDoPlano {
+async function montarBase(alvo: string, perfilPedido: string | undefined): Promise<BaseDoPlano> {
   if (!existsSync(alvo)) return montarBaseDoProjeto(alvo);
   const roteiro = interpretarRoteiro(readFileSync(alvo, 'utf-8'), perfilPedido ? { perfilPadrao: perfilPedido } : {});
   const perfil = carregarPerfil(perfilPedido ?? roteiro.perfil);
   return montarBaseDoRoteiro(roteiro, perfil, inferirModoVoz(roteiro), path.dirname(path.resolve(alvo)));
 }
 
-export function rodarComandoPlano(alvo: string | undefined, flags: Record<string, string | boolean>): void {
+export async function rodarComandoPlano(alvo: string | undefined, flags: Record<string, string | boolean>): Promise<void> {
   if (!alvo) throw new Error('Uso: npm run -s cli -- plano <roteiro.txt | id_projeto>');
   const perfilPedido = typeof flags.perfil === 'string' ? flags.perfil : undefined;
-  const { roteiro, perfil, idioma, modoVoz, pasta, timeline, tempoEstimado } = montarBase(alvo, perfilPedido);
+  const { roteiro, perfil, idioma, modoVoz, pasta, timeline, tempoEstimado } = await montarBase(alvo, perfilPedido);
   const linhas = montarLinhasDoPlano(roteiro, timeline);
   const { erros, avisos } = validarRoteiroContraPerfil(roteiro, perfil, modoVoz, undefined, pasta);
   const fala = conferirFala(roteiro, lerTranscricaoDoProjeto(pasta), idioma);

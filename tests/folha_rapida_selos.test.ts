@@ -13,7 +13,7 @@ const FALA = 'um dois tres quatro cinco seis sete oito nove dez';
 const selo = (quando: string, ate: string, lugar: string): string =>
   `@ selo imagem="assets/selos/print.png" quando="${quando}" ate="${ate}" lugar=${lugar}`;
 const cena = (id: string, selos: string[]): string[] =>
-  [`== ${id} ensaio_frase | texto="Oito nove"`, ...selos, FALA];
+  [`== ${id} ensaio_frase | | texto="Oito nove"`, ...selos, FALA];
 
 let projeto: Projeto;
 let timeline: TimelineProjeto;

@@ -36,7 +36,7 @@ Com o áudio já em `input/`, use `--avancar` para gerar a prévia na mesma exec
 
 ### Acervo
 
-Escolha imagem e música pelo texto do acervo. Não abra as imagens.
+Escolha imagem e música pelo texto do acervo. Não abra as imagens para escolher. Se o perfil pede coordenadas (`ensaio_vivo`), abra só as obras já escolhidas.
 
 ```bash
 npm run -s cli -- acervo [imagens|musicas] [--busca="..."]   # uma linha por item, com os usos
@@ -102,6 +102,8 @@ Se dois perfis têm o mesmo id, use `<perfil>/<id>`. Um recado não altera o rot
 2. Peça a confirmação do usuário.
 3. Execute `npm run -s aprovar -- <id_projeto>`.
 
+Se o computador tem pouca memória, defina `HS_NAVEGADORES=1` e `HS_CONCORRENCIA=2` antes do `produzir`. Se o comando parar, repita: ele aproveita o trabalho pronto.
+
 Regras da aprovação:
 
 - Sem vídeo final, o `aprovar` gera o vídeo antes.
@@ -114,9 +116,9 @@ Regras da aprovação:
 Escreva `thumbs.txt` na pasta do projeto, com 3 opções em 3 estilos diferentes. Cada opção ocupa uma linha.
 
 ```
-== 1 carimbo | imagem="originais/imagens/a.jpg" foco="0.36,0.40" zoom=1.6 texto="Valia / uma casa." carimbo="Murchou"
-== 2 desmorona | imagem="assets/imagens/b.jpg" texto="Certeza"
-== 3 cruza | imagem="assets/imagens/c.jpg" texto="Ninguém viu." negativo=cor
+== 1 carimbo | | imagem="originais/imagens/a.jpg" foco="0.36,0.40" zoom=1.6 texto="Valia / uma casa." carimbo="Murchou"
+== 2 desmorona | | imagem="assets/imagens/b.jpg" texto="Certeza"
+== 3 cruza | | imagem="assets/imagens/c.jpg" texto="Ninguém viu." negativo=cor
 ```
 
 ```bash
@@ -146,6 +148,32 @@ npm run -s cli -- novo-perfil --id=<id> --base=<perfil> [--nome="..."]
 
 O comando cria `perfis/<id>/` com `perfil.json` e `REGRAS.md`, copiados da base. O perfil novo funciona na hora, com as cenas da base. Depois, mude as regras e as cores.
 
+### Vídeo de um cliente
+
+Use este caminho quando o cliente tem marca e cores próprias. Os perfis para isso são `explicativo`, `anuncio_venda`, `lancamento` e `obra_em_etapas`.
+
+1. Execute `npm run -s cli -- novo-perfil --id=<cliente> --base=<perfil>`. O comando grava a pasta `perfis/<cliente>/`, dentro do repositório. Não envie o perfil de um cliente ao Git sem ordem do usuário.
+2. Mude as 2 cores em `perfis/<cliente>/perfil.json`: `tema.destaque` (cor 1) e `tema.destaque_secundario` (cor 2).
+3. Leia `perfis/<cliente>/REGRAS.md`. Para vídeo de venda, leia também `docs/video_que_vende.md` e responda a seção 6 antes do render.
+4. Copie o molde que o `REGRAS.md` indica para `out/bastidores/<cliente>/roteiro.txt`. Escreva `perfil: <cliente>` e os textos do cliente.
+5. Execute `npm run -s roteiro -- validar <arquivo> --perfil=<cliente>`. Corrija os erros e os avisos.
+6. Execute `npm run -s cli -- criar --perfil=<cliente> --roteiro=<arquivo>`. Para vídeo sem narração, junte `--sem-voz`.
+7. Execute `npm run -s conferir -- <id_projeto> --folha`. Olhe `intermediarios/folha_rapida.jpg`: cada cena aparece com os textos principais na tela.
+8. Execute `npm run -s conferir -- <id_projeto>`. Mostre os números de qualidade.
+
+**Antes do vídeo final:** abra os quadros e responda a lista "Cara profissional em todo vídeo", de `docs/preferencias.md`. Um "não" pede correção. A lista pergunta se tudo é deste cliente, se cada cena mostra algo novo, se as cores são as dele, se a frase é de gente, se tudo se lê, se a voz parece de gente e se o final pede uma ação só.
+
+9. Execute `npm run -s produzir -- <id_projeto>`. O vídeo final sai em `output/<cliente>/<id_projeto>.mp4`.
+
+**Para mudar o roteiro de um projeto criado:**
+
+1. Edite `projetos/<cliente>/<id_projeto>/roteiro.txt`. O arquivo que você usou no `criar` não muda o projeto.
+2. Execute `npm run -s roteiro -- validar projetos/<cliente>/<id_projeto>/roteiro.txt --perfil=<cliente>`.
+3. Execute `npm run -s conferir -- <id_projeto>`. A engine refaz só as cenas que mudaram.
+4. Se a fala mudou e o áudio é externo, gere a locução de novo e execute `anexar-audio`.
+
+Não execute `criar` outra vez para corrigir um texto: o comando abre um projeto novo.
+
 ## 8. Formato de `roteiro.txt`
 
 ```txt
@@ -159,6 +187,20 @@ narrador: Texto natural falado nesta cena.
 
 == evidencia doc_foto_texto | dissolve 6.0s | busca_imagem="central bank building" fonte="ARQUIVO" titulo="Previsibilidade" texto="Síntese analítica enxuta."
 narrador: Quando o comando fica claro, o prêmio de risco recua.
+```
+
+### Pausa
+
+`pausa=2` numa cena, depois do segundo `|`, acrescenta 2 s depois da fala dela. Use de 0.5 a 4 s, em qualquer perfil.
+
+- A voz para sem cortar palavra, e a música sobe. A imagem continua em movimento.
+- As falas, as legendas, os sons e o `.srt` seguintes andam juntos.
+- Use 1 ou 2 pausas no vídeo inteiro: na virada da ideia e na conclusão. Vídeo parado fica pedante.
+- O `validar` avisa a partir da terceira pausa e a pausa acima de 2,5 s. Em vídeo de mais de 3 minutos, o limite é 1 a cada minuto e meio.
+- No `ensaio_vivo`, o `validar` também avisa a cena com mais de 9 s, sem contar a pausa.
+
+```
+== virada vivo_quadro | | imagem="originais/imagens/a.jpg" titulo="A ideia muda" pausa=2
 ```
 
 ### Legenda
@@ -213,8 +255,19 @@ A linha `musica: arquivo="..." volume=0.07` no cabeçalho põe a música de fund
 
 ### Cuidados
 
-- Nunca use `|` dentro do valor de um parâmetro, porque `|` separa as colunas da linha `==`. Em listas (`itens`, `legenda_tira`), use `;`.
+- Não use `|` fora de aspas no valor de um parâmetro, porque `|` separa as colunas da linha `==`. Em listas (`itens`, `legenda_tira`), use `;`.
+- No `lancamento`, `itens` e `novo` aceitam `|` dentro de aspas: `itens="09:00 Ana|Corte;10:30 Bruno|Barba"`.
 - Respeite `cenas_permitidas` e `max_chars_param` de `perfis/<id>/perfil.json`.
+
+### Recorte de uma figura
+
+O perfil `ensaio_vivo` usa a figura separada da obra e o fundo sem ela.
+
+```bash
+npm run -s cli -- recortar assets/imagens/<obra>.jpg --figura="x,y;x,y;x,y" --saida=<nome>
+```
+
+Os pontos são frações de 0 a 1. Use um `--figura` para cada figura. O comando grava `assets/imagens/<nome>_recorte.png` e `<nome>_fundo.jpg`. Abra o recorte e confira a borda.
 
 ## 9. Instalação opcional
 

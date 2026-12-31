@@ -11,6 +11,7 @@ import { SONS_DO_FILME, usaSomDoFilme } from '../roteiro/som_do_filme.ts';
 // O alinhamento da fala não entra: ele tem o cache dele e não se repete.
 const ARQUIVOS_DA_ENGINE = [
   'audio/timeline.ts',
+  'audio/pausas_na_timeline.ts',
   'audio/sons_da_timeline.ts',
   'roteiro/tempo_dos_elementos.ts',
   'roteiro/tempo_de_leitura.ts',

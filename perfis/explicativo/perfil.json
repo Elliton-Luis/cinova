@@ -1,0 +1,141 @@
+{
+  "id": "explicativo",
+  "nome": "Vídeo Explicativo",
+  "descricao": "Explica um serviço como um mundo desenhado: a câmera viaja de estação em estação, cada uma acende, e no fim o caminho inteiro aparece.",
+  "proporcao_padrao": "9:16",
+  "fps_padrao": 30,
+  "grao_1080p": 0,
+  "vinheta": 0,
+  "transicao_padrao": "corte",
+  "exige_fala_por_padrao": false,
+  "tema": {
+    "eh_claro": true,
+    "fundo": "#F4F1EA",
+    "fundo_secundario": "#D9D4C7",
+    "superficie": "#FFFFFF",
+    "borda": "#D9D4C7",
+    "texto": "#1D2433",
+    "texto_suave": "#454D61",
+    "destaque": "#1F5AE0",
+    "destaque_secundario": "#FF8A3D",
+    "fonte_chapeu": "\"InterEnsaio\", sans-serif",
+    "fonte_titulo": "\"ArchivoDoc\", sans-serif",
+    "fonte_numero": "\"ArchivoDoc\", sans-serif",
+    "fonte_corpo": "\"InterEnsaio\", sans-serif",
+    "peso_titulo": 900,
+    "peso_corpo": 500,
+    "caixa_alta_chapeu": false,
+    "textura": "grade_tecnica",
+    "moldura_foto": "recorte_papel"
+  },
+  "legenda": {
+    "modo": "editorial_limpa",
+    "fonte": "Inter",
+    "tamanho": 52,
+    "cor": "#1D2433",
+    "destaque": "#1F5AE0",
+    "caixa_alta": false,
+    "contorno": 0
+  },
+  "cenas_permitidas": [
+    "explica_pergunta",
+    "explica_mapa",
+    "explica_etapa",
+    "explica_dado",
+    "explica_acao"
+  ],
+  "foley_padrao": {
+    "explica_pergunta": [
+      {
+        "som": "papel_pousando",
+        "acao": "entrada",
+        "volume": 0.5
+      },
+      {
+        "som": "cliques_botao",
+        "acao": "acao",
+        "duracao_s": 0.4,
+        "volume": 0.6
+      }
+    ],
+    "explica_mapa": [
+      {
+        "som": "papel_pousando",
+        "acao": "pontos",
+        "volume": 0.4
+      },
+      {
+        "som": "whoosh",
+        "acao": "viagem",
+        "volume": 0.3
+      },
+      {
+        "som": "sino",
+        "acao": "chegada",
+        "duracao_s": 1.2,
+        "volume": 0.3
+      }
+    ],
+    "explica_etapa": [
+      {
+        "som": "whoosh",
+        "acao": "viagem",
+        "volume": 0.3
+      },
+      {
+        "som": "papel_deslizando",
+        "acao": "acende",
+        "duracao_s": 0.5,
+        "volume": 0.4
+      },
+      {
+        "som": "cliques_botao",
+        "acao": "acao",
+        "duracao_s": 0.4,
+        "volume": 0.55
+      }
+    ],
+    "explica_dado": [
+      {
+        "som": "papel_pousando",
+        "acao": "entrada",
+        "volume": 0.5
+      },
+      {
+        "som": "carimbo_borracha",
+        "acao": "numero",
+        "volume": 0.45
+      }
+    ],
+    "explica_acao": [
+      {
+        "som": "papel_deslizando",
+        "acao": "entrada",
+        "duracao_s": 0.6,
+        "volume": 0.4
+      },
+      {
+        "som": "cliques_botao",
+        "acao": "toque",
+        "duracao_s": 0.4,
+        "volume": 0.7
+      },
+      {
+        "som": "sino_fechamento",
+        "acao": "toque",
+        "volume": 0.3
+      }
+    ]
+  },
+  "qualidade": {
+    "lufs_alvo_com_voz": -16,
+    "tolerancia_lufs": 1.8,
+    "lufs_min_sem_voz": -20,
+    "true_peak_max_dbtp": -1,
+    "margem_min_fala_fundo_db": 6,
+    "brilho_min_yavg": 120,
+    "brilho_max_yavg": 245,
+    "min_cenas": 3,
+    "max_cenas": 12
+  }
+}

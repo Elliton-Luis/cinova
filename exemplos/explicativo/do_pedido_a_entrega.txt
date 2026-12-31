@@ -1,0 +1,13 @@
+titulo: Do pedido à entrega
+perfil: explicativo
+formato: 16:9
+musica: arquivo="assets/musicas/espaco_reconforta_komiku_a8e4c0e110b6.mp3" volume=1.1
+
+== pergunta explica_pergunta | corte 3.8s | texto="Seu cliente pediu. / E agora?" destaque="E agora?" desenho=celular
+== mapa explica_mapa | corte 5.0s | estado=apagado desenhos="celular;documento;caixa;caminhao" titulo="Do pedido à entrega"
+== etapa_1 explica_etapa | corte 5.2s | desenhos="celular;documento;caixa;caminhao" numero=1 titulo="O pedido chega" texto="O cliente compra pelo celular."
+== etapa_2 explica_etapa | corte 5.2s | desenhos="celular;documento;caixa;caminhao" numero=2 titulo="A equipe confere" texto="Nada segue com dado errado."
+== etapa_3 explica_etapa | corte 5.2s | desenhos="celular;documento;caixa;caminhao" numero=3 titulo="O produto é separado" texto="Cada caixa sai com o nome do cliente."
+== etapa_4 explica_etapa | corte 5.2s | desenhos="celular;documento;caixa;caminhao" numero=4 titulo="A entrega acontece" texto="O cliente recebe o aviso na hora."
+== mapa_aceso explica_mapa | corte 5.4s | estado=aceso desenhos="celular;documento;caixa;caminhao" titulo="Simples de ver. Simples de confiar."
+== acao explica_acao | corte 5.0s | marca="Empresa Exemplo" acao="Faça o seu pedido" aviso="Empresa fictícia. Vídeo de demonstração."

@@ -1,4 +1,9 @@
-import type { LugarDoSelo } from '../engine/contratos.ts';
+import type { LugarDoSelo, TipoTransicao, RegraFoleyCena } from '../engine/contratos.ts';
+import { CENAS_DO_ENSAIO_VIVO } from './ensaio_vivo/catalogo.ts';
+import { CENAS_DO_ANUNCIO } from './anuncio_venda/catalogo.ts';
+import { CENAS_DO_EXPLICATIVO } from './explicativo/catalogo.ts';
+import { CENAS_DA_OBRA } from './obra_em_etapas/catalogo.ts';
+import { CENAS_DO_LANCAMENTO } from './lancamento/catalogo.ts';
 import { temObra } from './_base/leitura_de_params.ts';
 import type { ExemploCena } from './_base/params.ts';
 import {
@@ -58,6 +63,16 @@ const noCanto = doSelo(() => 'alto_direita');
 // Com a obra ao lado do texto, o selo vai sobre a obra, no canto dela.
 const sobreAObra = doSelo((p, deitado) => (deitado && p.lado !== 'direita' ? 'alto_esquerda' : 'alto_direita'));
 
+export type FichaDeEfeito = {
+  nome: string;
+  diz: string;
+  frase: string;
+  pede: { parametro: string; forma: string }[];
+  exemplo: string; // os parâmetros, prontos para copiar
+  segundos_minimos: number;
+  som: { nome: string; volume: number };
+};
+
 export type EspecificacaoCatalogoCena = {
   tipo: string;
   arquivo_fonte: string; // relativo a perfis/
@@ -67,6 +82,15 @@ export type EspecificacaoCatalogoCena = {
   usa_tempo_da_fala?: boolean; // mudar o tempo de uma palavra refaz a cena
   usa_legendas?: boolean; // ligar ou desligar a legenda refaz a cena
   leitura?: Leitura; // o que há para ler na cena e quando: começo vazio e avisos de ritmo
+  gesto_forte?: (params: Record<string, unknown>) => boolean; // quebra, chão que cai, troca ou auréola
+  continua_o_momento?: (anterior: { tipo: string; params: Record<string, unknown> }, params: Record<string, unknown>) => boolean; // o mesmo momento forte da cena anterior
+  efeito_usado?: (params: Record<string, unknown>) => string | null; // o que não se repete de um vídeo para outro
+  efeitos_ao_alcance?: (params: Record<string, unknown>) => string[]; // o que a cena já pode usar
+  segundos_minimos?: (params: Record<string, unknown>) => number; // a cena mais curta que mostra o que pede
+  segundos_apos_a_palavra?: (params: Record<string, unknown>) => number; // o que a cena precisa depois do `quando_efeito`
+  zooms_da_camera?: (params: Record<string, unknown>) => number[]; // o zoom de cada ponto escrito
+  efeitos?: FichaDeEfeito[]; // o que `referencia efeitos` lista
+  sons_da_cena?: (params: Record<string, unknown>) => RegraFoleyCena[]; // somam-se aos do perfil
   quandos_lidos?: QuandosLidos; // os `quando_` que a cena usa; os outros ganham aviso
   aceita_foto?: boolean; // recebe foto solta de input/ quando não tem imagem
   campos_de_imagem?: string[]; // sem dizer, só `imagem`
@@ -78,6 +102,19 @@ export type EspecificacaoCatalogoCena = {
   instantes_dos_elementos?: InstantesDosElementos; // onde tocam os sons presos a um parâmetro
   quadro_completo?: QuadroCompleto; // primeiro quadro com tudo na tela (folha rápida); sem a regra, o último
   lugar_do_selo?: LugarPadraoDoSelo; // sem `lugar` no roteiro
+  parametros_do_video?: string[]; // valem para o vídeo todo: cenas que discordam geram aviso
+  padroes_do_video?: Record<string, string>; // o que vale na cena que não escreve o parâmetro
+  // Valor fora de `aceitos` não recusa o roteiro: o `validar` avisa que o vídeo usa `padrao`.
+  valores_com_padrao?: Record<string, { aceitos: readonly string[]; padrao: string }>;
+  // Parâmetro que escolhe um desenho: a cena recebe `vez`, para não repetir o quadro da anterior.
+  parametro_que_se_repete?: string;
+  parametros_obrigatorios?: string[]; // sem eles o roteiro é recusado
+  minimo_de_itens?: Record<string, number>; // itens de uma lista "a;b;c"; com menos, o roteiro é recusado
+  // quadros das ações da cena, para o foley de regra com `acao`
+  instantes_das_acoes?: (params: Record<string, unknown>, duracao: number, fps: number) => Record<string, number[]>;
+  transicao_padrao?: TipoTransicao; // no lugar da do perfil, sem transição escrita
+  exigencias?: (params: Record<string, unknown>) => string[]; // o que falta: o `validar` recusa
+  texto_grande_dispensa_legenda?: boolean; // como `citacao=true`, sem o roteiro escrever
 };
 
 const COMUNS_DO_ENSAIO = [
@@ -87,6 +124,11 @@ const COMUNS_DO_ENSAIO = [
 ];
 
 export const METADADOS_CENAS: Record<string, EspecificacaoCatalogoCena> = {
+  ...CENAS_DO_ANUNCIO,
+  ...CENAS_DO_EXPLICATIVO,
+  ...CENAS_DA_OBRA,
+  ...CENAS_DO_LANCAMENTO,
+  ...CENAS_DO_ENSAIO_VIVO,
   colagem_duelo: {
     tipo: 'colagem_duelo',
     arquivo_fonte: 'colagem_editorial/cenas/colagem_duelo.tsx',

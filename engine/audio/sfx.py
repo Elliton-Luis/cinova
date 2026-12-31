@@ -355,7 +355,54 @@ def sino() -> np.ndarray:
     return normalizar(reverb(filtro(x, alto=2500), dur=3.5, mistura=0.5), 0.7)
 
 
+def vento() -> np.ndarray:
+    """Vento baixo que sobe e passa, 4s."""
+    t = tempo(4.0)
+    rajada = 0.6 + 0.4 * np.sin(2 * np.pi * 0.45 * t)
+    grave = filtro(ruido(len(t), 310), baixo=120, alto=700)
+    agudo = filtro(ruido(len(t), 311), baixo=700, alto=2600) * np.clip(np.sin(2 * np.pi * 0.3 * t), 0, 1)
+    return normalizar(fades((grave + 0.45 * agudo) * rajada, 0.8, 1.4), 0.7)
+
+
+def brasa() -> np.ndarray:
+    """Fogo baixo com estalos, 4s."""
+    t = tempo(4.0)
+    x = filtro(ruido(len(t), 320), baixo=90, alto=900) * (0.35 + 0.1 * np.sin(2 * np.pi * 3 * t))
+    rng = np.random.default_rng(321)
+    for inicio in rng.uniform(0.05, 3.8, 70):
+        i = int(inicio * SR)
+        estalo = ruido(300, int(inicio * 1000)) * np.exp(-np.arange(300) / 45)
+        x[i : i + 300] += estalo * rng.uniform(0.2, 1.0) * 0.45
+    return normalizar(fades(x, 0.5, 1.0), 0.7)
+
+
+def lapis() -> np.ndarray:
+    """Traços rapidos de lapis em papel, 2.4s."""
+    t = tempo(2.4)
+    rng = np.random.default_rng(330)
+    envelope = np.zeros_like(t)
+    inicio = 0.05
+    while inicio < 2.2:
+        dura = rng.uniform(0.09, 0.22)
+        trecho = (t >= inicio) & (t < inicio + dura)
+        envelope[trecho] = np.sin(np.pi * (t[trecho] - inicio) / dura) * rng.uniform(0.5, 1.0)
+        inicio += dura + rng.uniform(0.02, 0.09)
+    return normalizar(fades(filtro(ruido(len(t), 331), baixo=1600, alto=7000) * envelope, 0.01, 0.2), 0.7)
+
+
+def gota() -> np.ndarray:
+    """Uma gota que cai na agua parada, 2s."""
+    t = tempo(2.0)
+    queda = np.maximum(t - 0.7, 0)
+    nota = np.sin(2 * np.pi * np.cumsum(520 + 900 * np.minimum(queda * 9, 1)) / SR) * np.exp(-queda * 16) * (t >= 0.7)
+    return normalizar(reverb(nota, dur=1.6, mistura=0.4), 0.7)
+
+
 EFEITOS = {
+    "gota": gota,
+    "vento": vento,
+    "brasa": brasa,
+    "lapis": lapis,
     "papel_deslizando": papel_deslizando,
     "papel_pousando": papel_pousando,
     "carimbo_borracha": carimbo_borracha,

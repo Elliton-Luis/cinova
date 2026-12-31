@@ -17,10 +17,10 @@ titulo: Paralelo
 perfil: documentario_escuro
 formato: 16:9
 fps: 12
-== a doc_citacao 4s | texto="Um"
+== a doc_citacao | 4s | texto="Um"
 narrador: uma frase curta.
-== b doc_citacao 1s | texto="Dois"
-== c doc_citacao 1s | texto="Tres"
+== b doc_citacao | 1s | texto="Dois"
+== c doc_citacao | 1s | texto="Tres"
 `);
 const video = path.join(PASTA_DADOS_TESTE, 'video.mp4');
 ffmpeg(['-f', 'lavfi', '-i', 'color=gray:s=320x180:r=12', '-t', '4', video]);

@@ -36,7 +36,7 @@ test('T03 comp. 12: --help nao carrega o Remotion', () => {
 
 test('T03 comp. 12: roteiro validar nao carrega o Remotion', () => {
   const roteiro = path.join(PASTA_DADOS_TESTE, 'roteiro.txt');
-  writeFileSync(roteiro, 'titulo: Leve\nperfil: documentario_escuro\n== a doc_citacao 3s | texto="Um"\nnarrador: uma frase.\n');
+  writeFileSync(roteiro, 'titulo: Leve\nperfil: documentario_escuro\n== a doc_citacao | 3s | texto="Um"\nnarrador: uma frase.\n');
 
   const r = rodar(['cabine/cli.ts', 'roteiro', 'validar', roteiro]);
 

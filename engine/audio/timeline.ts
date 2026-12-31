@@ -1,8 +1,10 @@
+import { METADADOS_CENAS } from '../../perfis/catalogo_cenas.ts';
 import type {
   CenaRoteiro,
   CenaTimeline,
   FalaTimeline,
   PalavraAlinhada,
+  PausaTimeline,
   PerfilVideo,
   RoteiroParsed,
   TimelineProjeto,
@@ -13,6 +15,7 @@ import { escolherTransicao, lerForcaDoFilme } from '../roteiro/filme_antigo.ts';
 import { colocarSelos } from '../roteiro/selos.ts';
 import { acrescentarSomDoFilme, SONS_DO_FILME, usaSomDoFilme } from '../roteiro/som_do_filme.ts';
 import type { ResultadoAudioVoz } from './adaptadores_voz.ts';
+import { escolherCorteDaVoz, limitarLegendaAntesDaPausa } from './pausas_na_timeline.ts';
 import { listarSonsDaTimeline, somDoSelo, type CenaComSom } from './sons_da_timeline.ts';
 
 export const RITMO_PADRAO = {
@@ -37,11 +40,26 @@ export function listarNomesSonsRoteiro(roteiro: RoteiroParsed, perfil: PerfilVid
   return [...nomes].sort();
 }
 
+// Numera as aparições de um mesmo desenho no vídeo. A primeira fica sem o campo.
+function marcarRepeticoes(cenas: CenaTimeline[]): CenaTimeline[] {
+  const quantas = new Map<string, number>();
+  for (const cena of cenas) {
+    const chave = METADADOS_CENAS[cena.tipo]?.parametro_que_se_repete;
+    const valor = chave ? String(cena.params[chave] ?? '').trim().toLowerCase() : '';
+    if (!valor) continue;
+    const vez = quantas.get(`${chave}=${valor}`) ?? 0;
+    if (vez) cena.vez = vez;
+    quantas.set(`${chave}=${valor}`, vez + 1);
+  }
+  return cenas;
+}
+
 export function montarTimelineProjeto(
   roteiro: RoteiroParsed,
   perfil: PerfilVideo,
   audio: ResultadoAudioVoz,
   resolverSom: (nome: string) => string,
+  potencias: number[] | null = null, // de `lerVozDasPausas`
 ): TimelineProjeto {
   const fps = roteiro.formato.fps;
   const forca = lerForcaDoFilme(roteiro, perfil);
@@ -50,8 +68,12 @@ export function montarTimelineProjeto(
 
   const cenasTl: CenaTimeline[] = [];
   const falasTl: FalaTimeline[] = [];
+  const pausas: PausaTimeline[] = [];
+  const duracoesDaFala: number[] = [];
+  const transicaoDe = (c: CenaRoteiro) =>
+    escolherTransicao({ ...c, transicao: c.transicao ?? METADADOS_CENAS[c.tipo]?.transicao_padrao }, perfil, forca);
   // Os selos vêm antes dos sons: cada selo tem o seu.
-  const montarSons = (duracoesDaFala: number[]) => {
+  const montarSons = () => {
     const selos = planejarSelosDoRoteiro(roteiro, perfil).porCena;
     cenasTl.forEach((cena, i) => colocarSelos(cena, selos[i], falasTl, roteiro.formato));
     const parcial = { formato: roteiro.formato, cenas: cenasTl, falas: falasTl } as TimelineProjeto;
@@ -70,10 +92,14 @@ export function montarTimelineProjeto(
 
   if (audio.modo === 'externo') {
     const mapa = new Map(audio.cenas.map((c) => [c.id, c]));
-    let cursorFrame = 0;
+    let cursorFrame = 0; // no tempo do áudio original
+    let atraso = 0; // soma das pausas já postas
 
-    for (const c of roteiro.cenas) {
+    for (const [i, c] of roteiro.cenas.entries()) {
       const aln = mapa.get(c.id);
+      const corte = c.pausa ? escolherCorteDaVoz(audio, roteiro.cenas, i, potencias) : null;
+      if (c.pausa && !corte) console.warn(`[AVISO] Cena "${c.id}": sem 40 ms de silêncio entre as falas. A pausa desta cena não entra.`);
+      const pausa = corte ? paraFrames(c.pausa!) : 0;
       const iniFrame = aln ? paraFrames(aln.inicio_s) : cursorFrame;
       const fimFrame = aln
         ? Math.max(iniFrame + Math.round(fps * 0.5), paraFrames(aln.fim_s))
@@ -83,11 +109,12 @@ export function montarTimelineProjeto(
       cenasTl.push({
         id: c.id,
         tipo: c.tipo,
-        transicao: escolherTransicao(c, perfil, forca),
+        transicao: transicaoDe(c),
         params: c.params,
-        inicio: iniFrame,
-        duracao: durFrames,
+        inicio: iniFrame + atraso,
+        duracao: durFrames + pausa,
       });
+      duracoesDaFala.push(durFrames);
 
       const textoCena = c.falas.map((f) => f.texto).join(' ').trim();
       if (textoCena && aln) {
@@ -101,16 +128,21 @@ export function montarTimelineProjeto(
           arquivo: audio.arquivoAbsoluto,
           quem: c.falas[0]?.quem ?? 'narrador',
           texto: textoCena,
-          inicio: iniFala,
+          inicio: iniFala + atraso,
           duracao: Math.max(1, fimFala - iniFala),
           palavras: palavrasRel,
         });
       }
+      if (pausa) {
+        if (textoCena) limitarLegendaAntesDaPausa(falasTl.at(-1), fps);
+        // Cena muda pode passar do começo da fala seguinte: a pausa começa antes dela.
+        pausas.push({ inicio: Math.min(fimFrame, paraFrames(corte!.proxima_fala_s)) + atraso, duracao: pausa, voz_s: corte!.voz_s });
+        atraso += pausa;
+      }
       cursorFrame = fimFrame;
     }
 
-    const duracaoTotal = Math.max(cursorFrame, paraFrames(audio.duracao_s));
-    const duracoesDaFala = cenasTl.map((c) => c.duracao);
+    const duracaoTotal = Math.max(cursorFrame, paraFrames(audio.duracao_s)) + atraso;
     if (cenasTl.length > 0 && cenasTl[cenasTl.length - 1].inicio + cenasTl[cenasTl.length - 1].duracao < duracaoTotal) {
       const ult = cenasTl[cenasTl.length - 1];
       ult.duracao = duracaoTotal - ult.inicio;
@@ -131,10 +163,11 @@ export function montarTimelineProjeto(
       ...filme,
       audio_unico: audio.arquivoAbsoluto,
       metodo_alinhamento: audio.metodo,
+      ...(pausas.length ? { pausas } : {}),
       ...(roteiro.musica ? { musica: roteiro.musica } : {}),
-      cenas: cenasTl,
+      cenas: marcarRepeticoes(cenasTl),
       falas: falasTl,
-      sons: montarSons(duracoesDaFala),
+      sons: montarSons(),
     }, roteiro, resolverSom);
   }
 
@@ -171,13 +204,20 @@ export function montarTimelineProjeto(
     const minimoFrames = paraFrames(
       c.duracao_min ?? (c.falas.length > 0 && audio.modo === 'tts' ? 0 : RITMO_PADRAO.cenaSemFalaPadraoS),
     );
-    const duracaoCena = Math.max(cursor - inicioCena, minimoFrames, 1);
+    const pausa = paraFrames(c.pausa ?? 0);
+    const semPausa = Math.max(cursor - inicioCena, minimoFrames, 1);
+    const duracaoCena = semPausa + pausa;
+    if (pausa) {
+      if (audio.modo === 'tts' && c.falas.length > 0) limitarLegendaAntesDaPausa(falasTl.at(-1), fps);
+      pausas.push({ inicio: inicioCena + semPausa, duracao: pausa });
+    }
+    duracoesDaFala.push(semPausa);
     cursor = inicioCena + duracaoCena;
 
     cenasTl.push({
       id: c.id,
       tipo: c.tipo,
-      transicao: escolherTransicao(c, perfil, forca),
+      transicao: transicaoDe(c),
       params: c.params,
       inicio: inicioCena,
       duracao: duracaoCena,
@@ -198,8 +238,9 @@ export function montarTimelineProjeto(
     vinheta: perfil.vinheta,
     ...filme,
     ...(roteiro.musica ? { musica: roteiro.musica } : {}),
-    cenas: cenasTl,
+    ...(pausas.length ? { pausas } : {}),
+    cenas: marcarRepeticoes(cenasTl),
     falas: falasTl,
-    sons: montarSons(cenasTl.map((c) => c.duracao)),
+    sons: montarSons(),
   }, roteiro, resolverSom);
 }

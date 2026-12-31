@@ -1,0 +1,12 @@
+titulo: Casa em etapas
+perfil: obra_em_etapas
+formato: 16:9
+musica: arquivo="assets/musicas/espaco_reconforta_komiku_a8e4c0e110b6.mp3" volume=1.15
+
+== antes obra_antes | corte 4.2s | titulo="Hoje, só o terreno." obra=casa rotulos="Terra solta;Solo firme"
+== etapa_1 obra_etapa | corte 6.2s | numero=1 obra=casa titulo="Preparar o terreno" texto="Limpar, medir e cavar." rotulos="Escavação"
+== etapa_2 obra_etapa | corte 6.4s | numero=2 obra=casa titulo="Fazer a fundação" texto="O que ninguém vê segura tudo." rotulos="Sapata;Viga baldrame"
+== etapa_3 obra_etapa | corte 6.4s | numero=3 obra=casa titulo="Levantar a estrutura" texto="Parede, laje e telhado." rotulos="Laje;Alvenaria"
+== etapa_4 obra_etapa | corte 5.8s | numero=4 obra=casa titulo="Dar o acabamento" texto="Pintura, janelas e jardim."
+== comparacao obra_comparacao | corte 4.8s | titulo="Do chão à chave." antes="Antes" depois="Depois" obra=casa
+== final obra_final | corte 5.0s | marca="Construtora Exemplo" chamada="Veja a sua obra antes de começar" aviso="Empresa fictícia. Desenho ilustrativo, sem valor técnico." obra=casa

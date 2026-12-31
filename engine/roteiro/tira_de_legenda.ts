@@ -6,7 +6,7 @@ export const QUADROS_DA_TIRA_APOS_A_FALA = 10;
 const LETRAS_POR_LINHA = { deitado: 34, em_pe: 22 };
 
 export const fimDaTira = (falas: FalaTimeline[], i: number): number =>
-  Math.min(falas[i].inicio + falas[i].duracao + QUADROS_DA_TIRA_APOS_A_FALA, falas[i + 1]?.inicio ?? Infinity);
+  Math.min(falas[i].inicio + falas[i].duracao + QUADROS_DA_TIRA_APOS_A_FALA, falas[i + 1]?.inicio ?? Infinity, falas[i].legenda_ate ?? Infinity);
 
 export function quebrarTira(fala: FalaTimeline, emPe: boolean) {
   const visiveis = palavrasVisiveis(fala);

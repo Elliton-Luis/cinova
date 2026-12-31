@@ -38,7 +38,7 @@ test('T30 comp. 5: o Node mostra o progresso enquanto o alinhamento ainda roda',
   delete env.PYTHONUNBUFFERED;
   const programa = `const { prepararAudioVoz } = await import(${modulo('engine/audio/adaptadores_voz.ts')});
     const { interpretarRoteiro } = await import(${modulo('engine/roteiro/parser.ts')});
-    const roteiro = interpretarRoteiro('titulo: Prova\\n== ab doc_abertura | titulo="Inicio"\\nnarrador: uma fala longa\\n');
+    const roteiro = interpretarRoteiro('titulo: Prova\\n== ab doc_abertura | | titulo="Inicio"\\nnarrador: uma fala longa\\n');
     const r = await prepararAudioVoz(roteiro, 'externo', ${JSON.stringify(pasta)}, ${JSON.stringify(pasta)}, ${JSON.stringify(audio)});
     console.log('metodo=' + r.metodo);`;
 

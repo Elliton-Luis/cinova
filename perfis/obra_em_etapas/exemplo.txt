@@ -1,0 +1,8 @@
+titulo: Exemplo da obra em etapas
+perfil: obra_em_etapas
+formato: 9:16
+musica: arquivo="assets/musicas/espaco_reconforta_komiku_a8e4c0e110b6.mp3" volume=2.3
+
+== etapa_2 obra_etapa | corte 3.6s | numero=2 obra=casa titulo="Fazer a fundação" texto="O que ninguém vê segura tudo." rotulos="Sapata;Viga baldrame"
+== etapa_3 obra_etapa | corte 4.0s | numero=3 obra=casa titulo="Levantar a estrutura" texto="Parede, laje e telhado."
+== final obra_final | corte 3.4s | marca="Construtora Exemplo" chamada="Veja a sua obra antes de começar" aviso="Empresa fictícia. Desenho ilustrativo, sem valor técnico." obra=casa

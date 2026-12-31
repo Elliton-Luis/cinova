@@ -17,7 +17,7 @@ titulo: Medidas
 perfil: documentario_escuro
 formato: 16:9
 fps: 12
-== a doc_citacao 1s | texto="Um"
+== a doc_citacao | 1s | texto="Um"
 narrador: uma frase curta.
 `);
 

@@ -4950,6 +4950,60 @@
         ],
         "foco": "0.51,0.25"
       }
+    },
+    {
+      "id": "musicas_0ed59847e1d9",
+      "hash_sha1": "0ed59847e1d9",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/disco_challenge_komiku_0ed59847e1d9.mp3",
+      "origem": "https://archive.org/details/Komiku-HeliceAwesomeDanceAdventure",
+      "licenca": "CC0",
+      "tags": [
+        "animada",
+        "dança",
+        "eletrônica",
+        "anúncio",
+        "komiku",
+        "disco challenge"
+      ],
+      "adicionado_em": "2026-12-29T22:23:30.781Z",
+      "ficha": {
+        "lufs": -15,
+        "duracao_s": 68.6,
+        "titulo": "Disco Challenge",
+        "autor": "Komiku",
+        "clima": [
+          "animado",
+          "alegre"
+        ]
+      }
+    },
+    {
+      "id": "musicas_4df6451cab2c",
+      "hash_sha1": "4df6451cab2c",
+      "tipo": "musica",
+      "caminho_relativo": "assets/musicas/roda_de_kart_komiku_4df6451cab2c.mp3",
+      "origem": "https://archive.org/details/komiku-incredible-kart-game",
+      "licenca": "CC0",
+      "tags": [
+        "animada",
+        "precisa",
+        "eletrônica",
+        "lançamento",
+        "komiku",
+        "incredible kart game"
+      ],
+      "adicionado_em": "2026-12-29T23:25:00.000Z",
+      "ficha": {
+        "lufs": -18.1,
+        "duracao_s": 59.1,
+        "titulo": "Do I buy a kart wheel or a steering wheel ?",
+        "autor": "Komiku",
+        "clima": [
+          "animado",
+          "leve"
+        ]
+      }
     }
   ]
 }

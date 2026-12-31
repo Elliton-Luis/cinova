@@ -1,0 +1,308 @@
+{
+  "id": "ensaio_vivo",
+  "nome": "Ensaio Vivo",
+  "descricao": "Ensaio falado em que a pintura faz o que a fala diz: a obra ocupa a tela toda, quebra, cai, acende ou troca de mundo, e o texto ensina por cima.",
+  "proporcao_padrao": "16:9",
+  "fps_padrao": 24,
+  "grao_1080p": 0,
+  "vinheta": 0,
+  "filme_antigo": 0.35,
+  "transicao_padrao": "dissolve",
+  "exige_fala_por_padrao": true,
+  "exige_musica_por_padrao": true,
+  "tema": {
+    "eh_claro": false,
+    "fundo": "#0C0B0A",
+    "fundo_secundario": "#161412",
+    "superficie": "rgba(224, 173, 60, 0.06)",
+    "borda": "#D4A857",
+    "texto": "#F3EDE2",
+    "texto_suave": "#B8AEA0",
+    "destaque": "#D4A857",
+    "destaque_secundario": "#D4695A",
+    "fonte_chapeu": "\"InterEnsaio\", sans-serif",
+    "fonte_titulo": "\"GelasioEnsaio\", Georgia, serif",
+    "fonte_numero": "\"BebasEnsaio\", sans-serif",
+    "fonte_corpo": "\"InterEnsaio\", sans-serif",
+    "peso_titulo": 400,
+    "peso_corpo": 450,
+    "caixa_alta_chapeu": true,
+    "textura": "cinema_escuro",
+    "moldura_foto": "cinema_vinheta"
+  },
+  "legenda": {
+    "modo": "editorial_limpa",
+    "estilo": "frases",
+    "fonte": "Inter",
+    "tamanho": 42,
+    "cor": "#F3EDE2",
+    "destaque": "#D4A857",
+    "caixa_alta": false,
+    "contorno": 3
+  },
+  "sobreposicao": {
+    "linha_de_progresso": {
+      "cor": "#D4A857"
+    },
+    "nome_do_canal": {
+      "cor": "#F3EDE2",
+      "cor_do_marcador": "#D4A857"
+    }
+  },
+  "cenas_permitidas": [
+    "vivo_quadro",
+    "vivo_definicao",
+    "vivo_troca",
+    "ensaio_comparacao",
+    "ensaio_linha_tempo",
+    "ensaio_mapa",
+    "ensaio_frase",
+    "ensaio_encerramento"
+  ],
+  "selos": {
+    "logo_automatico": true
+  },
+  "ritmo": {
+    "min_s": 3,
+    "max_s": 9,
+    "avisa_no_validar": true
+  },
+  "avisos_da_tela": {
+    "leitura": {
+      "textos": ["termo", "titulo", "titulo_final", "risco"],
+      "min_s": 2,
+      "min_s_por_cena": { "vivo_definicao": 3 }
+    },
+    "cartoes": {
+      "sempre": ["ensaio_comparacao", "ensaio_linha_tempo", "ensaio_mapa"],
+      "sem_imagem": ["ensaio_frase"]
+    },
+    "max_sem_gesto_s": 150,
+    "gestos_fortes": "quebra, chão que cai, troca ou auréola",
+    "momentos": { "maximo": 3, "ate_s": 120, "mais_um_a_cada_s": 90 }
+  },
+  "avisa_comeco": true,
+  "thumb": {
+    "estilos": [
+      "risco",
+      "carimbo",
+      "desmorona",
+      "cruza",
+      "objeto"
+    ],
+    "cor_forte": "#F5BD3A",
+    "cor_do_carimbo": "#D9322A",
+    "fonte_forte": "\"BebasEnsaio\", sans-serif",
+    "fonte_papel": "\"DMSerifDoc\", serif"
+  },
+  "foley_padrao": {
+    "vivo_quadro": [
+      {
+        "som": "riser_suave",
+        "com": "area",
+        "volume": 0.3,
+        "prioridade": 2
+      },
+      {
+        "som": "impacto",
+        "com": "efeito",
+        "valor": "quebra",
+        "volume": 0.45,
+        "prioridade": 5
+      },
+      {
+        "som": "livro_pousando_2",
+        "com": "fundo_limpo",
+        "volume": 0.4,
+        "prioridade": 3
+      },
+      {
+        "som": "impacto",
+        "com": "efeito",
+        "valor": "chao_cai",
+        "volume": 0.5,
+        "prioridade": 5
+      },
+      {
+        "som": "whoosh_grave",
+        "com": "efeito",
+        "valor": "chao_cai",
+        "volume": 0.4,
+        "prioridade": 4
+      }
+    ],
+    "vivo_definicao": [
+      {
+        "som": "whoosh_grave",
+        "com": "termo",
+        "volume": 0.2,
+        "prioridade": 1
+      }
+    ],
+    "vivo_troca": [
+      {
+        "som": "riser_suave",
+        "com": "recorte",
+        "volume": 0.25,
+        "prioridade": 2
+      },
+      {
+        "som": "sino",
+        "com": "aureola",
+        "volume": 0.4,
+        "prioridade": 4
+      }
+    ],
+    "ensaio_comparacao": [
+      {
+        "som": "carimbo_borracha",
+        "com": "carimbo",
+        "volume": 0.79,
+        "prioridade": 4
+      },
+      {
+        "som": "whoosh_grave",
+        "com": "entrada",
+        "valor": "circulo",
+        "volume": 0.47,
+        "prioridade": 1
+      },
+      {
+        "som": "papel_deslizando",
+        "com": "entrada",
+        "valor": "direita",
+        "volume": 0.46,
+        "prioridade": 0
+      }
+    ],
+    "ensaio_linha_tempo": [
+      {
+        "som": "whoosh_grave",
+        "com": "entrada",
+        "valor": "circulo",
+        "volume": 0.47,
+        "prioridade": 1
+      },
+      {
+        "som": "papel_deslizando",
+        "com": "entrada",
+        "valor": "direita",
+        "volume": 0.46,
+        "prioridade": 0
+      }
+    ],
+    "ensaio_mapa": [
+      {
+        "som": "whoosh_grave",
+        "com": "entrada",
+        "valor": "circulo",
+        "volume": 0.47,
+        "prioridade": 1
+      },
+      {
+        "som": "papel_deslizando",
+        "com": "entrada",
+        "valor": "direita",
+        "volume": 0.46,
+        "prioridade": 0
+      }
+    ],
+    "ensaio_frase": [
+      {
+        "som": "impacto",
+        "com": "resposta",
+        "volume": 0.37,
+        "duracao_s": 2.5,
+        "prioridade": 5
+      },
+      {
+        "som": "caneta_papel",
+        "com": "risco",
+        "volume": 0.4,
+        "prioridade": 3
+      },
+      {
+        "som": "caneta_papel",
+        "com": "termo",
+        "volume": 0.36,
+        "prioridade": 0
+      },
+      {
+        "som": "whoosh_grave",
+        "com": "entrada",
+        "valor": "circulo",
+        "volume": 0.47,
+        "prioridade": 1
+      },
+      {
+        "som": "papel_deslizando",
+        "com": "entrada",
+        "valor": "direita",
+        "volume": 0.46,
+        "prioridade": 0
+      }
+    ],
+    "ensaio_encerramento": [
+      {
+        "som": "sino",
+        "em_s": 0.0,
+        "volume": 0.25,
+        "duracao_s": 3.0,
+        "prioridade": 2
+      },
+      {
+        "som": "whoosh_grave",
+        "com": "entrada",
+        "valor": "circulo",
+        "volume": 0.47,
+        "prioridade": 1
+      },
+      {
+        "som": "papel_deslizando",
+        "com": "entrada",
+        "valor": "direita",
+        "volume": 0.46,
+        "prioridade": 0
+      }
+    ]
+  },
+  "mixagem": {
+    "musica_abaixo_da_voz_db": 18,
+    "musica_reducao_razao": 1.5,
+    "musica_reducao_limite": 0.03,
+    "efeito_pico_max_dbfs": -9,
+    "som_do_filme_abaixo_da_voz_db": 16,
+    "intervalo_min_s": 0,
+    "efeitos_max_por_minuto": 20
+  },
+  "qualidade": {
+    "lufs_alvo_com_voz": -16.0,
+    "tolerancia_lufs": 1.8,
+    "lufs_min_sem_voz": -45.0,
+    "true_peak_max_dbtp": -1.0,
+    "margem_min_fala_fundo_db": 6.0,
+    "brilho_min_yavg": 18,
+    "brilho_max_yavg": 180,
+    "min_cenas": 3,
+    "max_cenas": 200,
+    "max_chars_param": {
+      "texto": 140,
+      "titulo": 60,
+      "faixa": 60,
+      "subtitulo": 90,
+      "chapeu": 40,
+      "carimbo": 22,
+      "esq_titulo": 18,
+      "dir_titulo": 18,
+      "esq_texto": 60,
+      "dir_texto": 60,
+      "centro": 30,
+      "final_titulo": 30,
+      "final_texto": 40,
+      "resposta": 20,
+      "termo": 24,
+      "significado": 90,
+      "origem": 30
+    }
+  }
+}

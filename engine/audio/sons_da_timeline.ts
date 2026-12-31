@@ -67,6 +67,17 @@ function listarSonsDoRoteiro(cena: CenaComSom, palavras: PalavraDaCena[], { fps,
   });
 }
 
+// Regra com `acao`: um som por quadro que a ficha da cena informa.
+function listarAtrasos(r: RegraFoleyCena, cena: CenaComSom, palavras: PalavraDaCena[], fps: number): number[] {
+  if (!r.acao) {
+    const atraso = calcularAtraso(r, cena, palavras, fps);
+    return atraso === null ? [] : [atraso];
+  }
+  const { duracao } = cena.timeline;
+  const acoes = METADADOS_CENAS[cena.roteiro.tipo]?.instantes_das_acoes?.(cena.roteiro.params, duracao, fps);
+  return (acoes?.[r.acao] ?? []).filter((quadro) => quadro < duracao).map((quadro) => Math.max(quadro, cena.atraso));
+}
+
 // null quando a regra não vale para a cena.
 function calcularAtraso(r: RegraFoleyCena, cena: CenaComSom, palavras: PalavraDaCena[], fps: number): number | null {
   if (r.com) {
@@ -88,18 +99,17 @@ function calcularAtraso(r: RegraFoleyCena, cena: CenaComSom, palavras: PalavraDa
 
 function listarSonsAutomaticos(cena: CenaComSom, palavras: PalavraDaCena[], { fps, perfil, resolverSom }: Contexto): Candidato[] {
   if (cena.roteiro.params.sons === 'nenhum') return [];
-  return (perfil.foley_padrao[cena.roteiro.tipo] ?? []).flatMap((r) => {
-    const atraso = calcularAtraso(r, cena, palavras, fps);
-    if (atraso === null) return [];
-    return [{
+  const daCena = METADADOS_CENAS[cena.roteiro.tipo]?.sons_da_cena?.(cena.roteiro.params) ?? [];
+  return [...(perfil.foley_padrao[cena.roteiro.tipo] ?? []), ...daCena].flatMap((r) =>
+    listarAtrasos(r, cena, palavras, fps).map((atraso) => ({
       arquivo: resolverSom(r.som),
       inicio: cena.timeline.inicio + atraso,
       ...(r.duracao_s ? { duracao: Math.round(r.duracao_s * fps) } : {}),
       volume: r.volume,
       automatico: true,
       prioridade: r.prioridade ?? 0,
-    }];
-  });
+    })),
+  );
 }
 
 // Maior prioridade primeiro; com prioridade igual, o que toca antes.

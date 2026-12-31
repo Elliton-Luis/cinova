@@ -1,0 +1,8 @@
+titulo: Exemplo do vídeo explicativo
+perfil: explicativo
+formato: 9:16
+musica: arquivo="assets/musicas/espaco_reconforta_komiku_a8e4c0e110b6.mp3" volume=2.3
+
+== pergunta explica_pergunta | corte 2.8s | texto="Precisa do serviço? / Por onde começa?" destaque="Por onde começa?" desenho=predio
+== etapa explica_etapa | corte 4.2s | desenhos="documento;predio;pessoa" numero=3 titulo="Você é atendido" texto="Uma pessoa confirma o seu pedido."
+== mapa explica_mapa | corte 3.8s | estado=aceso desenhos="documento;predio;pessoa" titulo="Cada etapa no seu lugar."

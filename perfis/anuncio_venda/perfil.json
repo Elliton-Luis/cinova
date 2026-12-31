@@ -1,0 +1,82 @@
+{
+  "id": "anuncio_venda",
+  "nome": "Anúncio de Venda",
+  "descricao": "Anúncio curto e sem narração que vende o produto do cliente: dor, virada, oferta e chamada, em cartaz de rua com cores chapadas e letras enormes.",
+  "proporcao_padrao": "9:16",
+  "fps_padrao": 30,
+  "grao_1080p": 0,
+  "vinheta": 0,
+  "transicao_padrao": "corte",
+  "exige_fala_por_padrao": false,
+  "tema": {
+    "eh_claro": true,
+    "fundo": "#F6EFE0",
+    "fundo_secundario": "#F0E6D0",
+    "superficie": "#FFFCF4",
+    "borda": "#16130F",
+    "texto": "#16130F",
+    "texto_suave": "#3B352C",
+    "destaque": "#E5402A",
+    "destaque_secundario": "#1F7A4D",
+    "fonte_chapeu": "\"ArchivoDoc\", sans-serif",
+    "fonte_titulo": "\"ArchivoDoc\", sans-serif",
+    "fonte_numero": "\"ArchivoDoc\", sans-serif",
+    "fonte_corpo": "\"ArchivoDoc\", sans-serif",
+    "peso_titulo": 900,
+    "peso_corpo": 700,
+    "caixa_alta_chapeu": false,
+    "textura": "serigrafia",
+    "moldura_foto": "recorte_papel"
+  },
+  "legenda": {
+    "modo": "desativada",
+    "fonte": "Archivo",
+    "tamanho": 54,
+    "cor": "#16130F",
+    "destaque": "#E5402A",
+    "caixa_alta": false,
+    "contorno": 0
+  },
+  "frases_da_demonstracao": [
+    "Seu cliente passou direto.",
+    "Mais um post igual.",
+    "Peraí. O que é isso?",
+    "Quem para, olha. Quem olha, pergunta.",
+    "Oi, vi o vídeo de vocês",
+    "É aqui que a venda começa.",
+    "Anúncios que fazem o cliente parar.",
+    "Peça o seu vídeo"
+  ],
+  "cenas_permitidas": ["venda_gancho", "venda_feed", "venda_conversa", "venda_oferta"],
+  "foley_padrao": {
+    "venda_gancho": [
+      { "som": "carimbo_borracha", "acao": "batida", "volume": 0.7 },
+      { "som": "whoosh", "em_s": 0.12, "volume": 0.35 },
+      { "som": "regua_mesa", "acao": "riscado", "volume": 0.55 }
+    ],
+    "venda_feed": [
+      { "som": "papel_deslizando", "acao": "publicacoes", "volume": 0.45, "duracao_s": 0.3 },
+      { "som": "carimbo_borracha", "acao": "parada", "volume": 0.8 }
+    ],
+    "venda_conversa": [
+      { "som": "cliques_botao", "acao": "mensagens", "volume": 0.6, "duracao_s": 0.4 },
+      { "som": "papel_pousando", "acao": "mensagens", "volume": 0.4 }
+    ],
+    "venda_oferta": [
+      { "som": "carimbo_borracha", "em_s": 0.05, "volume": 0.6 },
+      { "som": "cliques_botao", "acao": "toque", "volume": 0.7, "duracao_s": 0.4 },
+      { "som": "sino_fechamento", "acao": "toque", "volume": 0.45 }
+    ]
+  },
+  "qualidade": {
+    "lufs_alvo_com_voz": -16.0,
+    "tolerancia_lufs": 1.8,
+    "lufs_min_sem_voz": -20.0,
+    "true_peak_max_dbtp": -1.0,
+    "margem_min_fala_fundo_db": 6.0,
+    "brilho_min_yavg": 20,
+    "brilho_max_yavg": 235,
+    "min_cenas": 3,
+    "max_cenas": 8
+  }
+}

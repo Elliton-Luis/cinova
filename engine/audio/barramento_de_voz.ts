@@ -83,6 +83,23 @@ async function normalizarClipes(timeline: TimelineProjeto, pastaInterm: string, 
   return clipes;
 }
 
+// O áudio único é cortado em cada pausa, e cada trecho anda o que as pausas anteriores somam.
+// Uma entrada por trecho: com `asplit` e `atrim`, o FFmpeg trava.
+function posicionarVozComPausas(grafo: GrafoDeAudio, arquivo: string, timeline: TimelineProjeto): string[] {
+  const pausas = timeline.pausas!;
+  const cortes = pausas.map((p) => Math.round(p.voz_s! * SR_FINAL));
+  let atraso = 0;
+  return [...cortes, null].map((corte, i) => {
+    const de = i ? cortes[i - 1] : 0;
+    const ate = corte === null ? '' : `:end_sample=${corte}`;
+    const amostras = de + atraso;
+    atraso += Math.round(((pausas[i]?.duracao ?? 0) * SR_FINAL) / timeline.formato.fps);
+    const entrada = grafo.adicionar(['-i', arquivo]);
+    grafo.filtros.push(`[${entrada}:a]${PREPARO_DO_AUDIO},atrim=start_sample=${de}${ate},asetpts=PTS-STARTPTS,adelay=${amostras}S|${amostras}S[t${i}]`);
+    return `[t${i}]`;
+  });
+}
+
 // A voz já no tamanho do vídeo, ou null sem voz.
 export async function adicionarVoz(
   grafo: GrafoDeAudio,
@@ -94,9 +111,12 @@ export async function adicionarVoz(
   const nos: string[] = [];
   if (timeline.audio_unico) {
     const norm = await normalizarVoz(timeline.audio_unico, pastaIntermediarios, lufsVoz);
-    const i = grafo.adicionar(['-i', norm]);
-    grafo.filtros.push(`[${i}:a]${PREPARO_DO_AUDIO},apad,atrim=0:${T}[voz_unica]`);
-    nos.push('[voz_unica]');
+    if (timeline.pausas?.length) nos.push(...posicionarVozComPausas(grafo, norm, timeline));
+    else {
+      const i = grafo.adicionar(['-i', norm]);
+      grafo.filtros.push(`[${i}:a]${PREPARO_DO_AUDIO},apad,atrim=0:${T}[voz_unica]`);
+      nos.push('[voz_unica]');
+    }
   } else {
     const clipes = await normalizarClipes(timeline, pastaIntermediarios, lufsVoz);
     nos.push(...posicionarClipes(grafo, await reduzirALotes(clipes, pastaIntermediarios)));

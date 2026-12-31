@@ -16,14 +16,18 @@ import { caminhoRelativoFonteCena, METADADOS_CENAS } from '../perfis/catalogo_ce
 const TIPOS = [
   'ensaio_frase', 'ensaio_comparacao', 'ensaio_imagem_texto', 'ensaio_imagem', 'ensaio_mapa', 'ensaio_linha_tempo',
   'ensaio_dueto', 'ensaio_encerramento', 'ensaio_definicao',
+  // T48: as cenas vivas também desenham pelo tempo das palavras.
+  'vivo_quadro', 'vivo_definicao', 'vivo_troca',
 ];
+
+const perfilDe = (tipo: string): string => (tipo.startsWith('vivo_') ? 'ensaio_vivo' : 'ensaio_escuro');
 
 const fala = (inicio: number): FalaTimeline => ({
   id: 'f', arquivo: 'voz.wav', quem: 'narrador', texto: 'Um muro', inicio, duracao: 20, palavras: [[0, 9], [10, 20]],
 });
 
 // Uma cena de 96 a 192 quadros, com a fala dentro dela.
-function linhaDoTempo(tipo: string, perfil = 'ensaio_escuro', cabecalho = ''): TimelineProjeto {
+function linhaDoTempo(tipo: string, perfil = perfilDe(tipo), cabecalho = ''): TimelineProjeto {
   const roteiro = interpretarRoteiro(`titulo: Hash\nperfil: ${perfil}\n${cabecalho}\n== c1 ${tipo} | 4s | texto="Um muro"\n`);
   const tl = montarTimelineProjeto(roteiro, carregarPerfil(perfil), { modo: 'sem_voz' }, (s) => s);
   return { ...tl, legendas: true, cenas: [{ ...tl.cenas[0], inicio: 96, duracao: 96 }], falas: [fala(120)] };

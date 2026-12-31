@@ -1,0 +1,77 @@
+{
+  "id": "lancamento",
+  "nome": "Lançamento de Produto",
+  "descricao": "Lançamento ou demonstração de aplicativo, site ou sistema: a tela do produto é montada em código, o cursor faz a ação e os cortes caem na batida.",
+  "proporcao_padrao": "9:16",
+  "fps_padrao": 30,
+  "grao_1080p": 0,
+  "vinheta": 0,
+  "transicao_padrao": "corte",
+  "exige_fala_por_padrao": false,
+  "tema": {
+    "eh_claro": false,
+    "fundo": "#0F1115",
+    "fundo_secundario": "#F3F4F6",
+    "superficie": "#FFFFFF",
+    "borda": "#2B303A",
+    "texto": "#F5F5F2",
+    "texto_suave": "#A9AFBA",
+    "destaque": "#C8F04B",
+    "destaque_secundario": "#FF6B4A",
+    "fonte_chapeu": "\"InterEnsaio\", sans-serif",
+    "fonte_titulo": "\"ArchivoDoc\", sans-serif",
+    "fonte_numero": "\"ArchivoDoc\", sans-serif",
+    "fonte_corpo": "\"InterEnsaio\", sans-serif",
+    "peso_titulo": 900,
+    "peso_corpo": 500,
+    "caixa_alta_chapeu": false,
+    "textura": "grade_tecnica",
+    "moldura_foto": "cinema_vinheta"
+  },
+  "legenda": {
+    "modo": "editorial_limpa",
+    "fonte": "Inter",
+    "tamanho": 52,
+    "cor": "#F5F5F2",
+    "destaque": "#C8F04B",
+    "caixa_alta": false,
+    "contorno": 0
+  },
+  "cenas_permitidas": ["lanca_gancho", "lanca_tela", "lanca_acao", "lanca_resultado", "lanca_final"],
+  "foley_padrao": {
+    "lanca_gancho": [
+      { "som": "whoosh", "acao": "entrada", "volume": 0.35 },
+      { "som": "impacto", "acao": "virada", "duracao_s": 0.7, "volume": 0.4 },
+      { "som": "whoosh_grave", "acao": "saida", "duracao_s": 0.7, "volume": 0.35 }
+    ],
+    "lanca_tela": [
+      { "som": "papel_pousando", "acao": "cartoes", "duracao_s": 0.3, "volume": 0.45 },
+      { "som": "cliques_botao", "acao": "toque", "duracao_s": 0.3, "volume": 0.65 }
+    ],
+    "lanca_acao": [
+      { "som": "cliques_botao", "acao": "toque", "duracao_s": 0.3, "volume": 0.6 },
+      { "som": "teclado", "acao": "digita", "duracao_s": 0.22, "volume": 0.5 },
+      { "som": "sino", "acao": "pronto", "duracao_s": 0.9, "volume": 0.25 }
+    ],
+    "lanca_resultado": [
+      { "som": "papel_deslizando", "acao": "novo", "duracao_s": 0.4, "volume": 0.5 },
+      { "som": "sino", "acao": "aviso", "duracao_s": 1.4, "volume": 0.4 }
+    ],
+    "lanca_final": [
+      { "som": "impacto", "acao": "entrada", "duracao_s": 0.8, "volume": 0.45 },
+      { "som": "cliques_botao", "acao": "toque", "duracao_s": 0.3, "volume": 0.65 },
+      { "som": "sino_fechamento", "acao": "toque", "volume": 0.25 }
+    ]
+  },
+  "qualidade": {
+    "lufs_alvo_com_voz": -16,
+    "tolerancia_lufs": 1.8,
+    "lufs_min_sem_voz": -20,
+    "true_peak_max_dbtp": -1,
+    "margem_min_fala_fundo_db": 6,
+    "brilho_min_yavg": 20,
+    "brilho_max_yavg": 200,
+    "min_cenas": 3,
+    "max_cenas": 12
+  }
+}

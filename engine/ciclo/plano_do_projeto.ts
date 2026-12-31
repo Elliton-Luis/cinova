@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { lerAlinhamentoEmCache, type ResultadoAudioVoz } from '../audio/adaptadores_voz.ts';
 import { montarTimelineProjeto } from '../audio/timeline.ts';
+import { lerVozDasPausas } from '../audio/pausas_na_timeline.ts';
 import { RAIZ_DADOS } from '../caminhos.ts';
 import type { ManifestoProjeto, ModoVozProjeto, PerfilVideo, RoteiroParsed, TimelineProjeto } from '../contratos.ts';
 import { aplicarVinculosDeImagens, descartarImagensInutilizaveis } from '../midia/imagens_das_cenas.ts';
@@ -42,20 +43,20 @@ function estimarAudio(roteiro: RoteiroParsed, modoVoz: ModoVozProjeto, idioma: s
   return { modo: 'tts', clipes };
 }
 
-const montarSemSons = (roteiro: RoteiroParsed, perfil: PerfilVideo, audio: ResultadoAudioVoz): TimelineProjeto =>
-  montarTimelineProjeto(roteiro, perfil, audio, (som) => som);
+const montarSemSons = (roteiro: RoteiroParsed, perfil: PerfilVideo, audio: ResultadoAudioVoz, potencias: number[] | null = null): TimelineProjeto =>
+  montarTimelineProjeto(roteiro, perfil, audio, (som) => som, potencias);
 
-function lerTempoReal(manifesto: ManifestoProjeto, texto: string, roteiro: RoteiroParsed, perfil: PerfilVideo, pasta: string): TimelineProjeto | null {
+async function lerTempoReal(manifesto: ManifestoProjeto, texto: string, roteiro: RoteiroParsed, perfil: PerfilVideo, pasta: string): Promise<TimelineProjeto | null> {
   const audio = localizarAudioOriginal(manifesto, roteiro, pasta);
   if (manifesto.modo_voz === 'externo') {
     if (!audio || !existsSync(audio)) return null;
     const alinhado = lerAlinhamentoEmCache(roteiro, audio, path.join(pasta, 'intermediarios'), manifesto.idioma);
-    return alinhado ? montarSemSons(roteiro, perfil, alinhado) : null;
+    return alinhado ? montarSemSons(roteiro, perfil, alinhado, await lerVozDasPausas(roteiro.cenas, alinhado)) : null;
   }
   return lerTimelineEmCache(manifesto, calcularHashAudio(texto, roteiro, manifesto, perfil, pasta), roteiro, pasta);
 }
 
-export function montarBaseDoProjeto(idProjeto: string): BaseDoPlano {
+export async function montarBaseDoProjeto(idProjeto: string): Promise<BaseDoPlano> {
   const manifesto = carregarManifestoPorId(idProjeto);
   const perfil = carregarPerfil(manifesto.perfil);
   const pasta = path.join(RAIZ_DADOS, manifesto.caminhos.pasta_projeto);
@@ -66,7 +67,7 @@ export function montarBaseDoProjeto(idProjeto: string): BaseDoPlano {
   // O `conferir` descarta a imagem inutilizável antes do áudio; a tabela continua a mostrar o nome dela.
   const doAudio = structuredClone(roteiro);
   descartarImagensInutilizaveis(doAudio, pasta);
-  const real = lerTempoReal({ ...manifesto, idioma }, texto, doAudio, perfil, pasta);
+  const real = await lerTempoReal({ ...manifesto, idioma }, texto, doAudio, perfil, pasta);
   const timeline = real ?? montarSemSons(roteiro, perfil, estimarAudio(roteiro, manifesto.modo_voz, idioma));
   // Sem voz, a duração escrita no roteiro é a real.
   const tempoEstimado = !real && manifesto.modo_voz !== 'sem_voz';

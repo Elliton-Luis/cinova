@@ -13,10 +13,14 @@ import { validarRoteiroContraPerfil } from '../engine/roteiro/validar.ts';
 test('engine descobre dinamicamente os 4 perfis base e carrega seus REGRAS.md', () => {
   const ids = listarIdsPerfis();
   for (const esperado of [
+    'anuncio_venda',
     'arquivo_historico',
     'colagem_editorial',
     'documentario_escuro',
+    'explicativo',
+    'lancamento',
     'minimalista_dados',
+    'obra_em_etapas',
   ]) {
     assert.ok(ids.includes(esperado), `esperava perfil "${esperado}" em [${ids.join(', ')}]`);
     const perfil = carregarPerfil(esperado);

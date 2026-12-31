@@ -8,6 +8,7 @@ import type {
 } from '../contratos.ts';
 import { carregarPerfil, listarIdsPerfis } from '../perfis_loader.ts';
 import { normalizarIdioma } from './idiomas.ts';
+import { separarPausa } from './pausa.ts';
 import { lerSelo } from './selos.ts';
 
 const TRANSICOES_VALIDAS: readonly TipoTransicao[] = [
@@ -18,6 +19,9 @@ const TRANSICOES_VALIDAS: readonly TipoTransicao[] = [
   'deslizar_lado',
   'zoom_suave',
 ];
+
+// Roteiro sem `perfil:` cai neste, para um perfil novo não mudar o resultado dos antigos.
+const PERFIL_DE_ROTEIRO_SEM_PERFIL = 'arquivo_historico';
 
 export function criarFormatoVideo(proporcao: ProporcaoTela, fps = 24): FormatoVideo {
   return proporcao === '16:9'
@@ -103,7 +107,8 @@ export type OpcoesParserRoteiro = {
 export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = {}): RoteiroParsed {
   const texto = limparBlocoMarkdown(bruto);
   const idsDisponiveis = listarIdsPerfis();
-  let perfilId = opcoes.perfilPadrao ?? idsDisponiveis[0] ?? 'colagem_editorial';
+  const semPerfil = idsDisponiveis.includes(PERFIL_DE_ROTEIRO_SEM_PERFIL) ? PERFIL_DE_ROTEIRO_SEM_PERFIL : idsDisponiveis[0];
+  let perfilId = opcoes.perfilPadrao ?? semPerfil ?? 'colagem_editorial';
   let proporcaoExplicitada: ProporcaoTela | undefined;
   let fpsExplicitado: number | undefined;
   let titulo = 'Projeto Sem Título';
@@ -144,8 +149,10 @@ export function interpretarRoteiro(bruto: string, opcoes: OpcoesParserRoteiro = 
           falas: [],
           sons: [],
           ...(buscaImg ? { busca_imagem: buscaImg } : {}),
+          ...separarPausa(params),
         };
         for (const tok of tokenizar(opcoesCena.trim())) {
+          if (/^[a-z_0-9]+=/i.test(tok)) throw erro(`"${tok}" está antes do segundo "|". Escreva: == ${id} ${tipo} | dissolve 4s | ${tok} (sem transição nem duração: == ${id} ${tipo} | | ${tok})`);
           if ((TRANSICOES_VALIDAS as readonly string[]).includes(tok)) {
             cenaAtual.transicao = tok as TipoTransicao;
           } else if (/^\d*\.?\d+s$/.test(tok)) {

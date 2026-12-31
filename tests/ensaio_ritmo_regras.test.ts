@@ -70,7 +70,7 @@ async function projetoNaCopia(nome: string): Promise<{ id: string; pasta: string
   const o: OpcoesDaCli = {
     raiz: copia.raiz, dubles: ['remotion_duble.ts', 'ritmo_alinhamento_duble.ts'], env: { T_ALINHAMENTOS: registro },
   };
-  const roteiro = gravarRoteiro(nome, ['== a ensaio_frase | texto="Ideia"', 'um dois três quatro cinco seis']);
+  const roteiro = gravarRoteiro(nome, ['== a ensaio_frase | | texto="Ideia"', 'um dois três quatro cinco seis']);
   const projeto = await criarProjeto(roteiro, 'externo', o);
   const voz = path.join(PASTA_DADOS_TESTE, `${nome}.wav`);
   ffmpeg(['-f', 'lavfi', '-i', 'sine=frequency=220:sample_rate=48000', '-t', '6', '-ac', '2', voz]);

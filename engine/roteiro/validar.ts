@@ -1,7 +1,13 @@
 import { METADADOS_CENAS } from '../../perfis/catalogo_cenas.ts';
+import { listarAvisosDaTela } from './avisos_da_tela.ts';
+import { listarAvisosDeCamera } from './avisos_de_camera.ts';
+import { listarAvisosDeEfeito } from './avisos_de_efeito.ts';
+import { listarAvisosDeMomentos } from './avisos_de_momentos.ts';
+import { listarAvisosDosParametrosDoVideo } from './avisos_dos_parametros_do_video.ts';
 import { avisoDeEfeitosDemais, listarAvisosDePalavraDoSom } from './avisos_de_som.ts';
 import { listarAvisosDeTexto } from './avisos_de_texto.ts';
 import { lerForcaDoFilme, listarAvisosDoFilmeNoRoteiro } from './filme_antigo.ts';
+import { listarAvisosDePausa, listarErrosDePausa } from './pausa.ts';
 import { validarSelos } from './validar_selos.ts';
 import { listarGravacoesComOrigem, localizarGravacaoDoRepositorio } from '../midia/gravacoes_do_acervo.ts';
 import { avisoDeMusicaAusente } from '../midia/musica_do_roteiro.ts';
@@ -36,6 +42,18 @@ export function listarSonsDisponiveis(): string[] {
   }
   for (const som of listarGravacoesComOrigem()) if (localizarGravacaoDoRepositorio(som)) nomes.add(som);
   return [...nomes].sort();
+}
+
+const normalizarFrase = (s: string) => s.replace(/ \/ /g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+
+// A frase inteira da demonstração no vídeo de um cliente faz dele uma cópia.
+function listarAvisosDeFraseRepetida(cena: RoteiroParsed['cenas'][number], perfil: PerfilVideo): string[] {
+  const frases = new Map((perfil.frases_da_demonstracao ?? []).map((f) => [normalizarFrase(f), f]));
+  return Object.values(cena.params)
+    .flatMap((valor) => String(valor).split(';'))
+    .map((trecho) => frases.get(normalizarFrase(trecho)))
+    .filter((frase) => frase !== undefined)
+    .map((frase) => `Cena "${cena.id}": "${frase}" é frase da demonstração. Escreva a frase do cliente.`);
 }
 
 const ehSnakeCase = (s: string) => /^[a-z0-9_]+$/.test(s);
@@ -89,6 +107,26 @@ export function validarRoteiroContraPerfil(
       );
     }
 
+    for (const chave of METADADOS_CENAS[cena.tipo]?.parametros_obrigatorios ?? []) {
+      if (!String(cena.params[chave] ?? '').trim()) {
+        erros.push(`Cena "${cena.id}" (${cena.tipo}): falta o parâmetro obrigatório "${chave}".`);
+      }
+    }
+
+    for (const falta of METADADOS_CENAS[cena.tipo]?.exigencias?.(cena.params) ?? []) {
+      erros.push(`Cena "${cena.id}" (${cena.tipo}): ${falta}`);
+    }
+
+    for (const [chave, minimo] of Object.entries(METADADOS_CENAS[cena.tipo]?.minimo_de_itens ?? {})) {
+      const itens = String(cena.params[chave] ?? '').split(';').filter((item) => item.trim()).length;
+      // Lista ausente: erro acima, se o parâmetro é obrigatório. Se não é, a cena sai com a lista vazia.
+      if (itens === 0 && !METADADOS_CENAS[cena.tipo]?.parametros_obrigatorios?.includes(chave)) {
+        avisos.push(`Cena "${cena.id}" (${cena.tipo}): sem o parâmetro "${chave}", a lista sai vazia. Escreva ao menos ${minimo} itens separados por ";".`);
+      } else if (itens > 0 && itens < minimo) {
+        erros.push(`Cena "${cena.id}" (${cena.tipo}): o parâmetro "${chave}" precisa de ao menos ${minimo} itens separados por ";".`);
+      }
+    }
+
     for (const [chave, valor] of Object.entries(cena.params)) {
       if ((chave === 'arquivo' || camposDeImagem(cena.tipo).includes(chave)) && typeof valor === 'string' && valor.trim()) {
         if (!caminhoRelativoSeguro(valor.trim())) {
@@ -103,7 +141,14 @@ export function validarRoteiroContraPerfil(
       }
     }
 
-    avisos.push(...listarAvisosDeTexto(cena), ...listarAvisosDePalavraDoSom(cena));
+    for (const [chave, { aceitos, padrao }] of Object.entries(METADADOS_CENAS[cena.tipo]?.valores_com_padrao ?? {})) {
+      const valor = String(cena.params[chave] ?? '').trim();
+      if (valor && !aceitos.includes(valor.toLowerCase())) {
+        avisos.push(`Cena "${cena.id}" (${cena.tipo}): ${chave}="${valor}" não existe. O vídeo usa "${padrao}". Use: ${aceitos.join(', ')}.`);
+      }
+    }
+
+    avisos.push(...listarAvisosDeFraseRepetida(cena, perfil), ...listarAvisosDeTexto(cena), ...listarAvisosDePalavraDoSom(cena));
 
     for (const s of cena.sons) {
       if (!ehSnakeCase(s.som) || !sonsSet.has(s.som)) {
@@ -125,6 +170,9 @@ export function validarRoteiroContraPerfil(
       }
     }
   }
+
+  erros.push(...listarErrosDePausa(roteiro.cenas));
+  avisos.push(...listarAvisosDosParametrosDoVideo(roteiro.cenas), ...listarAvisosDePausa(roteiro.cenas, perfil.ritmo), ...listarAvisosDaTela(roteiro.cenas, perfil.avisos_da_tela), ...listarAvisosDeEfeito(roteiro), ...listarAvisosDeCamera(roteiro.cenas), ...listarAvisosDeMomentos(roteiro.cenas, perfil.avisos_da_tela));
 
   const totalFalas = roteiro.cenas.reduce((acc, c) => acc + c.falas.length, 0);
   if (modoVoz !== 'sem_voz' && totalFalas === 0 && perfil.exige_fala_por_padrao) {

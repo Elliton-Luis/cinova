@@ -18,6 +18,7 @@ import type { EscopoLimpeza, ModoVozProjeto, ProporcaoTela } from '../engine/con
 import { carregarPerfil, listarPerfis } from '../engine/perfis_loader.ts';
 import { conferirFala, FALA_NAO_CONFERIDA, lerTranscricaoDoRoteiro, lerTranscricaoPedida, temFala } from '../engine/ciclo/transcricao_do_projeto.ts';
 import { lerRoteirosDosProjetos } from '../engine/ciclo/roteiros_dos_projetos.ts';
+import { mostrarReferenciaDeEfeitos } from './cli_efeitos.ts';
 import { avisarSobreRepeticao } from '../engine/midia/avisos_de_repeticao.ts';
 import { montarBaseDoRoteiro } from '../engine/ciclo/plano_do_projeto.ts';
 import { listarAvisosDeRitmoDoTexto } from '../engine/roteiro/avisos_de_ritmo.ts';
@@ -32,6 +33,7 @@ import { rodarComandoAcervo } from './cli_acervo.ts';
 import { avisarInvalidos, rodarComandoRecados } from './cli_recados.ts';
 import { rodarComandoFolha } from './cli_folha.ts';
 import { rodarComandoPlano } from './cli_plano.ts';
+import { rodarComandoRecortar } from './cli_recortar.ts';
 import { inferirModoVoz } from './modo_de_voz.ts';
 import { mostrarReferenciaDeThumbs, rodarComandoNovoPerfil, rodarComandoThumbs } from './cli_thumbs.ts';
 import { gerarExemploDoPerfil } from './gerar_exemplo.ts';
@@ -241,7 +243,7 @@ async function main(): Promise<void> {
   }
 
   if (cmd === 'plano') {
-    rodarComandoPlano(pos[0], flags);
+    await rodarComandoPlano(pos[0], flags);
     return;
   }
 
@@ -301,6 +303,11 @@ async function main(): Promise<void> {
     return;
   }
 
+  if (cmd === 'recortar') {
+    await rodarComandoRecortar(resto);
+    return;
+  }
+
   if (cmd === 'recados') {
     rodarComandoRecados(pos[0], flags.resolver);
     return;
@@ -333,6 +340,10 @@ async function main(): Promise<void> {
     const sub = pos[0];
     if (sub === 'sons') {
       console.log(listarSonsDisponiveis().join('\n'));
+      return;
+    }
+    if (sub === 'efeitos') {
+      mostrarReferenciaDeEfeitos(flags);
       return;
     }
     if (sub === 'selos') {
@@ -383,7 +394,7 @@ async function main(): Promise<void> {
 Comandos:
   npm run cabine                                          Sobe a Cabine Web em http://localhost:3000
   npm run cli -- listar                                   Lista fila input/ e projetos existentes
-  npm run cli -- perfis | referencia [cenas|sons|selos|thumbs]  Catálogo de perfis, cenas 2D, sons, selos e thumbs
+  npm run cli -- perfis | referencia [cenas|sons|efeitos|selos|thumbs]  Catálogo de perfis, cenas 2D, sons, selos e thumbs
   npm run cli -- acervo [imagens|musicas] [--busca="..."] Catálogo do acervo em texto (também: medir, anotar)
   npm run cli -- thumbs <id_projeto>                      Gera as 3 thumbs do thumbs.txt do projeto
   npm run cli -- novo-perfil --id=<id> --base=<perfil>    Cria um perfil a partir de outro
@@ -392,6 +403,7 @@ Comandos:
       --transcricao=<arquivo> (em validar e criar)        Fala gravada, para comparar com o roteiro
   npm run cli -- anexar-audio <id_projeto> [<audio.mp3>]  Anexa áudio externo (ElevenLabs) ao projeto
   npm run cli -- gerar-exemplo --perfil=<id>              Refaz o vídeo de exemplo do modelo
+  npm run cli -- recortar <imagem> --figura="x,y;..." --saida=<nome>  Recorte e fundo sem a figura
   npm run cli -- recados [<id_projeto>] [--resolver=<n>]  Lista ou resolve os recados deixados na Cabine
   npm run cli -- plano <roteiro.txt | id_projeto>         Tabela das cenas e avisos, sem renderizar
   npm run conferir -- <id_projeto> [--cena=<id>]          Renderiza prévia incremental + avalia qualidade

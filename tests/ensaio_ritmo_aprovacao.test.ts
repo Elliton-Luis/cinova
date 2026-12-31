@@ -14,7 +14,7 @@ const tom = (hz: number, arquivo: string) =>
 
 /** Um final com voz externa de 220 Hz, com o audio_final.wav trocado depois e a qualidade de prévia. */
 async function finalComOutroWav(nome: string, mudarEtapa: (final: Record<string, unknown>) => void) {
-  const roteiro = gravarRoteiro(nome, ['== a ensaio_frase | texto="Ideia"', 'um dois três quatro cinco seis']);
+  const roteiro = gravarRoteiro(nome, ['== a ensaio_frase | | texto="Ideia"', 'um dois três quatro cinco seis']);
   const projeto = await criarProjeto(roteiro, 'externo', DUBLES);
   const voz = path.join(PASTA_DADOS_TESTE, `${nome}.wav`);
   tom(220, voz);
