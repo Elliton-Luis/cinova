@@ -1,3 +1,8 @@
+# Lives do usuário e o que as ferramentas tiram delas: ficam só no PC.
+/lives/
+# Máscaras com a identificação do canal de cada pessoa.
+/marcas/
+
 node_modules/
 .venv/
 .venv_ia/

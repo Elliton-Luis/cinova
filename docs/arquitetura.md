@@ -23,10 +23,39 @@ O sistema gera vídeos **100% 2D** (`9:16` e `16:9`) por código, no Windows e n
 ├── cabine/          # 3. Cabine web (pagina/) e linha de comando
 │
 ├── assets/          # fontes, sons, músicas, fotos e indice.json
-├── input/           # fila temporária, vazia após a ingestão
+├── input/           # só a entrada; input/lives/ é por onde a live entra
 ├── projetos/        # <perfil>/<data_nome>/manifesto.json
+├── lives/           # <data>_<nome>/: uma live, com os cortes
+├── marcas/          # <marca>/mascara.png: as identidades
 └── output/          # <perfil>/<id>.mp4
 ```
+
+## Mapa do fluxo
+
+- `input/` é só a entrada. O que entra ali vai para outra pasta.
+- `projetos/` tem os vídeos com roteiro em andamento.
+- `lives/` tem as lives, com os cortes.
+- `output/` tem os vídeos com roteiro prontos.
+- `marcas/` tem as identidades.
+
+### A pasta de uma live
+
+```
+lives/<data>_<nome>/
+  original.<ext>          o vídeo, sem mudança
+  live.json               ficha da live
+  som/                    som.ogg, som_<de>_<ate>.ogg
+  transcricao/            palavras_<chave>.json, trabalho_<chave>.json
+  cortes/<nn>_<titulo>/   video.mp4 e corte.json
+```
+
+A pasta é completa: nenhum `.json` guarda caminho de fora. Copie a pasta para outro computador e continue.
+
+1. Ponha o vídeo em `input/lives/`.
+2. `live-guardar` cria a pasta e move o vídeo para ela.
+3. `audio-extrair` grava o som em `som/`.
+4. `audio-transcrever` grava as palavras em `transcricao/`.
+5. `corte-montar` grava o corte em `cortes/`.
 
 ## Instalação (`cabine/preparar.ts`)
 
@@ -96,11 +125,12 @@ Se a maioria das palavras usa outro alfabeto, o alinhamento é proporcional, sem
 
 ## Limpeza (`engine/ciclo/limpeza_fabrica.ts`)
 
-Exige `CONFIRMAR_LIMPEZA` e aceita simulação. Tem 4 escopos:
+Exige `CONFIRMAR_LIMPEZA` e aceita simulação. Um escopo desconhecido é erro. Tem 5 escopos:
 
 - `intermediarios`: apaga as pastas `intermediarios/`.
 - `assets_baixados`: apaga fotos e músicas do acervo e mantém o `assets/indice.json`. Apaga também os `.wav` de `assets/sons/` que não são do foley do projeto. Mantém as fontes e o foley.
-- `projetos_e_outputs`: esvazia `input/`, `projetos/` e `output/`.
+- `projetos_e_outputs`: esvazia `input/`, `projetos/` e `output/`. Não apaga `input/lives/`: ali pode estar o único original.
 - `configuracoes`: volta o `cabine_config.json` ao padrão. Nunca toca no `.env`.
+- `lives`: apaga o som de `lives/<pasta>/som/`, que se refaz, e as cópias de um `live-guardar` que parou no meio. Nunca apaga original, transcrição, corte nem arquivo do usuário. Só roda se você pedir este escopo.
 
 As variáveis de ambiente estão no [guia do agente](guia_agente.md#10-variáveis-de-ambiente).

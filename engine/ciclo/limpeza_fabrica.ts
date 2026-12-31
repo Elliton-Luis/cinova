@@ -11,10 +11,13 @@ import {
   DIR_PROJETOS,
 } from '../caminhos.ts';
 import type { EscopoLimpeza } from '../contratos.ts';
+import { listarAlvosDasLives } from './alvos_das_lives.ts';
 import { listarGravacoesComOrigem } from '../midia/gravacoes_do_acervo.ts';
 import { listarSonsDisponiveis } from '../roteiro/validar.ts';
 
 export const TOKEN_CONFIRMACAO_LIMPEZA = 'CONFIRMAR_LIMPEZA';
+
+const ESCOPOS: EscopoLimpeza[] = ['intermediarios', 'assets_baixados', 'projetos_e_outputs', 'configuracoes', 'lives'];
 
 export type ResumoEscopoLimpeza = {
   escopo: EscopoLimpeza;
@@ -68,6 +71,9 @@ function encontrarPastasIntermediarios(): string[] {
 }
 
 function alvosEscopo(escopo: EscopoLimpeza): string[] {
+  if (escopo === 'lives') {
+    return listarAlvosDasLives();
+  }
   if (escopo === 'intermediarios') {
     return encontrarPastasIntermediarios();
   }
@@ -90,7 +96,8 @@ function alvosEscopo(escopo: EscopoLimpeza): string[] {
   }
   if (escopo === 'projetos_e_outputs') {
     return [
-      ...listarFilhosExcetoGitkeep(DIR_INPUT),
+      // `input/lives/` pode ter o único original de uma live.
+      ...listarFilhosExcetoGitkeep(DIR_INPUT).filter((alvo) => path.basename(alvo).toLowerCase() !== 'lives'),
       ...listarFilhosExcetoGitkeep(DIR_PROJETOS),
       ...listarFilhosExcetoGitkeep(DIR_OUTPUT),
     ];
@@ -123,6 +130,10 @@ export function executarLimpezaFabrica(opts: {
 }): ResultadoLimpezaFabrica {
   const escoposUnicos = [...new Set(opts.escopos)];
   const simular = Boolean(opts.simular);
+  const desconhecidos = escoposUnicos.filter((escopo) => !ESCOPOS.includes(escopo));
+  if (desconhecidos.length) {
+    throw new Error(`Escopo desconhecido: ${desconhecidos.join(', ')}. Escopos: ${ESCOPOS.join(', ')}.`);
+  }
 
   if (!simular && opts.confirmacao !== TOKEN_CONFIRMACAO_LIMPEZA) {
     throw new Error(

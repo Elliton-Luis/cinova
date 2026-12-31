@@ -34,6 +34,7 @@ import { avisarInvalidos, rodarComandoRecados } from './cli_recados.ts';
 import { rodarComandoFolha } from './cli_folha.ts';
 import { rodarComandoPlano } from './cli_plano.ts';
 import { rodarComandoRecortar } from './cli_recortar.ts';
+import { rodarFerramentaNoTerminal } from './ferramentas/terminal.ts';
 import { inferirModoVoz } from './modo_de_voz.ts';
 import { mostrarReferenciaDeThumbs, rodarComandoNovoPerfil, rodarComandoThumbs } from './cli_thumbs.ts';
 import { gerarExemploDoPerfil } from './gerar_exemplo.ts';
@@ -92,6 +93,12 @@ function imprimirQualidade(idProjeto: string): void {
 async function main(): Promise<void> {
   const [cmd = 'ajuda', ...resto] = process.argv.slice(2);
   const { pos, flags } = parsearFlags(resto);
+
+  const codigoDaFerramenta = await rodarFerramentaNoTerminal(cmd, resto);
+  if (codigoDaFerramenta !== undefined) {
+    process.exitCode = codigoDaFerramenta;
+    return;
+  }
 
   if (cmd === 'roteiro') {
     const sub = pos[0] ?? 'ajuda';
@@ -394,6 +401,7 @@ async function main(): Promise<void> {
 Comandos:
   npm run cabine                                          Sobe a Cabine Web em http://localhost:3000
   npm run cli -- listar                                   Lista fila input/ e projetos existentes
+  npm run cli -- ferramentas [--nome=<x>] [--json]        Lista as ferramentas e os parâmetros
   npm run cli -- perfis | referencia [cenas|sons|efeitos|selos|thumbs]  Catálogo de perfis, cenas 2D, sons, selos e thumbs
   npm run cli -- acervo [imagens|musicas] [--busca="..."] Catálogo do acervo em texto (também: medir, anotar)
   npm run cli -- thumbs <id_projeto>                      Gera as 3 thumbs do thumbs.txt do projeto

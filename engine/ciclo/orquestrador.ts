@@ -12,7 +12,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import path from 'node:path';
-import { DIR_INPUT, DIR_OUTPUT, DIR_PROJETOS, RAIZ_DADOS } from '../caminhos.ts';
+import { DIR_INPUT, DIR_INPUT_LIVES, DIR_OUTPUT, DIR_PROJETOS, RAIZ_DADOS } from '../caminhos.ts';
 import type {
   EstadoEtapa,
   EtapaId,
@@ -20,6 +20,7 @@ import type {
   ModoVozProjeto,
   ProporcaoTela,
 } from '../contratos.ts';
+import { slugificar } from '../midia/slugificar.ts';
 import { promoverAssetParaAcervo } from '../midia/acervo.ts';
 import { avisarSobreRepeticao } from '../midia/avisos_de_repeticao.ts';
 import { resolverImagensDasCenas } from '../midia/imagens_das_cenas.ts';
@@ -83,18 +84,6 @@ export function inspecionarInput(): InspecaoInput {
     else outros.push(nome);
   }
   return { roteiros, audios, imagens, outros };
-}
-
-function slugificar(texto: string): string {
-  return (
-    texto
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '_')
-      .replace(/^_+|_+$/g, '')
-      .slice(0, 48) || 'video'
-  );
 }
 
 // Link: copia o conteúdo do alvo e tira só o link. O alvo nunca muda.
@@ -542,6 +531,9 @@ export function anexarAudioAoProjeto(
     const destAbs = path.join(pastaAbs, destRel);
     // Vale o lugar do próprio arquivo ou link, não o do alvo. A pasta usa o caminho real (nome curto do Windows).
     const lugar = path.join(realpathSync.native(path.dirname(origemAbsOuInput)), seguro);
+    if (existsSync(DIR_INPUT_LIVES) && estaDentro(realpathSync.native(DIR_INPUT_LIVES), lugar)) {
+      throw new Error('Este arquivo está em input/lives/, a entrada das lives. Use `live-guardar`, ou copie o áudio para input/.');
+    }
     const dentroDeInput = existsSync(DIR_INPUT) && estaDentro(realpathSync.native(DIR_INPUT), lugar);
     if (dentroDeInput) moverSeguro(origemAbsOuInput, destAbs);
     else {

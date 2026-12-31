@@ -55,6 +55,7 @@ async function executarCliSeguro(binario: 'agy' | 'opencode', args: string[], ti
   delete env.PEXELS_API_KEY;
   delete env.ELEVENLABS_KEYS;
   delete env.FREESOUND_API_KEY;
+  delete env.SPEECHMATICS_API_KEY;
   if (binario === 'opencode') {
     const permission = { '*': 'deny' };
     env.OPENCODE_CONFIG_CONTENT = JSON.stringify({ permission, agent: { plan: { permission } } });

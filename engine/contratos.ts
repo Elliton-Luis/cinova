@@ -438,4 +438,5 @@ export type EscopoLimpeza =
   | 'intermediarios'
   | 'assets_baixados'
   | 'projetos_e_outputs'
-  | 'configuracoes';
+  | 'configuracoes'
+  | 'lives';

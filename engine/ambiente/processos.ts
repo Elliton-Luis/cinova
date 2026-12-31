@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process';
 
-export type OpcoesProcesso = { cwd?: string; env?: NodeJS.ProcessEnv; tempoMaximoMs?: number; aoReceberSaida?: (parte: Buffer) => void };
+export type OpcoesProcesso = { cwd?: string; env?: NodeJS.ProcessEnv; tempoMaximoMs?: number; aoReceberSaida?: (parte: Buffer) => void; sinal?: AbortSignal };
 
 export type ResultadoProcesso = { codigo: number | null; saida: string; erro: string };
 
@@ -15,6 +15,8 @@ export function executarProcesso(
       cwd: opcoes.cwd,
       env: opcoes.env,
       timeout: opcoes.tempoMaximoMs,
+      signal: opcoes.sinal,
+      killSignal: opcoes.sinal ? 'SIGKILL' : undefined,
       shell: false,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
@@ -26,6 +28,8 @@ export function executarProcesso(
     });
     processo.stderr.on('data', (parte: Buffer) => erro.push(parte));
     processo.on('error', (falha: NodeJS.ErrnoException) => {
+      // Encerrado a pedido: o `close` responde, quando o programa já soltou os arquivos.
+      if (falha.name === 'AbortError') return;
       rejeitar(falha.code === 'ENOENT' ? new Error(`${comando} não encontrado. Rode "npm run preparar".`) : falha);
     });
     processo.on('close', (codigo) => {

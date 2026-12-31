@@ -96,3 +96,5 @@ Regra do usuário: "todo video deve ter uma cara profissional, nunca cara de IA 
 7. **O final pede uma ação só,** com a marca certa?
 
 **Todo vídeo de venda também precisa vender.** Regra do usuário, de 2026-12-30: mesmo com empresa fictícia, quem assiste pensa "a minha empresa precisa disso". Siga `docs/video_que_vende.md`.
+- **Título de corte de live:** nasce da piada da cena, com quem fez o quê. Frase pronta que serve para qualquer vídeo é coisa do passado (2026-12-31).
+- **Nomes no corte de live:** a transcrição erra apelido. Antes do título, pergunte como se escreve, quem fez o quê e o que aconteceu: a transcrição não conta a história (2026-12-31).

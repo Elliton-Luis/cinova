@@ -21,7 +21,7 @@ export type OpcoesComposicao = {
 };
 
 const ARGUMENTOS_DA_PREVIA = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p'];
-const METADADOS_DE_COR = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
+export const METADADOS_DE_COR = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv'];
 
 function montarFiltros(opts: OpcoesComposicao): string[] {
   // Os segmentos vêm do JPEG: faixa completa e matriz BT.601.

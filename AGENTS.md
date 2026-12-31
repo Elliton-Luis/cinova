@@ -59,6 +59,7 @@ npm test && npm run -s typecheck
 - **Animação determinística:** sempre derivada de `useCurrentFrame()` e `random(seed)` do Remotion (nunca `Math.random()` ou `Date.now()`).
 - **Sem arquivos JSON gerados para roteiro:** a engine lê o `roteiro.txt` direto. O estado da produção fica só em `manifesto.json`, e o relatório técnico em `qualidade.json`.
 - **Armazenamento limpo:** `input/` fica sempre vazio após a ingestão. `aprovar` apaga apenas `intermediarios/` e preserva `roteiro.txt`, `originais/`, `audio_final.wav`, `qualidade.json`, `manifesto.json` e o vídeo em `output/<perfil>/`.
+- **Mapa das pastas:** `input/` é só a entrada; `projetos/` são os vídeos com roteiro em andamento; `lives/` são as lives, com os cortes; `output/` são os vídeos com roteiro prontos; `marcas/` são as identidades. Detalhes em `docs/arquitetura.md`.
 - **Aprovação:** só com confirmação do usuário. O vídeo final precisa combinar com o projeto atual. `--forcar` ignora só as falhas de qualidade.
 - **Segurança:** nunca ler nem exibir o conteúdo de `.env`. Nomes em `snake_case` e português.
 
