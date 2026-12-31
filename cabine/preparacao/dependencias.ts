@@ -1,10 +1,11 @@
 // Itens que ficam dentro do repositório: o preparo instala o que falta, exceto com --verificar.
 import { spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, readdirSync, rmSync } from 'node:fs';
+import { existsSync, lstatSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { ambienteDoPython, localizarPython } from '../../engine/ambiente/python.ts';
 import { escolherCodificadorDoFinal, escolherGl } from '../../engine/ambiente/video.ts';
 import { RAIZ } from '../../engine/caminhos.ts';
+import { EH_ARCH } from './comandos_do_sistema.ts';
 import { relatar } from './relatorio.ts';
 import {
   COMANDO_INSTALAR_PYTHON,
@@ -62,7 +63,9 @@ export function prepararVenv(python: PythonDoSistema | null, somenteVerificar: b
   }
   const doVenv = localizarPython('principal');
   if (!doVenv) {
-    const orientacao = somenteVerificar ? PEDIR_PREPARO : `Instale com: ${COMANDO_INSTALAR_PYTHON}`;
+    // No Arch, sem Python que sirva, a linha acima já diz o que instalar; o pacote `python` não resolveria.
+    const semComando = somenteVerificar || (EH_ARCH && !python);
+    const orientacao = semComando ? PEDIR_PREPARO : `Instale com: ${COMANDO_INSTALAR_PYTHON}`;
     relatar('FALTA', `ambiente .venv ausente. ${orientacao}`);
     return null;
   }
@@ -102,25 +105,6 @@ export function prepararRequisitos(python: string, somenteVerificar: boolean): v
   }
   if (requisitosInstalados(python)) return relatar('OK', 'pacotes Python (requirements.txt)');
   relatar('FALTA', `pacotes Python de requirements.txt. ${PEDIR_PREPARO}`);
-}
-
-function chromeBaixado(): boolean {
-  if (process.env.HS_CHROME) return existsSync(process.env.HS_CHROME);
-  const pasta = path.join(RAIZ, 'node_modules', '.remotion', 'chrome-headless-shell');
-  return existsSync(pasta) && readdirSync(pasta).length > 0;
-}
-
-export async function prepararChrome(somenteVerificar: boolean): Promise<void> {
-  if (!somenteVerificar) {
-    try {
-      const { ensureBrowser } = await import('@remotion/renderer');
-      await ensureBrowser({ browserExecutable: process.env.HS_CHROME || undefined });
-    } catch (e) {
-      return relatar('FALTA', `Chrome do Remotion: ${(e as Error).message}`);
-    }
-  }
-  if (chromeBaixado()) return relatar('OK', 'Chrome do Remotion');
-  relatar('FALTA', `Chrome do Remotion ausente. ${PEDIR_PREPARO}`);
 }
 
 export async function mostrarVideo(): Promise<void> {

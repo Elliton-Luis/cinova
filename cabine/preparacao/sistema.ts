@@ -1,6 +1,7 @@
 // Itens que dependem de programas do sistema: o preparo só confere e diz como instalar.
 import { spawnSync } from 'node:child_process';
 import { ambienteDoPython } from '../../engine/ambiente/python.ts';
+import { comandosDoSistema, EH_ARCH } from './comandos_do_sistema.ts';
 import { relatar } from './relatorio.ts';
 
 export type PythonDoSistema = { executavel: string; argumentos: string[]; versao: string };
@@ -12,14 +13,11 @@ const PYTHON_3_MENOR_MAXIMO = 14;
 export const INTERVALO_PYTHON = `3.${PYTHON_3_MENOR_MINIMO} a 3.${PYTHON_3_MENOR_MAXIMO}`;
 const noWindows = process.platform === 'win32';
 
-export const COMANDO_INSTALAR_FFMPEG = noWindows ? 'winget install Gyan.FFmpeg' : 'sudo apt install ffmpeg';
-export const COMANDO_INSTALAR_PYTHON = noWindows
-  ? 'winget install Python.Python.3.12'
-  : 'sudo apt install python3 python3-venv';
+const comandos = comandosDoSistema(process.platform, EH_ARCH);
+export const COMANDO_INSTALAR_FFMPEG = comandos.ffmpeg;
+export const COMANDO_INSTALAR_PYTHON = comandos.python;
 // No Linux o python3 da distribuição pode ser justamente o que está fora do intervalo.
-export const COMANDO_INSTALAR_PYTHON_ACEITO = noWindows
-  ? COMANDO_INSTALAR_PYTHON
-  : 'sudo apt install python3.12 python3.12-venv';
+export const COMANDO_INSTALAR_PYTHON_ACEITO = comandos.pythonAceito;
 
 export function versaoAtende(versao: string, [maiorMinimo, menorMinimo]: number[]): boolean {
   const [maior, menor] = versao.split('.').map(Number);

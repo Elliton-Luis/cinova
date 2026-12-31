@@ -271,13 +271,11 @@ Os pontos são frações de 0 a 1. Use um `--figura` para cada figura. O comando
 
 ## 9. Instalação opcional
 
-Voz local Kokoro, sem chave. No Windows, use o Git Bash.
+Voz local Kokoro, sem chave. No Windows, use o Git Bash. No Linux, os comandos rodam no `bash` e no `fish`.
 
 ```bash
-mkdir -p assets/modelos_tts
-base=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
-curl -fL "$base/kokoro-v1.0.onnx" -o assets/modelos_tts/kokoro-v1.0.onnx
-curl -fL "$base/voices-v1.0.bin" -o assets/modelos_tts/voices-v1.0.bin
+curl -fL --create-dirs https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx -o assets/modelos_tts/kokoro-v1.0.onnx
+curl -fL --create-dirs https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin -o assets/modelos_tts/voices-v1.0.bin
 ```
 
 Alinhamento fino (MMS_FA) para o áudio externo. Sem ele, a engine estima o tempo de cada palavra.

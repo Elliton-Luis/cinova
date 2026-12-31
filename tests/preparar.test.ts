@@ -4,6 +4,7 @@ import { existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { ambienteDoFilho, copiarRepositorio } from './copia_do_repositorio.ts';
+import { INSTALAR_FFMPEG, INSTALAR_PYTHON, NO_ARCH } from './sistema_de_teste.ts';
 
 // Cópia sem node_modules e sem .venv; offline para nada ser baixado se --verificar falhar.
 function verificarEmCopia(t: TestContext, pathVazio: boolean) {
@@ -36,13 +37,11 @@ test('comp. 10: --verificar aponta o que falta, sai com 1 e nao instala nem cria
 
 test('comp. 11: item obrigatorio ausente mostra o comando de instalacao e .venv_ia e so aviso', (t) => {
   const r = verificarEmCopia(t, true);
-  const windows = process.platform === 'win32';
   assert.equal(r.status, 1, r.saida);
-  assert.ok(r.saida.includes(windows ? 'winget install Gyan.FFmpeg' : 'sudo apt install ffmpeg'), r.saida);
-  assert.ok(
-    r.saida.includes(windows ? 'winget install Python.Python.3.12' : 'sudo apt install python3 python3-venv'),
-    r.saida,
-  );
+  assert.ok(r.saida.includes(INSTALAR_FFMPEG), r.saida);
+  assert.ok(r.saida.includes(INSTALAR_PYTHON), r.saida);
+  // T60 comp. 2: sem nenhum Python, o Arch não precisa do uv.
+  assert.equal(NO_ARCH && r.saida.includes('uv python'), false, r.saida);
   assert.ok(r.linhas.some((l) => l.startsWith('[AVISO]') && /\.venv_ia|alinhamento/i.test(l)), r.saida);
   assert.equal(r.linhas.some((l) => l.startsWith('[FALTA]') && /\.venv_ia|alinhamento/i.test(l)), false, r.saida);
 });

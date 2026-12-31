@@ -59,6 +59,7 @@ A Cabine não tem login e atende só o seu computador.
 ## Documentação
 
 - [Guia para o primeiro vídeo](GUIA.md): do zero ao vídeo pronto.
+- [Usar em outro computador](docs/outro_computador.md): passar do Windows para o Linux.
 - [Guia do agente](docs/guia_agente.md): fluxo, comandos, roteiro e instalação opcional.
 - [Arquitetura](docs/arquitetura.md): como o projeto funciona por dentro.
 - [Perfis](docs/formatos/README.md): quando usar cada modelo.

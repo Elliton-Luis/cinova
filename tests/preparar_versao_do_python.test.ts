@@ -6,6 +6,7 @@ import path from 'node:path';
 import { test, type TestContext } from 'node:test';
 import { ambienteDoFilho, copiarRepositorio } from './copia_do_repositorio.ts';
 import { criarPythonsFalsos } from './python_falso.ts';
+import { INSTALAR_PYTHON_ACEITO, NO_ARCH } from './sistema_de_teste.ts';
 
 const noWindows = process.platform === 'win32';
 
@@ -85,7 +86,10 @@ for (const unica of ['3.15', '3.10']) {
     assert.equal(r.status, 1, r.saida);
     assert.ok(faltas.includes(unica), r.saida);
     assert.match(faltas, /3\.11.*3\.14/);
-    assert.match(faltas, noWindows ? /winget install Python\.Python\.3\.1[1-4]\b/ : /sudo apt install python3/);
+    assert.ok(faltas.includes(INSTALAR_PYTHON_ACEITO), r.saida);
+    // T60 comp. 2: no Arch o uv instala o 3.14, e o usuário abre outro terminal.
+    const passosDoUv = ['uv python install 3.14', 'uv python update-shell', 'outro terminal'];
+    assert.deepEqual(passosDoUv.filter((passo) => r.saida.includes(passo)), NO_ARCH ? passosDoUv : [], r.saida);
     assert.equal(r.existeVenv, false, r.saida);
   });
 }
